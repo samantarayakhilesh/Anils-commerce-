@@ -473,6 +473,10 @@ body {
   min-height: 450px;
 }
 
+.ac-portrait-media img {
+  object-position: center top;
+}
+
 .ac-media-fallback {
   display: none;
   position: absolute;

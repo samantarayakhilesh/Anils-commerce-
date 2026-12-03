@@ -36,7 +36,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Financial & Corporate Accounting',
     tracks: ['ca', 'cma', 'boards', 'bcom'],
     trackLabel: 'Class XI–XII · B.Com · CA · CMA',
-    faculty: 'CA Anil Sharma',
+    faculty: 'Dr. B. Harish Prasad Rao',
     weeklyHours: '8 hrs / week',
     summary:
       'Complete progression from Double-Entry fundamentals, Partnership & Company Accounts to Ind AS consolidation, amalgamation, and Schedule III financial reporting.',
@@ -53,7 +53,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Cost & Management Accounting',
     tracks: ['ca', 'cma', 'bcom'],
     trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
-    faculty: 'CMA Priya Nair',
+    faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
       'Master material, labour, and overhead absorption alongside marginal costing, standard variances, Activity-Based Costing, and strategic cost control.',
@@ -70,7 +70,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Direct Taxation & International Tax',
     tracks: ['ca', 'cma', 'bcom'],
     trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
-    faculty: 'Adv. Rohan Kulkarni',
+    faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
       'Provision-by-provision mastery of the Income-tax Act across Five Heads of Income, deductions, TDS/TCS, corporate MAT, and DTAA cross-border rules.',
@@ -87,7 +87,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Indirect Taxation (GST & Customs)',
     tracks: ['ca', 'cma', 'bcom'],
     trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
-    faculty: 'Adv. Rohan Kulkarni',
+    faculty: 'Mr. Suman Shetty',
     weeklyHours: '5 hrs / week',
     summary:
       'Practical command over CGST/SGST/IGST supply rules, Input Tax Credit (ITC), e-invoicing, annual returns, and Customs valuation.',
@@ -104,7 +104,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Business, Corporate & Economic Laws',
     tracks: ['ca', 'cma', 'bcom'],
     trackLabel: 'CA Foundation–Final · CMA · B.Com',
-    faculty: 'Adv. Rohan Kulkarni',
+    faculty: 'Mrs. Roja',
     weeklyHours: '5 hrs / week',
     summary:
       'Case-law backed instruction on Indian Contract Act, Sale of Goods, Companies Act 2013, SEBI regulations, and Insolvency & Bankruptcy Code.',
@@ -121,7 +121,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Auditing, Assurance & Ethics',
     tracks: ['ca', 'cma', 'bcom'],
     trackLabel: 'CA Inter & Final · CMA Final · B.Com',
-    faculty: 'CA Anil Sharma',
+    faculty: 'Dr. B. Harish Prasad Rao',
     weeklyHours: '4 hrs / week',
     summary:
       'Standards on Auditing (SAs), CARO 2020 reporting, internal control evaluation, company audit, and forensic audit procedures.',
@@ -138,7 +138,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Financial Management & SFM',
     tracks: ['ca', 'cma', 'bcom'],
     trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
-    faculty: 'CMA Priya Nair',
+    faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
       'Quantitative corporate finance covering capital budgeting, cost of capital, portfolio theory, derivatives, forex risk, and business valuation.',
@@ -155,7 +155,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Micro, Macro & Indian Economy',
     tracks: ['ca', 'cma', 'boards', 'bcom'],
     trackLabel: 'Class XI–XII · B.Com · CA Foundation · CMA',
-    faculty: 'Prof. Meera Iyer',
+    faculty: 'Mrs. Roja',
     weeklyHours: '5 hrs / week',
     summary:
       'Graphical and analytical mastery of consumer behaviour, market structures, national income accounting, monetary policy, and Indian fiscal reforms.',
@@ -172,7 +172,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Business Mathematics, Stats & Reasoning',
     tracks: ['ca', 'cma', 'boards', 'bcom'],
     trackLabel: 'CA Foundation · CMA Foundation · B.Com · XI–XII',
-    faculty: 'Prof. Vivek Menon',
+    faculty: 'Dr. B. Harish Prasad Rao',
     weeklyHours: '5 hrs / week',
     summary:
       'Speed-focused quantitative training in annuities, permutations, calculus, probability distributions, correlation, and index numbers.',
@@ -189,7 +189,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Business Studies & Strategic Management',
     tracks: ['ca', 'cma', 'boards', 'bcom'],
     trackLabel: 'Class XI–XII · B.Com · CA Inter · CMA Inter',
-    faculty: 'Prof. Meera Iyer',
+    faculty: 'Mrs. Roja',
     weeklyHours: '4 hrs / week',
     summary:
       'Structured answer-writing for principles of management, marketing, financial markets, Porter Five Forces, and corporate strategy.',
@@ -206,7 +206,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Operations Management & Strategic Mgmt',
     tracks: ['cma'],
     trackLabel: 'CMA Intermediate Paper 9',
-    faculty: 'CMA Priya Nair',
+    faculty: 'Mr. Suman Shetty',
     weeklyHours: '4 hrs / week',
     summary:
       'Dedicated ICMAI syllabus module covering capacity planning, linear programming, PERT/CPM network scheduling, quality control, and strategy.',
@@ -223,7 +223,7 @@ const SUBJECTS: CommerceSubject[] = [
     title: 'Corporate Financial Reporting & Valuation',
     tracks: ['ca', 'cma'],
     trackLabel: 'CA Final Paper 1 · CMA Final Paper 18',
-    faculty: 'CA Anil Sharma',
+    faculty: 'Dr. B. Harish Prasad Rao',
     weeklyHours: '6 hrs / week',
     summary:
       'Advanced Ind AS accounting standards, business combinations, financial instruments (Ind AS 109), and integrated corporate reporting.',
@@ -368,56 +368,56 @@ const BATCHES: BatchSchedule[] = [
 const FEE_TABLE: Record<string, { label: string; classroom: number; online: number; installments: string }> = {
   'ca-foundation': {
     label: 'CA Foundation',
-    classroom: 38000,
-    online: 28000,
+    classroom: 6650,
+    online: 6650,
     installments: '2 interest-free installments available · Printed books included',
   },
   'ca-inter': {
     label: 'CA Intermediate',
-    classroom: 68000,
-    online: 52000,
+    classroom: 12250,
+    online: 12250,
     installments: '3 interest-free installments available · 16 mock tests included',
   },
   'ca-final': {
     label: 'CA Final',
-    classroom: 74000,
-    online: 58000,
+    classroom: 20000,
+    online: 20000,
     installments: '3 interest-free installments available · Amendment modules included',
   },
   'cma-foundation': {
     label: 'CMA Foundation',
-    classroom: 32000,
-    online: 24000,
+    classroom: 6650,
+    online: 6650,
     installments: '2 interest-free installments available · Printed books included',
   },
   'cma-inter': {
     label: 'CMA Intermediate',
-    classroom: 58000,
-    online: 44000,
+    classroom: 12250,
+    online: 12250,
     installments: '3 interest-free installments available · Practical workbooks included',
   },
   'cma-final': {
     label: 'CMA Final',
-    classroom: 64000,
-    online: 48000,
+    classroom: 20000,
+    online: 20000,
     installments: '3 interest-free installments available · Amendment & case modules included',
   },
   'class-11': {
     label: 'Class XI Commerce',
-    classroom: 32000,
-    online: 22000,
+    classroom: 9600,
+    online: 9600,
     installments: 'Quarterly fee plan available · Printed workbooks & tests included',
   },
   'class-12': {
     label: 'Class XII Commerce',
-    classroom: 36000,
-    online: 26000,
+    classroom: 9600,
+    online: 9600,
     installments: 'Quarterly fee plan available · Board test series included',
   },
   'bcom-hons': {
     label: 'B.Com (Hons/Prog)',
-    classroom: 24000,
-    online: 18000,
+    classroom: 12000,
+    online: 12000,
     installments: 'Semester-wise payment available · Past paper bank included',
   },
 };
@@ -699,8 +699,12 @@ function initAnilsCommerceApp(): void {
   });
 
   // 4. Course Fee Estimator
+  const CLASS_12_CRASH_COURSE_FEE = 2000;
   const calcCourseSelect = document.getElementById('calcCourseSelect') as HTMLSelectElement | null;
   const calcModeSelect = document.getElementById('calcModeSelect') as HTMLSelectElement | null;
+  const calcCrashCourseGroup = document.getElementById('calcCrashCourseGroup');
+  const calcCrashCourseCheck = document.getElementById('calcCrashCourseCheck') as HTMLInputElement | null;
+  const calcCrashCourseRow = document.getElementById('calcCrashCourseRow');
   const calcBaseFee = document.getElementById('calcBaseFee');
   const calcFinalFee = document.getElementById('calcFinalFee');
   const calcInstallmentNote = document.getElementById('calcInstallmentNote');
@@ -708,23 +712,37 @@ function initAnilsCommerceApp(): void {
 
   const updateFeeCalculator = () => {
     if (!calcCourseSelect || !calcModeSelect) return;
+    const isClass12 = calcCourseSelect.value === 'class-12';
     const entry = FEE_TABLE[calcCourseSelect.value] ?? FEE_TABLE['ca-foundation'];
     const isOnline = calcModeSelect.value === 'online';
-    const tuition = isOnline ? entry.online : entry.classroom;
+    const baseTuition = isOnline ? entry.online : entry.classroom;
+    const includeCrashCourse = isClass12 && Boolean(calcCrashCourseCheck?.checked);
+    const totalTuition = baseTuition + (includeCrashCourse ? CLASS_12_CRASH_COURSE_FEE : 0);
 
-    if (calcBaseFee) calcBaseFee.textContent = isOnline ? 'Live Interactive Online' : 'Offline Classroom';
-    if (calcFinalFee) calcFinalFee.textContent = formatINR(tuition);
-    if (calcInstallmentNote) calcInstallmentNote.textContent = entry.installments;
+    calcCrashCourseGroup?.classList.toggle('d-none', !isClass12);
+    calcCrashCourseRow?.classList.toggle('d-none', !includeCrashCourse);
+
+    if (calcBaseFee) calcBaseFee.textContent = formatINR(baseTuition);
+    if (calcFinalFee) calcFinalFee.textContent = formatINR(totalTuition);
+    if (calcInstallmentNote) {
+      calcInstallmentNote.textContent = includeCrashCourse
+        ? 'Includes Class XII Crash Course (all revision & PYQs) · Board test series included'
+        : entry.installments;
+    }
   };
 
   calcCourseSelect?.addEventListener('change', updateFeeCalculator);
   calcModeSelect?.addEventListener('change', updateFeeCalculator);
+  calcCrashCourseCheck?.addEventListener('change', updateFeeCalculator);
 
   applyCalculatedFeeBtn?.addEventListener('click', () => {
     if (!calcCourseSelect || !calcModeSelect) return;
     const entry = FEE_TABLE[calcCourseSelect.value];
+    const isClass12 = calcCourseSelect.value === 'class-12';
+    const includeCrash = isClass12 && Boolean(calcCrashCourseCheck?.checked);
     const inquiryProgram = document.getElementById('inquiryProgram') as HTMLSelectElement | null;
     const inquiryMode = document.getElementById('inquiryMode') as HTMLSelectElement | null;
+    const inquiryCrashCheck = document.getElementById('inquiryCrashCourseCheck') as HTMLInputElement | null;
     const inquiryNotes = document.getElementById('inquiryNotes') as HTMLTextAreaElement | null;
 
     if (inquiryProgram && entry) {
@@ -738,9 +756,14 @@ function initAnilsCommerceApp(): void {
       inquiryMode.value = calcModeSelect.value;
     }
 
+    if (inquiryCrashCheck && isClass12) {
+      inquiryCrashCheck.checked = includeCrash;
+    }
+
     if (inquiryNotes && calcFinalFee) {
       const modeText = calcModeSelect.value === 'online' ? 'Live Online' : 'Offline Classroom';
-      inquiryNotes.value = `Interested in ${entry.label} via ${modeText}. Course fee: ${calcFinalFee.textContent}.`;
+      const crashNote = includeCrash ? ' (including +₹2,000 Crash Course: all revision & PYQs)' : '';
+      inquiryNotes.value = `Interested in ${entry.label} via ${modeText}. Course fee: ${calcFinalFee.textContent}${crashNote}.`;
     }
 
     updateInquiryFeeAndMarks();
@@ -787,11 +810,14 @@ function initAnilsCommerceApp(): void {
   const inquiryMarks10El = document.getElementById('inquiryMarks10') as HTMLInputElement | null;
   const inquiryMarks12El = document.getElementById('inquiryMarks12') as HTMLInputElement | null;
   const inquiryMarks12Group = document.getElementById('inquiryMarks12Group');
+  const inquiryCrashCourseGroup = document.getElementById('inquiryCrashCourseGroup');
+  const inquiryCrashCourseCheck = document.getElementById('inquiryCrashCourseCheck') as HTMLInputElement | null;
   const inquiryFeePreview = document.getElementById('inquiryFeePreview');
 
   const updateInquiryFeeAndMarks = () => {
     const program = inquiryProgramEl?.value || '';
     const isSchoolLevel = program === 'Class XI Commerce' || program === 'Class XII Commerce';
+    const isClass12 = program === 'Class XII Commerce';
     const isCaOrCma = program.startsWith('CA ') || program.startsWith('CMA ');
 
     if (inquiryMarks12Group && inquiryMarks12El) {
@@ -805,6 +831,8 @@ function initAnilsCommerceApp(): void {
       }
     }
 
+    inquiryCrashCourseGroup?.classList.toggle('d-none', !isClass12);
+
     if (!inquiryFeePreview) return;
 
     const feeEntry = program ? findFeeEntryByProgramName(program) : undefined;
@@ -816,44 +844,57 @@ function initAnilsCommerceApp(): void {
         </div>
         <div class="row g-2 small">
           <div class="col-sm-6 d-flex justify-content-between border-bottom py-1">
-            <span class="text-secondary">Class XI / XII Commerce</span>
-            <span class="ac-tabular fw-semibold">₹32,000 – ₹36,000</span>
+            <span class="text-secondary">Class XI Commerce</span>
+            <span class="ac-tabular fw-semibold">₹9,600</span>
           </div>
           <div class="col-sm-6 d-flex justify-content-between border-bottom py-1">
-            <span class="text-secondary">B.Com (Hons / Prog)</span>
-            <span class="ac-tabular fw-semibold">₹24,000 / yr</span>
+            <span class="text-secondary">Class XII (+₹2,000 Crash Course)</span>
+            <span class="ac-tabular fw-semibold">₹9,600 / ₹11,600</span>
           </div>
           <div class="col-sm-6 d-flex justify-content-between py-1">
             <span class="text-secondary">CA (Found. / Inter / Final)</span>
-            <span class="ac-tabular fw-semibold">₹38,000 – ₹74,000</span>
+            <span class="ac-tabular fw-semibold">₹6,650 – ₹20,000</span>
           </div>
           <div class="col-sm-6 d-flex justify-content-between py-1">
             <span class="text-secondary">CMA (Found. / Inter / Final)</span>
-            <span class="ac-tabular fw-semibold">₹32,000 – ₹64,000</span>
+            <span class="ac-tabular fw-semibold">₹6,650 – ₹20,000</span>
           </div>
         </div>
+        <div class="ac-meta-line mt-2">Class XII Crash Course (₹2,000 extra) includes all revision &amp; PYQs · B.Com (Hons): ₹12,000</div>
       `;
       return;
     }
 
     const mode = inquiryModeEl?.value === 'online' ? 'online' : 'classroom';
-    const tuitionFee = mode === 'online' ? feeEntry.online : feeEntry.classroom;
+    const baseFee = mode === 'online' ? feeEntry.online : feeEntry.classroom;
+    const includeCrashCourse = isClass12 && Boolean(inquiryCrashCourseCheck?.checked);
+    const totalFee = baseFee + (includeCrashCourse ? CLASS_12_CRASH_COURSE_FEE : 0);
+
+    const crashRowHtml = isClass12
+      ? `
+      <div class="d-flex justify-content-between py-1 small">
+        <span class="text-secondary">${includeCrashCourse ? 'Crash Course (Includes all revision & PYQs)' : 'Optional Crash Course (All revision & PYQs)'}</span>
+        <span class="ac-tabular fw-medium">${includeCrashCourse ? '+ ₹2,000' : 'Not added'}</span>
+      </div>`
+      : '';
 
     inquiryFeePreview.innerHTML = `
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 pb-2 border-bottom">
         <span class="fw-bold small">${feeEntry.label} — Fees Structure</span>
-        <span class="ac-meta-line">Classroom: <strong class="ac-tabular">${formatINR(feeEntry.classroom)}</strong> · Live Online: <strong class="ac-tabular">${formatINR(feeEntry.online)}</strong></span>
+        <span class="ac-meta-line">Regular Tuition: <strong class="ac-tabular">${formatINR(baseFee)}</strong></span>
       </div>
+      ${crashRowHtml}
       <div class="d-flex justify-content-between pt-1">
-        <span class="fw-bold small">Selected Mode Fee (${mode === 'online' ? 'Live Online' : 'Offline Classroom'})</span>
-        <span class="ac-tabular fw-bold ac-net-fee">${formatINR(tuitionFee)}</span>
+        <span class="fw-bold small">Selected Mode Total (${mode === 'online' ? 'Live Online' : 'Offline Classroom'})</span>
+        <span class="ac-tabular fw-bold ac-net-fee">${formatINR(totalFee)}</span>
       </div>
-      <div class="ac-meta-line mt-1">${feeEntry.installments}</div>
+      <div class="ac-meta-line mt-1">${includeCrashCourse ? 'Includes all syllabus revision & PYQs · Board test series included' : feeEntry.installments}</div>
     `;
   };
 
   inquiryProgramEl?.addEventListener('change', updateInquiryFeeAndMarks);
   inquiryModeEl?.addEventListener('change', updateInquiryFeeAndMarks);
+  inquiryCrashCourseCheck?.addEventListener('change', updateInquiryFeeAndMarks);
 
   contactInquiryForm?.addEventListener('submit', (e) => {
     e.preventDefault();
