@@ -109,19 +109,15 @@
 
               <!-- Zone 3: Single Primary Action -->
               <div class="flex-shrink-0">
-                <button
-                  type="button"
-                  class="btn ac-btn-primary text-nowrap"
-                  data-bs-toggle="modal"
-                  data-bs-target="#demoBookingModal"
-                >
-                  Book Free Demo
-                </button>
+                <a href="#contact" class="btn ac-btn-primary text-nowrap">
+                  Apply for Admission
+                </a>
               </div>
             </div>
           </div>
         </div>
       </nav>
+      <div id="acScrollProgress" class="ac-scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main>
@@ -130,31 +126,26 @@
         <div class="container ac-container py-lg-5">
           <div class="row g-4 g-lg-5 align-items-stretch">
             <div class="col-lg-6 d-flex flex-column justify-content-center">
-              <p class="ac-kicker mb-3">
-                Class XI &amp; XII Commerce <span aria-hidden="true">·</span> B.Com <span aria-hidden="true">·</span> CA <span aria-hidden="true">·</span> CMA
+              <p class="ac-kicker mb-3 ac-hero-enter ac-delay-1">
+                Class XI &amp; XII Commerce <span aria-hidden="true">·</span> +3 (B.Com) <span aria-hidden="true">·</span> CA <span aria-hidden="true">·</span> CMA
               </p>
-              <h1 class="ac-display-title mb-4">
+              <h1 class="ac-display-title mb-4 ac-hero-enter ac-delay-2">
                 Disciplined Commerce Coaching Built on <em>Concept Mastery</em>.
               </h1>
-              <p class="ac-lead-copy mb-4">
+              <p class="ac-lead-copy mb-4 ac-hero-enter ac-delay-3">
                 Anils Commerce trains aspiring Chartered Accountants, Cost &amp; Management Accountants, and honours commerce scholars across every core paper—from Double-Entry Fundamentals to Ind AS, Direct &amp; Indirect Taxation, Corporate Law, and Strategic Finance.
               </p>
-              <div class="d-flex flex-wrap align-items-center gap-3 mt-1">
-                <button
-                  type="button"
-                  class="btn ac-btn-primary ac-btn-lg text-nowrap"
-                  data-bs-toggle="modal"
-                  data-bs-target="#demoBookingModal"
-                >
-                  Schedule Free Demo Class
-                </button>
+              <div class="d-flex flex-wrap align-items-center gap-3 mt-1 ac-hero-enter ac-delay-4">
+                <a href="#contact" class="btn ac-btn-primary ac-btn-lg text-nowrap">
+                  Apply for Admission
+                </a>
                 <a href="#subjects" class="btn ac-btn-outline ac-btn-lg text-nowrap">
                   Explore All Subjects
                 </a>
               </div>
             </div>
 
-            <div class="col-lg-6 d-flex flex-column">
+            <div class="col-lg-6 d-flex flex-column ac-hero-enter ac-delay-3">
               <div class="ac-media-frame ac-hero-media flex-grow-1">
                 <img
                   src="src/assets/images/hero_coaching_campus_1796058150581.jpg"
@@ -176,14 +167,14 @@
           </div>
 
           <!-- Full-Width Institutional Ledger Strip -->
-          <div class="ac-proof-strip mt-5 pt-4 border-top">
+          <div class="ac-proof-strip mt-5 pt-4 border-top" data-reveal>
             <div class="row g-4">
               <div class="col-sm-6 ac-proof-col">
-                <div class="ac-stat-value">18+ Years</div>
+                <div class="ac-stat-value" data-count-target="18" data-count-suffix="+ Years">18+ Years</div>
                 <div class="ac-stat-label">Dedicated CA, CMA &amp; Board Mentoring</div>
               </div>
               <div class="col-sm-6 ac-proof-col">
-                <div class="ac-stat-value">94.2%</div>
+                <div class="ac-stat-value" data-count-target="94.2" data-count-decimals="1" data-count-suffix="%">94.2%</div>
                 <div class="ac-stat-label">Class XII Students Scoring 90%+ Aggregate</div>
               </div>
             </div>
@@ -191,10 +182,33 @@
         </div>
       </section>
 
+      <!-- Continuous Moving Announcements, Events & Holidays Bulletin Bar -->
+      <section class="ac-marquee-strip ac-notice-bar border-top border-bottom" aria-label="Campus Announcements, Events and Holidays">
+        <div class="ac-notice-bar-inner">
+          <div class="ac-notice-bar-lead text-nowrap">
+            <i class="bi bi-megaphone-fill me-2" aria-hidden="true"></i>
+            <span>Announcements, Events &amp; Holidays</span>
+          </div>
+          <div class="ac-marquee-viewport">
+            <div id="noticeMarqueeTrack" class="ac-marquee-track"></div>
+          </div>
+          <button
+            type="button"
+            id="openNoticesBoardBtn"
+            class="ac-notice-bar-action text-nowrap"
+            data-bs-toggle="modal"
+            data-bs-target="#noticesBoardModal"
+          >
+            <span>View Calendar</span>
+            <span id="noticesCountChip" class="ac-tabular ms-1">(6)</span>
+          </button>
+        </div>
+      </section>
+
       <!-- All Commerce Subjects & Course Explorer -->
-      <section id="subjects" class="ac-section-tinted ac-section-pad border-top border-bottom">
+      <section id="subjects" class="ac-section-tinted ac-section-pad border-bottom">
         <div class="container ac-container">
-          <div class="row align-items-end g-4 mb-4">
+          <div class="row align-items-end g-4 mb-4" data-reveal>
             <div class="col-lg-7">
               <p class="ac-kicker mb-2">01 · Curriculum Directory</p>
               <h2 class="ac-section-title mb-2">Every Commerce Subject <em>Under One Roof</em></h2>
@@ -234,7 +248,7 @@
                 Class XI &amp; XII
               </button>
               <button type="button" class="ac-tab-btn text-nowrap" data-track="bcom">
-                B.Com (Hons/Prog)
+                +3 / B.Com (Hons)
               </button>
             </div>
             <div id="subjectCountReadout" class="ac-meta-line ac-tabular pb-2">
@@ -260,7 +274,7 @@
       <!-- CA & CMA Dedicated Pathway Section -->
       <section id="ca-cma" class="ac-section-pad">
         <div class="container ac-container">
-          <div class="row g-4 align-items-end mb-5">
+          <div class="row g-4 align-items-end mb-5" data-reveal>
             <div class="col-lg-7">
               <p class="ac-kicker mb-2">02 · Professional Qualification Wings</p>
               <h2 class="ac-section-title mb-2">Structured CA &amp; CMA <em>Exam Architecture</em></h2>
@@ -321,15 +335,9 @@
                     </li>
                   </ul>
                 </div>
-                <button
-                  type="button"
-                  class="btn ac-btn-primary w-100 text-nowrap"
-                  data-bs-toggle="modal"
-                  data-bs-target="#demoBookingModal"
-                  data-preselect-course="CA Intermediate"
-                >
-                  Request Syllabus &amp; Fee Brochure
-                </button>
+                <a href="#contact" class="btn ac-btn-primary w-100 text-nowrap">
+                  Apply for Admission &amp; Fees
+                </a>
               </div>
             </div>
           </div>
@@ -340,22 +348,22 @@
       <section id="faculty" class="ac-section-tinted ac-section-pad border-top border-bottom">
         <div class="container ac-container">
           <div class="row g-5 align-items-stretch">
-            <div class="col-lg-5 d-flex flex-column">
+            <div class="col-lg-5 d-flex flex-column" data-reveal>
               <div class="ac-media-frame ac-portrait-media flex-grow-1">
                 <img
                   src="assets/aistudio/WhatsApp_Image_2026-11-30_at_10.41.58_PM_03caed9b.jpeg"
-                  alt="Dr. B. Harish Prasad Rao, Managing Director and Senior Faculty at Anils Commerce"
+                  alt="Dr. B. Hari Prasad Rao, Managing Director and Senior Faculty at Anils Commerce"
                   class="w-100 h-100 object-fit-cover"
                   referrerpolicy="no-referrer"
                   onerror="this.closest('.ac-media-frame').classList.add('is-fallback')"
                 />
                 <div class="ac-media-fallback" aria-hidden="true">
                   <i class="bi bi-person-badge fs-1 mb-2"></i>
-                  <span class="fw-semibold">Dr. B. Harish Prasad Rao</span>
+                  <span class="fw-semibold">Dr. B. Hari Prasad Rao</span>
                 </div>
               </div>
               <div class="ac-caption-line mt-2">
-                <span class="fw-semibold text-dark">Dr. B. Harish Prasad Rao</span> · Managing Director · Teaches 11th, 12th &amp; +3 1st Year
+                <span class="fw-semibold text-dark">Dr. B. Hari Prasad Rao</span> · Managing Director · Teaches 11th, 12th &amp; +3 1st Year
               </div>
             </div>
 
@@ -365,12 +373,12 @@
                 Led by Experienced Commerce &amp; <em>Professional Faculty</em>
               </h2>
               <p class="ac-lead-copy mb-4">
-                At Anils Commerce, our faculty team—led by <strong>Dr. B. Harish Prasad Rao</strong>, <strong>Mr. Suman Shetty</strong>, and <strong>Mrs. Roja</strong>—pairs academic rigour with classroom clarity. Every concept is taught from first-principle ledger logic before moving to complex past-attempt case studies.
+                At Anils Commerce, our faculty team—led by <strong>Dr. B. Hari Prasad Rao</strong>, <strong>Mr. Suman Shetty</strong>, and <strong>Mrs. Roja</strong>—pairs academic rigour with classroom clarity. Every concept is taught from first-principle ledger logic before moving to complex past-attempt case studies.
               </p>
 
-              <div class="row g-0 mb-4">
+              <div class="row g-0 mb-4" data-reveal>
                 <div class="col-12">
-                  <div class="py-3 border-top border-bottom">
+                  <div class="ac-step-row py-3 border-top border-bottom">
                     <div class="d-flex flex-column flex-md-row gap-2 gap-md-4">
                       <span class="ac-editorial-num flex-shrink-0">01. Conceptual Ledger Mastery</span>
                       <p class="ac-muted-copy mb-0">
@@ -380,7 +388,7 @@
                   </div>
                 </div>
                 <div class="col-12">
-                  <div class="py-3 border-bottom">
+                  <div class="ac-step-row py-3 border-bottom">
                     <div class="d-flex flex-column flex-md-row gap-2 gap-md-4">
                       <span class="ac-editorial-num flex-shrink-0">02. ICAI &amp; ICMAI Pattern Testing</span>
                       <p class="ac-muted-copy mb-0">
@@ -390,7 +398,7 @@
                   </div>
                 </div>
                 <div class="col-12">
-                  <div class="py-3 border-bottom">
+                  <div class="ac-step-row py-3 border-bottom">
                     <div class="d-flex flex-column flex-md-row gap-2 gap-md-4">
                       <span class="ac-editorial-num flex-shrink-0">03. Personalised Doubt Clinics</span>
                       <p class="ac-muted-copy mb-0">
@@ -403,20 +411,20 @@
 
               <!-- Faculty Roster Strip -->
               <div class="row g-3">
-                <div class="col-sm-4">
-                  <div class="ac-surface-card p-3 h-100">
-                    <div class="fw-semibold">Dr. B. Harish Prasad Rao</div>
+                <div class="col-sm-4" data-reveal data-reveal-delay="0">
+                  <div class="ac-surface-card ac-interactive-card p-3 h-100">
+                    <div class="fw-semibold">Dr. B. Hari Prasad Rao</div>
                     <div class="ac-meta-line">Managing Director · Teaches 11th, 12th &amp; +3 1st Year</div>
                   </div>
                 </div>
-                <div class="col-sm-4">
-                  <div class="ac-surface-card p-3 h-100">
+                <div class="col-sm-4" data-reveal data-reveal-delay="80">
+                  <div class="ac-surface-card ac-interactive-card p-3 h-100">
                     <div class="fw-semibold">Mr. Suman Shetty</div>
                     <div class="ac-meta-line">Faculty · Teaches +3 1st Year</div>
                   </div>
                 </div>
-                <div class="col-sm-4">
-                  <div class="ac-surface-card p-3 h-100">
+                <div class="col-sm-4" data-reveal data-reveal-delay="160">
+                  <div class="ac-surface-card ac-interactive-card p-3 h-100">
                     <div class="fw-semibold">Mrs. Roja</div>
                     <div class="ac-meta-line">Faculty · Teaches 11th, 12th &amp; +3 1st Year</div>
                   </div>
@@ -430,7 +438,7 @@
       <!-- Results, Rankers & Student Proof (Deep Oxford Navy Band) -->
       <section id="results" class="ac-navy-band ac-section-pad">
         <div class="container ac-container">
-          <div class="row g-4 align-items-end mb-5">
+          <div class="row g-4 align-items-end mb-5" data-reveal>
             <div class="col-lg-7">
               <p class="ac-kicker ac-kicker-light mb-2">04 · Verified Academic Outcomes</p>
               <h2 class="ac-section-title text-white mb-2">Consistent <em>Rank Holders</em> &amp; Pass Rates</h2>
@@ -457,11 +465,11 @@
 
           <!-- Topper Spotlight Cards -->
           <div class="row g-4">
-            <div class="col-md-4">
+            <div class="col-md-4" data-reveal data-reveal-delay="0">
               <article class="ac-dark-card p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <div class="ac-meta-light mb-2">CA Final · Nov Attempt</div>
-                  <div class="ac-rank-number mb-2">AIR 14</div>
+                  <div class="ac-rank-number mb-2" data-count-target="14" data-count-prefix="AIR ">AIR 14</div>
                   <h3 class="h5 text-white fw-bold mb-2">Siddharth Menon</h3>
                   <p class="ac-light-muted small mb-3">
                     Scored 84 in Financial Reporting and 79 in Direct Tax Laws after completing our 16-test evaluation series.
@@ -472,11 +480,11 @@
                 </div>
               </article>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4" data-reveal data-reveal-delay="100">
               <article class="ac-dark-card p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <div class="ac-meta-light mb-2">CMA Intermediate · Dec Attempt</div>
-                  <div class="ac-rank-number mb-2">AIR 09</div>
+                  <div class="ac-rank-number mb-2" data-count-target="9" data-count-prefix="AIR " data-count-pad="2">AIR 09</div>
                   <h3 class="h5 text-white fw-bold mb-2">Ananya Deshmukh</h3>
                   <p class="ac-light-muted small mb-3">
                     Secured 91 in Cost Accounting and 82 in Indirect Taxation with structured weekly working-note drills.
@@ -487,11 +495,11 @@
                 </div>
               </article>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4" data-reveal data-reveal-delay="200">
               <article class="ac-dark-card p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <div class="ac-meta-light mb-2">CBSE Class XII Commerce</div>
-                  <div class="ac-rank-number mb-2">99.2%</div>
+                  <div class="ac-rank-number mb-2" data-count-target="99.2" data-count-decimals="1" data-count-suffix="%">99.2%</div>
                   <h3 class="h5 text-white fw-bold mb-2">Kabir Malhotra</h3>
                   <p class="ac-light-muted small mb-3">
                     100/100 in Accountancy and 99/100 in Economics; subsequently cleared CA Foundation with 342/400.
@@ -503,6 +511,148 @@
               </article>
             </div>
           </div>
+
+          <!-- Monthly Top Students & Prize Month for Top 3 -->
+          <div id="monthly-toppers" class="ac-dark-card p-4 p-md-5 mt-5" data-reveal>
+            <div class="row g-3 align-items-end justify-content-between mb-4 pb-3 border-bottom border-secondary-subtle">
+              <div class="col-lg-7">
+                <p class="ac-kicker ac-kicker-light mb-1">Monthly Merit Honours &amp; Awards</p>
+                <h3 class="h4 text-white fw-bold mb-1">Monthly Top Students &amp; <em>Prize Month</em> (Top 3)</h3>
+                <p id="monthlyPrizeSubtitle" class="ac-light-muted small mb-0">
+                  Recognizing the highest-scoring students every month, with 1st, 2nd &amp; 3rd Prizes awarded for each Prize Month.
+                </p>
+              </div>
+              <div class="col-lg-5 d-flex flex-wrap align-items-end justify-content-lg-end gap-2">
+                <div>
+                  <label for="publicTopperMonthPicker" class="form-label small ac-light-muted mb-1">Browse Any Month</label>
+                  <input
+                    type="month"
+                    id="publicTopperMonthPicker"
+                    class="form-control form-control-sm shadow-none ac-tabular ac-input-dark"
+                  />
+                </div>
+                <button
+                  type="button"
+                  id="openMonthlyToppersPortalBtn"
+                  class="btn btn-sm ac-btn-gold text-nowrap"
+                >
+                  <i class="bi bi-trophy me-1"></i>Manage Toppers &amp; Prizes
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Month Tabs -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+              <div id="monthlyTopperMonthTabs" class="ac-tab-bar ac-tab-bar-dark" role="tablist" aria-label="Select month to view top students"></div>
+              <div id="monthlyPrizeNoteReadout" class="ac-meta-light ac-tabular"></div>
+            </div>
+
+            <!-- Top 3 Prize Winners Podium -->
+            <div class="mb-4">
+              <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+                <h4 id="monthlyTopperActiveTitle" class="h5 text-white fw-bold mb-0">December 2026 Top 3 Prize Winners</h4>
+                <span id="monthlyTopperCountReadout" class="ac-meta-light ac-tabular">0 ranked students</span>
+              </div>
+              <div id="monthlyPrizePodium" class="row g-3 align-items-stretch"></div>
+            </div>
+
+            <!-- Full Monthly Merit Leaderboard (Rank #1 to Lowest) -->
+            <div class="pt-3 border-top border-secondary-subtle">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h5 class="h6 text-white fw-bold mb-0">Complete Monthly Merit Leaderboard</h5>
+                <span class="ac-meta-light">Ranked Highest to Lowest · Includes Checked Answer Sheets</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0 ac-results-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Rank</th>
+                      <th scope="col">Student</th>
+                      <th scope="col">Course</th>
+                      <th scope="col">Evaluation / Test</th>
+                      <th scope="col" class="text-end">Score</th>
+                      <th scope="col">Prize Month Award</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monthlyRankingsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Previous & All Prize Months Strip -->
+            <div class="pt-4 mt-4 border-top border-secondary-subtle">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="h6 text-white fw-bold mb-0">Every Month&rsquo;s Top 3 Prize Archive</h5>
+                <span class="ac-meta-light">Click any month card to view full merit list</span>
+              </div>
+              <div id="allPrizeMonthsGrid" class="row g-3"></div>
+            </div>
+          </div>
+
+          <!-- Evaluated Answer Sheets & Ranked Scoreboard (Highest to Lowest) -->
+          <div id="answerSheetsBoard" class="ac-dark-card p-4 p-md-5 mt-5" data-reveal>
+            <div class="row g-3 align-items-end justify-content-between mb-4 pb-3 border-bottom border-secondary-subtle">
+              <div class="col-lg-7">
+                <p class="ac-kicker ac-kicker-light mb-1">Line-by-Line Evaluated Scripts</p>
+                <h3 class="h4 text-white fw-bold mb-1">Checked Answer Sheets &amp; Scoreboard (Highest to Lowest)</h3>
+                <p class="ac-light-muted small mb-0">
+                  Uploaded after faculty checking. Scores are ranked automatically from highest to lowest percentage.
+                </p>
+              </div>
+              <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2">
+                <button
+                  type="button"
+                  id="openAnswerSheetUploadBtn"
+                  class="btn btn-sm ac-btn-gold text-nowrap"
+                >
+                  <i class="bi bi-cloud-arrow-up me-1"></i>Upload Checked Sheet
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-3 align-items-center justify-content-between mb-4">
+              <div class="col-lg-7">
+                <div class="ac-tab-bar ac-tab-bar-dark" role="tablist" aria-label="Filter checked answer sheets by track">
+                  <button type="button" class="ac-tab-btn active text-nowrap" data-sheet-track="all">All Programs</button>
+                  <button type="button" class="ac-tab-btn text-nowrap" data-sheet-track="ca">CA</button>
+                  <button type="button" class="ac-tab-btn text-nowrap" data-sheet-track="cma">CMA</button>
+                  <button type="button" class="ac-tab-btn text-nowrap" data-sheet-track="boards">Class XI &amp; XII</button>
+                  <button type="button" class="ac-tab-btn text-nowrap" data-sheet-track="bcom">+3 / B.Com</button>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <label for="answerSheetSearchInput" class="visually-hidden">Search evaluated answer sheets</label>
+                <div class="input-group input-group-sm ac-search-dark">
+                  <span class="input-group-text border-end-0">
+                    <i class="bi bi-search"></i>
+                  </span>
+                  <input
+                    id="answerSheetSearchInput"
+                    type="search"
+                    class="form-control border-start-0 shadow-none"
+                    placeholder="Search student or test name..."
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div id="evaluatedSheetsList" class="d-flex flex-column gap-3"></div>
+
+            <div id="evaluatedSheetsEmpty" class="ac-quote-card text-center p-4 d-none">
+              <i class="bi bi-file-earmark-check fs-2 ac-kicker-light d-block mb-2"></i>
+              <div class="fw-semibold text-white mb-1">No Checked Answer Sheets Uploaded Yet</div>
+              <p class="ac-light-muted small mb-3">
+                Once faculty check and upload evaluated answer sheets from the Counselor Portal, scores appear here automatically ranked from highest to lowest.
+              </p>
+              <button
+                type="button"
+                id="emptyUploadSheetBtn"
+                class="btn btn-sm ac-btn-gold text-nowrap"
+              >
+                Upload First Checked Answer Sheet
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -511,23 +661,13 @@
         <div class="container ac-container">
           <div class="row g-5">
             <!-- Left 7 Cols: Upcoming Batches Table -->
-            <div class="col-lg-7">
+            <div class="col-lg-7" data-reveal>
               <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
                 <div>
                   <p class="ac-kicker mb-2">05 · Academic Calendar</p>
                   <h2 class="ac-section-title mb-0">Upcoming Batch <em>Schedule</em></h2>
                 </div>
-                <div class="ac-tab-bar" role="tablist" aria-label="Filter batches by mode">
-                  <button type="button" class="ac-tab-btn active text-nowrap" data-batch-mode="all">
-                    All Modes
-                  </button>
-                  <button type="button" class="ac-tab-btn text-nowrap" data-batch-mode="Classroom">
-                    Classroom
-                  </button>
-                  <button type="button" class="ac-tab-btn text-nowrap" data-batch-mode="Live Online">
-                    Live Online
-                  </button>
-                </div>
+                <span class="ac-meta-line fw-medium text-nowrap">Offline Classroom · Berhampur Campus</span>
               </div>
 
               <div class="ac-surface-card p-3 p-md-4">
@@ -549,13 +689,13 @@
             </div>
 
             <!-- Right 5 Cols: Interactive Course Fee Estimator -->
-            <div class="col-lg-5">
+            <div class="col-lg-5" data-reveal data-reveal-delay="120">
               <div class="ac-surface-card p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <p class="ac-kicker mb-2">Transparent Tuition Planner</p>
                   <h3 class="h4 fw-bold mb-2">Course Fee Estimator</h3>
                   <p class="ac-muted-copy small mb-4">
-                    Select your program and learning mode to view standard tuition fees and available installment options.
+                    Select your program and classroom mode to view standard tuition fees and available installment options.
                   </p>
 
                   <form id="feeCalculatorForm" class="row g-3">
@@ -570,7 +710,10 @@
                         <option value="cma-final">CMA Final (Group I &amp; II)</option>
                         <option value="class-11">Class XI Commerce (Full Package)</option>
                         <option value="class-12">Class XII Commerce (Full Package)</option>
-                        <option value="bcom-hons">B.Com (Hons) Semester Pack</option>
+                        <option value="plus3-1st">+3 1st Year (B.Com Hons)</option>
+                        <option value="plus3-2nd">+3 2nd Year (B.Com Hons)</option>
+                        <option value="plus3-3rd">+3 3rd Year (B.Com Hons)</option>
+                        <option value="bcom-hons">B.Com (Hons / Prog) Full Pack</option>
                       </select>
                     </div>
 
@@ -578,7 +721,6 @@
                       <label for="calcModeSelect" class="form-label fw-medium small">Learning Mode</label>
                       <select id="calcModeSelect" class="form-select shadow-none">
                         <option value="classroom">Offline Classroom</option>
-                        <option value="online">Live Interactive Online</option>
                       </select>
                     </div>
 
@@ -598,7 +740,9 @@
                     </div>
                   </form>
 
-                  <div class="ac-calc-summary mt-4 p-3">
+                  <div id="calcSubjectsPreview" class="ac-course-subjects-box mt-3 p-3"></div>
+
+                  <div class="ac-calc-summary mt-3 p-3">
                     <div class="d-flex justify-content-between py-1 small">
                       <span class="text-secondary">Regular Course Tuition</span>
                       <span id="calcBaseFee" class="ac-tabular fw-medium">₹6,650</span>
@@ -622,7 +766,7 @@
                   type="button"
                   class="btn ac-btn-primary w-100 mt-4 text-nowrap"
                 >
-                  Apply With This Estimate
+                  Apply in Admission Form
                 </button>
               </div>
             </div>
@@ -630,17 +774,118 @@
         </div>
       </section>
 
-      <!-- Admission Inquiry & Contact Section -->
+      <!-- Admission Application Form, Course Subjects & Fees Structure -->
       <section id="contact" class="ac-section-tinted ac-section-pad border-top">
         <div class="container ac-container">
-          <div class="row g-5">
-            <div class="col-lg-5">
-              <p class="ac-kicker mb-2">06 · Admissions &amp; Counseling</p>
-              <h2 class="ac-section-title mb-3">Visit Anils Commerce <em>Campus</em></h2>
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-5" data-reveal>
+              <p class="ac-kicker mb-2">06 · Admissions &amp; Fees Structure</p>
+              <h2 class="ac-section-title mb-3">Admission Application &amp; <em>Fee Directory</em></h2>
               <p class="ac-muted-copy mb-4">
-                Speak directly with an academic counselor to plan your Class XI–XII, B.Com, CA, or CMA subject combination and attend two complimentary demo lectures.
+                Complete the student application form for Class XI–XII, +3 Commerce (1st, 2nd &amp; 3rd Year), CA, or CMA. Select any course to inspect its exact subject list and tuition fees.
               </p>
 
+              <!-- Complete Course Fees Structure Card -->
+              <div class="ac-surface-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                  <div>
+                    <div class="ac-kicker mb-0">2026–27 Academic Tuition</div>
+                    <h3 class="h5 fw-bold mb-0">Course Fees Structure</h3>
+                  </div>
+                  <span class="ac-meta-line">Click row to select</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0 ac-fee-directory-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Course / Year</th>
+                        <th scope="col" class="text-end">Tuition Fee</th>
+                      </tr>
+                    </thead>
+                    <tbody id="feesDirectoryBody">
+                      <tr class="ac-fee-pick-row" data-pick-program="Class XI Commerce" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">Class XI Commerce</div>
+                          <div class="ac-meta-line">4 Core Subjects · Printed Workbooks</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹9,600</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="Class XII Commerce" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">Class XII Commerce</div>
+                          <div class="ac-meta-line">Optional Crash Course (Revision &amp; PYQs): +₹2,000</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹9,600</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="+3 1st Year (B.Com Hons)" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">+3 1st Year (B.Com Hons)</div>
+                          <div class="ac-meta-line">Semesters I &amp; II · Full Honours Pack</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹12,000</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="+3 2nd Year (B.Com Hons)" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">+3 2nd Year (B.Com Hons)</div>
+                          <div class="ac-meta-line">Semesters III &amp; IV · Corp Acc, Cost &amp; Tax</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹12,000</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="+3 3rd Year (B.Com Hons)" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">+3 3rd Year (B.Com Hons)</div>
+                          <div class="ac-meta-line">Semesters V &amp; VI · GST, Audit &amp; FM</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹12,000</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="CA Foundation" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">CA Foundation</div>
+                          <div class="ac-meta-line">All 4 ICAI Papers · 400+ Hours</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹6,650</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="CA Intermediate" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">CA Intermediate (Both Groups)</div>
+                          <div class="ac-meta-line">All 6 Papers · 16 Evaluated Mocks</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹12,250</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="CA Final" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">CA Final (Group I &amp; II)</div>
+                          <div class="ac-meta-line">All 6 Papers · Ind AS &amp; Case Modules</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹20,000</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="CMA Foundation" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">CMA Foundation</div>
+                          <div class="ac-meta-line">All 4 ICMAI Papers · Printed Books</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹6,650</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="CMA Intermediate" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">CMA Intermediate (Syllabus 2022)</div>
+                          <div class="ac-meta-line">Papers 5–12 · Practical Workbooks</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹12,250</td>
+                      </tr>
+                      <tr class="ac-fee-pick-row" data-pick-program="CMA Final" tabindex="0">
+                        <td>
+                          <div class="fw-semibold small">CMA Final (Syllabus 2022)</div>
+                          <div class="ac-meta-line">Papers 13–20 · Valuation &amp; Strategic Costing</div>
+                        </td>
+                        <td class="text-end ac-tabular fw-bold">₹20,000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Campus & Counseling Desk Card -->
               <div class="ac-surface-card p-4">
                 <div class="mb-3 pb-3 border-bottom">
                   <div class="ac-meta-line mb-1">Academic Campus</div>
@@ -662,14 +907,21 @@
               </div>
             </div>
 
-            <div class="col-lg-7">
+            <div class="col-lg-7" data-reveal data-reveal-delay="120">
               <div class="ac-surface-card p-4 p-md-5">
-                <h3 class="h4 fw-bold mb-2">Request Free Demo or Counseling Call</h3>
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+                  <h3 class="h4 fw-bold mb-0">Student Admission Application Form</h3>
+                  <span class="ac-meta-line">Session 2026–27 · Online Registration</span>
+                </div>
                 <p class="ac-muted-copy small mb-4">
-                  All inquiries receive a same-day callback with batch timings and printed syllabus PDFs.
+                  Choose your target course below to automatically load included subjects and the exact fee breakdown before submitting your application.
                 </p>
 
                 <form id="contactInquiryForm" class="row g-3 needs-validation" novalidate>
+                  <div class="col-12">
+                    <div class="ac-form-step-heading">1. Student &amp; Guardian Details</div>
+                  </div>
+
                   <div class="col-md-6">
                     <label for="inquiryName" class="form-label small fw-medium">Student Full Name</label>
                     <input
@@ -683,6 +935,30 @@
                   </div>
 
                   <div class="col-md-6">
+                    <label for="inquiryGuardianName" class="form-label small fw-medium">Father's / Guardian's Name</label>
+                    <input
+                      type="text"
+                      class="form-control shadow-none"
+                      id="inquiryGuardianName"
+                      placeholder="e.g., Rajesh Mohanty"
+                      required
+                    />
+                    <div class="invalid-feedback">Please enter father's or guardian's name.</div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="inquiryDob" class="form-label small fw-medium">Date of Birth</label>
+                    <input
+                      type="date"
+                      class="form-control shadow-none ac-tabular"
+                      id="inquiryDob"
+                      min="1995-01-01"
+                      max="2014-12-31"
+                    />
+                    <div class="invalid-feedback">Please enter a valid date of birth.</div>
+                  </div>
+
+                  <div class="col-md-4">
                     <label for="inquiryPhone" class="form-label small fw-medium">Student Mobile Number</label>
                     <input
                       type="tel"
@@ -695,7 +971,7 @@
                     <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
                   </div>
 
-                  <div class="col-md-6">
+                  <div class="col-md-4">
                     <label for="inquiryParentPhone" class="form-label small fw-medium">Parent's / Guardian's Phone</label>
                     <input
                       type="tel"
@@ -721,7 +997,23 @@
                   </div>
 
                   <div class="col-md-6">
-                    <label for="inquirySchool" class="form-label small fw-medium">School / College Name</label>
+                    <label for="inquiryAddress" class="form-label small fw-medium">City / Residential Address</label>
+                    <input
+                      type="text"
+                      class="form-control shadow-none"
+                      id="inquiryAddress"
+                      placeholder="e.g., Gandhi Nagar, Brahmapur"
+                      required
+                    />
+                    <div class="invalid-feedback">Please enter your city or residential locality.</div>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <div class="ac-form-step-heading">2. Course, Subjects &amp; Academic Details</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="inquirySchool" class="form-label small fw-medium">Current / Last School or College</label>
                     <input
                       type="text"
                       class="form-control shadow-none"
@@ -733,23 +1025,34 @@
                   </div>
 
                   <div class="col-md-6">
-                    <label for="inquiryProgram" class="form-label small fw-medium">Target Program</label>
+                    <label for="inquiryProgram" class="form-label small fw-medium">Target Course / Program</label>
                     <select id="inquiryProgram" class="form-select shadow-none" required>
-                      <option value="">Choose a program...</option>
-                      <option value="CA Foundation">CA Foundation</option>
-                      <option value="CA Intermediate">CA Intermediate</option>
-                      <option value="CA Final">CA Final</option>
-                      <option value="CMA Foundation">CMA Foundation</option>
-                      <option value="CMA Intermediate">CMA Intermediate</option>
-                      <option value="CMA Final">CMA Final</option>
-                      <option value="Class XI Commerce">Class XI Commerce</option>
-                      <option value="Class XII Commerce">Class XII Commerce</option>
-                      <option value="B.Com (Hons/Prog)">B.Com (Hons / Prog)</option>
+                      <option value="">Choose a course...</option>
+                      <optgroup label="Higher Secondary Boards (+2)">
+                        <option value="Class XI Commerce">Class XI Commerce</option>
+                        <option value="Class XII Commerce">Class XII Commerce</option>
+                      </optgroup>
+                      <optgroup label="+3 Commerce (3-Year Degree / B.Com)">
+                        <option value="+3 1st Year (B.Com Hons)">+3 1st Year (B.Com Hons)</option>
+                        <option value="+3 2nd Year (B.Com Hons)">+3 2nd Year (B.Com Hons)</option>
+                        <option value="+3 3rd Year (B.Com Hons)">+3 3rd Year (B.Com Hons)</option>
+                        <option value="B.Com (Hons/Prog)">B.Com (Hons / Prog) Full Pack</option>
+                      </optgroup>
+                      <optgroup label="Chartered Accountancy (CA)">
+                        <option value="CA Foundation">CA Foundation</option>
+                        <option value="CA Intermediate">CA Intermediate</option>
+                        <option value="CA Final">CA Final</option>
+                      </optgroup>
+                      <optgroup label="Cost &amp; Management Accountancy (CMA)">
+                        <option value="CMA Foundation">CMA Foundation</option>
+                        <option value="CMA Intermediate">CMA Intermediate</option>
+                        <option value="CMA Final">CMA Final</option>
+                      </optgroup>
                     </select>
                     <div class="invalid-feedback">Please select your target course.</div>
                   </div>
 
-                  <div class="col-md-4">
+                  <div class="col-md-6">
                     <label for="inquiryMarks10" class="form-label small fw-medium">Class 10th Marks (%)</label>
                     <input
                       type="number"
@@ -764,8 +1067,8 @@
                     <div class="invalid-feedback">Enter Class 10th percentage (30–100).</div>
                   </div>
 
-                  <div class="col-md-4" id="inquiryMarks12Group">
-                    <label for="inquiryMarks12" class="form-label small fw-medium">Class 12th Marks (%) <span class="text-secondary fw-normal">(CA / CMA)</span></label>
+                  <div class="col-md-6" id="inquiryMarks12Group">
+                    <label for="inquiryMarks12" class="form-label small fw-medium">Class 12th / +2 Marks (%) <span class="text-secondary fw-normal">(+3 / CA / CMA)</span></label>
                     <input
                       type="text"
                       class="form-control shadow-none ac-tabular"
@@ -773,14 +1076,22 @@
                       placeholder="e.g., 91.2 or Appearing"
                       required
                     />
-                    <div class="invalid-feedback">Enter Class 12th % or 'Appearing' for CA/CMA.</div>
+                    <div class="invalid-feedback">Enter Class 12th % or 'Appearing'.</div>
                   </div>
 
-                  <div class="col-md-4">
-                    <label for="inquiryMode" class="form-label small fw-medium">Preferred Mode</label>
+                  <div class="col-md-6">
+                    <label for="inquiryMode" class="form-label small fw-medium">Preferred Learning Mode</label>
                     <select id="inquiryMode" class="form-select shadow-none">
                       <option value="classroom">Offline Classroom</option>
-                      <option value="online">Live Interactive Online</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="inquiryBatchTiming" class="form-label small fw-medium">Preferred Batch Slot</label>
+                    <select id="inquiryBatchTiming" class="form-select shadow-none">
+                      <option value="Morning Batch (07:00 AM – 11:30 AM)">Morning Batch (07:00 AM – 11:30 AM)</option>
+                      <option value="Afternoon Batch (04:00 PM – 06:30 PM)">Afternoon Batch (04:00 PM – 06:30 PM)</option>
+                      <option value="Evening Batch (05:00 PM – 07:30 PM)">Evening Batch (05:00 PM – 07:30 PM)</option>
                     </select>
                   </div>
 
@@ -798,25 +1109,45 @@
                     </div>
                   </div>
 
+                  <!-- Dynamic Subjects Covered According to Selected Course -->
+                  <div class="col-12">
+                    <div id="inquirySubjectsPreview" class="ac-course-subjects-box p-3"></div>
+                  </div>
+
                   <!-- Live Course Fees Structure Panel -->
                   <div class="col-12">
                     <div id="inquiryFeePreview" class="ac-calc-summary p-3"></div>
                   </div>
 
                   <div class="col-12">
-                    <label for="inquiryNotes" class="form-label small fw-medium">Specific Subjects or Preferred Batch Timing</label>
+                    <label for="inquiryNotes" class="form-label small fw-medium">Additional Notes or Paper Preferences (Optional)</label>
                     <textarea
                       id="inquiryNotes"
                       class="form-control shadow-none"
                       rows="2"
-                      placeholder="Share preferred morning/evening batch or specific papers..."
+                      placeholder="Mention specific papers, group preference, or batch timing..."
                     ></textarea>
                   </div>
 
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input shadow-none"
+                        type="checkbox"
+                        id="inquiryDeclaration"
+                        required
+                      />
+                      <label class="form-check-label small text-secondary" for="inquiryDeclaration">
+                        I confirm that the above student, academic, and contact details are accurate for admission processing.
+                      </label>
+                      <div class="invalid-feedback">Please confirm the application declaration before submitting.</div>
+                    </div>
+                  </div>
+
                   <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
-                    <span class="ac-meta-line">No spam calls · Counseling by senior faculty only</span>
+                    <span class="ac-meta-line">No application fee · Counseling by senior faculty only</span>
                     <button type="submit" class="btn ac-btn-primary ac-btn-lg text-nowrap">
-                      Submit Admission Inquiry
+                      Submit Admission Application
                     </button>
                   </div>
                 </form>
@@ -826,8 +1157,194 @@
                   <div class="d-flex align-items-start gap-2">
                     <i class="bi bi-check-circle-fill mt-1"></i>
                     <div>
-                      <div class="fw-bold">Inquiry Registered Successfully</div>
+                      <div class="fw-bold">Admission Application Submitted</div>
                       <div id="inquiryConfirmationText" class="small"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Feedback Form & Verified Student Wall -->
+      <section id="feedback" class="ac-section-pad border-top">
+        <div class="container ac-container">
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-7" data-reveal>
+              <p class="ac-kicker mb-2">07 · Student Voice &amp; Classroom Reviews</p>
+              <h2 class="ac-section-title mb-3">Student Feedback &amp; Experience</h2>
+              <p class="ac-muted-copy mb-4">
+                Read candid feedback from our CA, CMA, +3 B.Com, and Class XI–XII commerce students, or share your own classroom and mock-test experience with faculty.
+              </p>
+
+              <!-- Summary Metrics -->
+              <div class="row g-3 mb-4">
+                <div class="col-4">
+                  <div class="ac-calc-summary p-3 h-100">
+                    <div class="ac-meta-line">Average Rating</div>
+                    <div id="feedbackAvgRating" class="h4 fw-bold ac-tabular mb-0 mt-1">5.0 / 5</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="ac-calc-summary p-3 h-100">
+                    <div class="ac-meta-line">Verified Reviews</div>
+                    <div id="feedbackCountReadout" class="h4 fw-bold ac-tabular mb-0 mt-1">3</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="ac-calc-summary p-3 h-100">
+                    <div class="ac-meta-line">Recommend Academy</div>
+                    <div id="feedbackRecommendReadout" class="h4 fw-bold ac-tabular mb-0 mt-1">100%</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Program Track Filter -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                <div class="ac-tab-bar" role="tablist" aria-label="Filter student feedback by track">
+                  <button type="button" class="ac-tab-btn active" data-feedback-track="all">All Feedback</button>
+                  <button type="button" class="ac-tab-btn" data-feedback-track="ca-cma">CA &amp; CMA</button>
+                  <button type="button" class="ac-tab-btn" data-feedback-track="boards">Class XI–XII</button>
+                  <button type="button" class="ac-tab-btn" data-feedback-track="bcom">+3 / B.Com</button>
+                </div>
+                <span id="feedbackFilterLabel" class="ac-meta-line ac-tabular">Showing 3 reviews</span>
+              </div>
+
+              <div id="studentFeedbackList" class="vstack gap-3"></div>
+            </div>
+
+            <!-- Right Column: Student Feedback Submission Form -->
+            <div class="col-lg-5" data-reveal data-reveal-delay="80">
+              <div class="ac-surface-card p-4 p-lg-5">
+                <p class="ac-kicker mb-2">Share Your Experience</p>
+                <h3 class="h4 fw-bold mb-2">Student Feedback Form</h3>
+                <p class="ac-muted-copy small mb-4">
+                  Your feedback helps faculty improve revision pace, workbook clarity, and test evaluation.
+                </p>
+
+                <form id="studentFeedbackForm" class="row g-3 needs-validation" novalidate>
+                  <div class="col-12">
+                    <label for="feedbackStudentName" class="form-label small fw-medium">Student Full Name</label>
+                    <input
+                      type="text"
+                      class="form-control shadow-none"
+                      id="feedbackStudentName"
+                      placeholder="e.g., Riya Panda"
+                      minlength="2"
+                      maxlength="80"
+                      required
+                    />
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="feedbackCourse" class="form-label small fw-medium">Course / Batch</label>
+                    <select id="feedbackCourse" class="form-select shadow-none" required>
+                      <option value="CA Foundation">CA Foundation</option>
+                      <option value="CA Intermediate">CA Intermediate</option>
+                      <option value="CA Final">CA Final</option>
+                      <option value="CMA Foundation">CMA Foundation</option>
+                      <option value="CMA Intermediate">CMA Intermediate</option>
+                      <option value="CMA Final">CMA Final</option>
+                      <option value="Class XI Commerce">Class XI Commerce</option>
+                      <option value="Class XII Commerce">Class XII Commerce</option>
+                      <option value="+3 1st Year (B.Com Hons)">+3 1st Year (B.Com Hons)</option>
+                      <option value="+3 2nd Year (B.Com Hons)">+3 2nd Year (B.Com Hons)</option>
+                      <option value="+3 3rd Year (B.Com Hons)">+3 3rd Year (B.Com Hons)</option>
+                      <option value="B.Com (Hons/Prog)">B.Com (Hons/Prog)</option>
+                      <option value="General / All Programs">General / All Programs</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="feedbackFaculty" class="form-label small fw-medium">Faculty / Mentorship</label>
+                    <select id="feedbackFaculty" class="form-select shadow-none">
+                      <option value="Overall Academy">Overall Academy</option>
+                      <option value="Dr. B. Hari Prasad Rao">Dr. B. Hari Prasad Rao</option>
+                      <option value="Mr. Suman Shetty">Mr. Suman Shetty</option>
+                      <option value="Mrs. Roja">Mrs. Roja</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="feedbackCategory" class="form-label small fw-medium">Feedback Focus</label>
+                    <select id="feedbackCategory" class="form-select shadow-none">
+                      <option value="Teaching Quality & Clarity">Teaching Quality &amp; Clarity</option>
+                      <option value="Study Material & Workbooks">Study Material &amp; Workbooks</option>
+                      <option value="Mock Tests & Evaluation">Mock Tests &amp; Evaluation</option>
+                      <option value="Doubt Clearing & Mentorship">Doubt Clearing &amp; Mentorship</option>
+                      <option value="Classroom & Online Support">Classroom &amp; Online Support</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="form-label small fw-medium mb-0">Overall Rating</span>
+                      <span id="feedbackRatingCaption" class="ac-meta-line ac-tabular">5 / 5 · Excellent</span>
+                    </div>
+                    <input type="hidden" id="feedbackRatingValue" value="5" />
+                    <div id="feedbackStarGroup" class="d-flex align-items-center gap-2" role="radiogroup" aria-label="Rate your experience from 1 to 5 stars">
+                      <button type="button" class="ac-star-btn is-active" data-star-value="1" aria-label="1 star">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
+                      </button>
+                      <button type="button" class="ac-star-btn is-active" data-star-value="2" aria-label="2 stars">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
+                      </button>
+                      <button type="button" class="ac-star-btn is-active" data-star-value="3" aria-label="3 stars">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
+                      </button>
+                      <button type="button" class="ac-star-btn is-active" data-star-value="4" aria-label="4 stars">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
+                      </button>
+                      <button type="button" class="ac-star-btn is-active" data-star-value="5" aria-label="5 stars">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="feedbackMessage" class="form-label small fw-medium">Your Feedback</label>
+                    <textarea
+                      id="feedbackMessage"
+                      class="form-control shadow-none"
+                      rows="3"
+                      minlength="8"
+                      maxlength="600"
+                      placeholder="Share what helped you most in classes, answer-sheet evaluation, or study notes..."
+                      required
+                    ></textarea>
+                    <div class="invalid-feedback">Please write at least 8 characters of feedback.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input shadow-none"
+                        type="checkbox"
+                        id="feedbackRecommendCheck"
+                        checked
+                      />
+                      <label class="form-check-label small text-secondary" for="feedbackRecommendCheck">
+                        I would recommend Anils Commerce Academy to fellow commerce students.
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12 pt-1">
+                    <button type="submit" id="feedbackSubmitBtn" class="btn ac-btn-primary w-100 text-nowrap">
+                      Submit Student Feedback
+                    </button>
+                  </div>
+                </form>
+
+                <div id="feedbackConfirmationAlert" class="alert alert-success mt-4 mb-0 d-none" role="alert">
+                  <div class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill mt-1"></i>
+                    <div>
+                      <div class="fw-bold">Feedback Published</div>
+                      <div id="feedbackConfirmationText" class="small"></div>
                     </div>
                   </div>
                 </div>
@@ -883,7 +1400,7 @@
               <span>Anils Commerce</span>
             </div>
             <p class="ac-light-muted small mb-0" style="max-width: 38ch;">
-              Dedicated coaching center for Class XI–XII Commerce, B.Com, Chartered Accountancy (CA), and Cost &amp; Management Accountancy (CMA).
+              Dedicated coaching center for Class XI–XII Commerce, +3 (B.Com Hons), Chartered Accountancy (CA), and Cost &amp; Management Accountancy (CMA).
             </p>
           </div>
           <div class="col-6 col-lg-3">
@@ -892,7 +1409,8 @@
               <li><a href="#subjects">All Commerce Subjects</a></li>
               <li><a href="#ca-cma">CA Foundation, Inter &amp; Final</a></li>
               <li><a href="#ca-cma">CMA Foundation, Inter &amp; Final</a></li>
-              <li><a href="#batches">Class XI–XII &amp; B.Com</a></li>
+              <li><a href="#contact">Class XI–XII, +3 &amp; Admission Form</a></li>
+              <li><a href="#feedback">Student Feedback &amp; Reviews</a></li>
             </ul>
           </div>
           <div class="col-6 col-lg-4">
@@ -905,8 +1423,19 @@
           </div>
         </div>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-4 small ac-light-muted">
-          <span>&copy; 2026 Anils Commerce Academy. All rights reserved.</span>
-          <span>Accountancy · Taxation · Law · Costing · Finance</span>
+          <span>&copy; <span id="footerCopyrightYear">2026</span> Anils Commerce Academy. All rights reserved.</span>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <span>Accountancy · Taxation · Law · Costing · Finance</span>
+            <button
+              type="button"
+              id="openStaffPortalBtn"
+              class="btn btn-link btn-sm p-0 text-decoration-none ac-light-muted"
+              data-bs-toggle="modal"
+              data-bs-target="#staffPortalModal"
+            >
+              <i class="bi bi-shield-lock me-1"></i>Counselor Portal
+            </button>
+          </div>
         </div>
       </div>
     </footer>
@@ -947,73 +1476,770 @@
         </div>
 
         <button id="syllabusEnrollBtn" type="button" class="btn ac-btn-primary w-100 text-nowrap">
-          Book Demo for This Subject
+          Apply for This Course
         </button>
       </div>
     </div>
 
-    <!-- Free Demo Booking Modal -->
+    <!-- Counselor / Admissions Portal Modal -->
     <div
       class="modal fade"
-      id="demoBookingModal"
+      id="staffPortalModal"
       tabindex="-1"
-      aria-labelledby="demoBookingModalLabel"
+      aria-labelledby="staffPortalModalLabel"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg">
           <div class="modal-header border-bottom p-4">
             <div>
-              <div class="ac-meta-line mb-1">2 Free Trial Sessions</div>
-              <h3 class="modal-title h5 fw-bold" id="demoBookingModalLabel">Book Your Free Demo Class</h3>
+              <div class="ac-meta-line mb-1">Anils Commerce Administration</div>
+              <h3 class="modal-title h5 fw-bold" id="staffPortalModalLabel">Counselor &amp; Admissions Portal</h3>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="staffRefreshBtn" class="btn btn-sm ac-btn-outline d-none">
+                <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+              </button>
+              <button type="button" id="staffSignOutBtn" class="btn btn-sm ac-btn-outline d-none">
+                Sign Out
+              </button>
+              <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+
+          <div class="modal-body p-4">
+            <!-- Backend Offline / Static Notice -->
+            <div id="staffPortalStaticNotice" class="alert alert-secondary mb-0 d-none" role="alert">
+              <div class="fw-semibold mb-1">Full-Stack Backend Required</div>
+              <div class="small">
+                This Counselor Portal connects to the Node.js Express backend (<code>/api/admin/*</code>). It works automatically in the full-stack server environment (<code>npm start</code>), while static-only hosts like GitHub Pages serve the public brochure site.
+              </div>
+            </div>
+
+            <!-- First-Run Passcode Setup -->
+            <div id="staffSetupSection" class="d-none">
+              <div class="ac-surface-card ac-portal-card p-4 mx-auto">
+                <p class="ac-kicker mb-1">First-Time Setup</p>
+                <h4 class="h5 fw-bold mb-2">Claim Counselor Passcode</h4>
+                <p class="small text-secondary mb-3">
+                  Set an initial staff passcode to protect student inquiries, evaluated answer sheets, and batch seat updates. This can also be configured via <code>ADMIN_PASSCODE</code> in server secrets.
+                </p>
+                <form id="staffSetupForm" class="row g-3" novalidate>
+                  <div class="col-12">
+                    <label for="staffSetupPasscode" class="form-label small fw-medium">New Staff Passcode (min 6 characters)</label>
+                    <input type="password" id="staffSetupPasscode" class="form-control shadow-none" minlength="6" required />
+                  </div>
+                  <div class="col-12">
+                    <div id="staffSetupError" class="text-danger small d-none"></div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn ac-btn-primary w-100">Save Passcode &amp; Open Portal</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Counselor Sign-In -->
+            <div id="staffLoginSection" class="d-none">
+              <div class="ac-surface-card ac-portal-card p-4 mx-auto">
+                <p class="ac-kicker mb-1">Staff Verification</p>
+                <h4 class="h5 fw-bold mb-2">Sign In to Counselor Portal</h4>
+                <p class="small text-secondary mb-3">
+                  Enter your staff passcode to review student admission inquiries, publish answer sheets, record transactions to the Excel sheet, and track month-end expenses.
+                </p>
+                <form id="staffLoginForm" class="row g-3" novalidate>
+                  <div class="col-12">
+                    <label for="staffLoginPasscode" class="form-label small fw-medium">Staff Passcode</label>
+                    <input type="password" id="staffLoginPasscode" class="form-control shadow-none" required />
+                  </div>
+                  <div class="col-12">
+                    <div id="staffLoginError" class="text-danger small d-none"></div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn ac-btn-primary w-100">Sign In</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Authenticated Dashboard -->
+            <div id="staffDashboardSection" class="d-none">
+              <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                  <div class="ac-calc-summary p-3 h-100">
+                    <div class="ac-meta-line">Total Inquiries</div>
+                    <div id="staffStatTotalInquiries" class="h4 fw-bold ac-tabular mb-0 mt-1">0</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="ac-calc-summary p-3 h-100">
+                    <div class="ac-meta-line">New Leads</div>
+                    <div id="staffStatNewInquiries" class="h4 fw-bold ac-tabular mb-0 mt-1">0</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="ac-calc-summary p-3 h-100">
+                    <div class="ac-meta-line">Checked Sheets</div>
+                    <div id="staffStatAnswerSheets" class="h4 fw-bold ac-tabular mb-0 mt-1">0</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="ac-calc-summary p-3 h-100">
+                    <div class="ac-meta-line">Student Reviews</div>
+                    <div id="staffStatTotalFeedback" class="h4 fw-bold ac-tabular mb-0 mt-1">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ac-tab-bar mb-4" role="tablist">
+                <button type="button" class="ac-tab-btn active" data-staff-tab="inquiries">Admission Inquiries</button>
+                <button type="button" class="ac-tab-btn" data-staff-tab="answer-sheets">Answer Sheets &amp; Scores</button>
+                <button type="button" class="ac-tab-btn" data-staff-tab="toppers">Monthly Toppers &amp; Prizes</button>
+                <button type="button" class="ac-tab-btn" data-staff-tab="batches">Manage Batch Seats</button>
+                <button type="button" class="ac-tab-btn" data-staff-tab="finance">Transactions &amp; Expenses</button>
+                <button type="button" class="ac-tab-btn" data-staff-tab="feedback">Student Feedback</button>
+                <button type="button" class="ac-tab-btn" data-staff-tab="notices">Notices &amp; Holidays</button>
+                <button type="button" class="ac-tab-btn" data-staff-tab="maintenance">Backup &amp; Passcode</button>
+              </div>
+
+              <div id="staffInquiriesPane"></div>
+              <div id="staffAnswerSheetsPane" class="d-none">
+                <div class="ac-calc-summary p-3 p-md-4 mb-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                      <div class="ac-kicker mb-0">Faculty Evaluation Upload</div>
+                      <h5 class="h6 fw-bold mb-0">Upload Checked Answer Sheet &amp; Record Score</h5>
+                    </div>
+                    <span class="ac-meta-line">PDF, JPG, PNG, or WEBP · Max 5 MB</span>
+                  </div>
+                  <form id="staffAnswerSheetForm" class="row g-3 needs-validation" novalidate>
+                    <div class="col-md-4">
+                      <label for="sheetStudentName" class="form-label small fw-medium">Student Name</label>
+                      <input type="text" id="sheetStudentName" class="form-control form-control-sm shadow-none" placeholder="e.g., Riya Panda" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="sheetCourse" class="form-label small fw-medium">Program</label>
+                      <select id="sheetCourse" class="form-select form-select-sm shadow-none" required>
+                        <option value="CA Foundation">CA Foundation</option>
+                        <option value="CA Intermediate">CA Intermediate</option>
+                        <option value="CA Final">CA Final</option>
+                        <option value="CMA Foundation">CMA Foundation</option>
+                        <option value="CMA Intermediate">CMA Intermediate</option>
+                        <option value="CMA Final">CMA Final</option>
+                        <option value="Class XI Commerce">Class XI Commerce</option>
+                        <option value="Class XII Commerce">Class XII Commerce</option>
+                        <option value="+3 1st Year (B.Com Hons)">+3 1st Year (B.Com Hons)</option>
+                        <option value="+3 2nd Year (B.Com Hons)">+3 2nd Year (B.Com Hons)</option>
+                        <option value="+3 3rd Year (B.Com Hons)">+3 3rd Year (B.Com Hons)</option>
+                        <option value="B.Com (Hons/Prog)">B.Com (Hons/Prog)</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="sheetTestTitle" class="form-label small fw-medium">Test / Paper Name</label>
+                      <input type="text" id="sheetTestTitle" class="form-control form-control-sm shadow-none" placeholder="e.g., Accounts Grand Test 01" required />
+                    </div>
+                    <div class="col-6 col-md-2">
+                      <label for="sheetScore" class="form-label small fw-medium">Score</label>
+                      <input type="number" id="sheetScore" min="0" max="1000" step="0.5" class="form-control form-control-sm shadow-none ac-tabular" placeholder="92" required />
+                    </div>
+                    <div class="col-6 col-md-2">
+                      <label for="sheetMaxScore" class="form-label small fw-medium">Out Of</label>
+                      <input type="number" id="sheetMaxScore" min="1" max="1000" step="1" value="100" class="form-control form-control-sm shadow-none ac-tabular" required />
+                    </div>
+                    <div class="col-md-3">
+                      <label for="sheetCheckedBy" class="form-label small fw-medium">Checked By</label>
+                      <select id="sheetCheckedBy" class="form-select form-select-sm shadow-none">
+                        <option value="Dr. B. Hari Prasad Rao">Dr. B. Hari Prasad Rao</option>
+                        <option value="Mr. Suman Shetty">Mr. Suman Shetty</option>
+                        <option value="Mrs. Roja">Mrs. Roja</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label for="sheetMonthInput" class="form-label small fw-medium">Test Month</label>
+                      <input type="month" id="sheetMonthInput" class="form-control form-control-sm shadow-none ac-tabular" />
+                    </div>
+                    <div class="col-md-3">
+                      <label for="sheetFileInput" class="form-label small fw-medium">Checked Answer Sheet File</label>
+                      <input type="file" id="sheetFileInput" class="form-control form-control-sm shadow-none" accept=".pdf,.jpg,.jpeg,.png,.webp" required />
+                    </div>
+                    <div class="col-md-9">
+                      <label for="sheetRemarks" class="form-label small fw-medium">Evaluation Remarks (Optional)</label>
+                      <input type="text" id="sheetRemarks" class="form-control form-control-sm shadow-none" placeholder="e.g., Neat working notes & Ind AS citations" />
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                      <button type="submit" id="sheetUploadSubmitBtn" class="btn btn-sm ac-btn-primary w-100 text-nowrap">
+                        Upload &amp; Publish Score
+                      </button>
+                    </div>
+                    <div class="col-12">
+                      <div id="sheetUploadError" class="text-danger small d-none"></div>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div class="fw-semibold small">Published Checked Answer Sheets (Highest to Lowest Score)</div>
+                  <span id="staffSheetsCountLabel" class="ac-meta-line ac-tabular">0 scripts</span>
+                </div>
+                <div id="staffAnswerSheetsList"></div>
+              </div>
+
+              <!-- Monthly Toppers & Prize Month Manager -->
+              <div id="staffToppersPane" class="d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                  <div>
+                    <div class="ac-kicker mb-1">Monthly Merit &amp; Top 3 Awards</div>
+                    <h4 class="h5 fw-bold mb-1">Every Month&rsquo;s Top Students &amp; Prize Month Manager</h4>
+                    <p class="small text-secondary mb-0">
+                      Record top student scores for any month and configure the 1st, 2nd &amp; 3rd Prize awards for that Prize Month. Checked Answer Sheets for the selected month also rank automatically.
+                    </p>
+                  </div>
+                  <div>
+                    <label for="staffTopperMonthInput" class="form-label small fw-medium mb-1">Manage Month</label>
+                    <input type="month" id="staffTopperMonthInput" class="form-control form-control-sm shadow-none ac-tabular" />
+                  </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                  <!-- Configure Prize Month for Top 3 -->
+                  <div class="col-lg-6">
+                    <div class="ac-calc-summary p-3 p-md-4 h-100">
+                      <div class="ac-kicker mb-0">Prize Month Settings</div>
+                      <h5 class="h6 fw-bold mb-3">Configure Top 3 Prizes for Selected Month</h5>
+                      <form id="staffPrizeMonthForm" class="row g-2">
+                        <div class="col-12">
+                          <div class="form-check">
+                            <input type="checkbox" class="form-check-input shadow-none" id="prizeMonthActiveCheck" checked />
+                            <label class="form-check-label small fw-semibold" for="prizeMonthActiveCheck">
+                              Designate as Prize Month for Top 3 Students
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <label for="prizeTitleInput" class="form-label small fw-medium mb-1">Prize Month Title</label>
+                          <input type="text" id="prizeTitleInput" class="form-control form-control-sm shadow-none" placeholder="e.g., December 2026 Merit Prize Month" />
+                        </div>
+                        <div class="col-12">
+                          <label for="prize1Input" class="form-label small fw-medium mb-1">1st Prize (Rank #1)</label>
+                          <input type="text" id="prize1Input" class="form-control form-control-sm shadow-none" placeholder="1st Prize · Gold Merit Trophy + ₹1,500 Fee Scholarship" />
+                        </div>
+                        <div class="col-12">
+                          <label for="prize2Input" class="form-label small fw-medium mb-1">2nd Prize (Rank #2)</label>
+                          <input type="text" id="prize2Input" class="form-control form-control-sm shadow-none" placeholder="2nd Prize · Silver Merit Medal + ₹1,000 Book Grant" />
+                        </div>
+                        <div class="col-12">
+                          <label for="prize3Input" class="form-label small fw-medium mb-1">3rd Prize (Rank #3)</label>
+                          <input type="text" id="prize3Input" class="form-control form-control-sm shadow-none" placeholder="3rd Prize · Bronze Merit Medal + ₹500 Study Voucher" />
+                        </div>
+                        <div class="col-12">
+                          <label for="prizeNoteInput" class="form-label small fw-medium mb-1">Award / Ceremony Note</label>
+                          <input type="text" id="prizeNoteInput" class="form-control form-control-sm shadow-none" placeholder="e.g., Prizes awarded on 2nd Jan at Gandhi Nagar Campus" />
+                        </div>
+                        <div class="col-12 pt-2">
+                          <button type="submit" id="savePrizeMonthBtn" class="btn btn-sm ac-btn-primary w-100 text-nowrap">
+                            Save Prize Month Configuration
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+
+                  <!-- Record Student into Monthly Leaderboard -->
+                  <div class="col-lg-6">
+                    <div class="ac-calc-summary p-3 p-md-4 h-100">
+                      <div class="ac-kicker mb-0">Add Student Score</div>
+                      <h5 class="h6 fw-bold mb-3">Record Top Student for Selected Month</h5>
+                      <form id="staffMonthlyTopperForm" class="row g-2 needs-validation" novalidate>
+                        <div class="col-12">
+                          <label for="topperStudentName" class="form-label small fw-medium mb-1">Student Name</label>
+                          <input type="text" id="topperStudentName" class="form-control form-control-sm shadow-none" placeholder="e.g., Riya Panda" required />
+                        </div>
+                        <div class="col-md-6">
+                          <label for="topperCourse" class="form-label small fw-medium mb-1">Course / Program</label>
+                          <select id="topperCourse" class="form-select form-select-sm shadow-none" required>
+                            <option value="CA Foundation">CA Foundation</option>
+                            <option value="CA Intermediate">CA Intermediate</option>
+                            <option value="CA Final">CA Final</option>
+                            <option value="CMA Foundation">CMA Foundation</option>
+                            <option value="CMA Intermediate">CMA Intermediate</option>
+                            <option value="CMA Final">CMA Final</option>
+                            <option value="Class XI Commerce">Class XI Commerce</option>
+                            <option value="Class XII Commerce">Class XII Commerce</option>
+                            <option value="+3 1st Year (B.Com Hons)">+3 1st Year (B.Com Hons)</option>
+                            <option value="+3 2nd Year (B.Com Hons)">+3 2nd Year (B.Com Hons)</option>
+                            <option value="+3 3rd Year (B.Com Hons)">+3 3rd Year (B.Com Hons)</option>
+                            <option value="B.Com (Hons/Prog)">B.Com (Hons/Prog)</option>
+                          </select>
+                        </div>
+                        <div class="col-md-6">
+                          <label for="topperTestTitle" class="form-label small fw-medium mb-1">Exam / Test Name</label>
+                          <input type="text" id="topperTestTitle" class="form-control form-control-sm shadow-none" placeholder="e.g., Monthly Grand Mock Test" required />
+                        </div>
+                        <div class="col-6">
+                          <label for="topperScore" class="form-label small fw-medium mb-1">Marks Scored</label>
+                          <input type="number" id="topperScore" min="0" max="1000" step="0.5" class="form-control form-control-sm shadow-none ac-tabular" placeholder="96" required />
+                        </div>
+                        <div class="col-6">
+                          <label for="topperMaxScore" class="form-label small fw-medium mb-1">Total Marks</label>
+                          <input type="number" id="topperMaxScore" min="1" max="1000" step="1" value="100" class="form-control form-control-sm shadow-none ac-tabular" required />
+                        </div>
+                        <div class="col-12">
+                          <label for="topperRemarks" class="form-label small fw-medium mb-1">Faculty Remarks (Optional)</label>
+                          <input type="text" id="topperRemarks" class="form-control form-control-sm shadow-none" placeholder="e.g., Strong Ind AS workings and neat presentation" />
+                        </div>
+                        <div class="col-12">
+                          <div id="topperFormError" class="text-danger small d-none"></div>
+                        </div>
+                        <div class="col-12 pt-2">
+                          <button type="submit" id="topperSubmitBtn" class="btn btn-sm ac-btn-primary w-100 text-nowrap">
+                            Add Student &amp; Update Top 3
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Selected Month Ranked Preview Inside Portal -->
+                <div class="ac-surface-card p-3 p-md-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                      <div class="ac-kicker mb-0">Live Monthly Ranking</div>
+                      <h5 id="staffTopperMonthHeading" class="h6 fw-bold mb-0">Ranked Top Students &amp; Top 3 Prize Holders</h5>
+                    </div>
+                    <span id="staffTopperCountLabel" class="ac-meta-line ac-tabular">0 students</span>
+                  </div>
+                  <div id="staffMonthlyToppersList"></div>
+                </div>
+              </div>
+
+              <div id="staffBatchesPane" class="d-none"></div>
+
+              <div id="staffFeedbackPane" class="d-none"></div>
+
+              <!-- Announcements, Events & Holidays Manager -->
+              <div id="staffNoticesPane" class="d-none">
+                <div class="ac-calc-summary p-3 p-md-4 mb-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                      <div class="ac-kicker mb-0">Live Campus Bulletin</div>
+                      <h5 class="h6 fw-bold mb-0">Post Announcement, Event, or Holiday</h5>
+                    </div>
+                    <span class="ac-meta-line">Updates the scrolling ticker bar below the hero immediately</span>
+                  </div>
+                  <form id="staffNoticeForm" class="row g-3 needs-validation" novalidate>
+                    <div class="col-md-3">
+                      <label for="noticeCategorySelect" class="form-label small fw-medium">Category</label>
+                      <select id="noticeCategorySelect" class="form-select form-select-sm shadow-none" required>
+                        <option value="announcement">Announcement</option>
+                        <option value="event">Event / Workshop</option>
+                        <option value="holiday">Holiday Notice</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="noticeDateInput" class="form-label small fw-medium">Date</label>
+                      <input type="date" id="noticeDateInput" class="form-control form-control-sm shadow-none ac-tabular" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="noticeTitleInput" class="form-label small fw-medium">Headline / Title</label>
+                      <input
+                        type="text"
+                        id="noticeTitleInput"
+                        class="form-control form-control-sm shadow-none"
+                        placeholder="e.g., Makar Sankranti Holiday — Campus Closed"
+                        minlength="4"
+                        maxlength="140"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-9">
+                      <label for="noticeDetailsInput" class="form-label small fw-medium">Details / Schedule Note (Optional)</label>
+                      <input
+                        type="text"
+                        id="noticeDetailsInput"
+                        class="form-control form-control-sm shadow-none"
+                        placeholder="e.g., Regular morning & evening batches resume on 15 Jan 2027."
+                        maxlength="400"
+                      />
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                      <button type="submit" id="noticeSubmitBtn" class="btn btn-sm ac-btn-primary w-100 text-nowrap">
+                        Publish to Ticker
+                      </button>
+                    </div>
+                    <div class="col-12">
+                      <div id="noticeFormError" class="text-danger small d-none"></div>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div class="fw-semibold small">Scheduled Announcements, Events &amp; Holidays</div>
+                  <span id="staffNoticesCountLabel" class="ac-meta-line ac-tabular">0 notices</span>
+                </div>
+                <div id="staffNoticesList"></div>
+              </div>
+
+              <!-- No-Code Backup, Restore & Passcode Manager -->
+              <div id="staffMaintenancePane" class="d-none">
+                <div class="row g-4">
+                  <div class="col-lg-6">
+                    <div class="ac-surface-card p-4 h-100">
+                      <div class="ac-kicker mb-1">Automatic &amp; One-Click Protection</div>
+                      <h5 class="h6 fw-bold mb-2">Backup &amp; Restore Website Data</h5>
+                      <p class="small text-secondary mb-3">
+                        Your website automatically saves daily rolling snapshots on the server and keeps your Excel sheet up to date. Download a complete backup (records and uploaded answer sheets) anytime, or restore from a saved <code>.json</code> backup with one click.
+                      </p>
+
+                      <button type="button" id="downloadSiteBackupBtn" class="btn btn-sm ac-btn-primary w-100 mb-4 text-nowrap">
+                        <i class="bi bi-cloud-arrow-down me-1"></i>Download Full Site Backup (.json)
+                      </button>
+
+                      <form id="staffRestoreBackupForm" class="border-top pt-3">
+                        <label for="restoreBackupFileInput" class="form-label small fw-medium">Restore from a Saved Backup File</label>
+                        <input
+                          type="file"
+                          id="restoreBackupFileInput"
+                          accept=".json,application/json"
+                          class="form-control form-control-sm shadow-none mb-2"
+                          required
+                        />
+                        <div id="restoreBackupError" class="text-danger small d-none mb-2"></div>
+                        <button type="submit" id="restoreBackupBtn" class="btn btn-sm ac-btn-outline w-100 text-nowrap">
+                          <i class="bi bi-arrow-counterclockwise me-1"></i>Restore Selected Backup
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="ac-surface-card p-4 h-100">
+                      <div class="ac-kicker mb-1">Staff Access Security</div>
+                      <h5 class="h6 fw-bold mb-2">Change Staff Passcode</h5>
+                      <p class="small text-secondary mb-3">
+                        Update your Counselor Portal passcode anytime without touching code or configuration files. Passcodes are hashed securely on the server.
+                      </p>
+                      <form id="staffChangePasscodeForm" class="row g-3" novalidate>
+                        <div class="col-12">
+                          <label for="currentPasscodeInput" class="form-label small fw-medium">Current Passcode</label>
+                          <input type="password" id="currentPasscodeInput" class="form-control form-control-sm shadow-none" required />
+                        </div>
+                        <div class="col-12">
+                          <label for="newPasscodeInput" class="form-label small fw-medium">New Passcode (min 6 characters)</label>
+                          <input type="password" id="newPasscodeInput" class="form-control form-control-sm shadow-none" minlength="6" maxlength="128" required />
+                        </div>
+                        <div class="col-12">
+                          <div id="changePasscodeMessage" class="small d-none"></div>
+                        </div>
+                        <div class="col-12">
+                          <button type="submit" id="changePasscodeBtn" class="btn btn-sm ac-btn-primary w-100 text-nowrap">
+                            Update Staff Passcode
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transactions Excel Ledger & Month-End Expense Tracker -->
+              <div id="staffFinancePane" class="d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                  <div>
+                    <div class="ac-kicker mb-1">Excel Workbook · transactions-ledger.xlsx</div>
+                    <h4 class="h5 fw-bold mb-1">Transactions Ledger &amp; Month-End Expense Tracker</h4>
+                    <p class="small text-secondary mb-0">
+                      Every transaction automatically updates the server Excel workbook (<code>.xlsx</code>) with separate sheets for Ledger, Month-End Summary, and Expense Categories.
+                    </p>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                      <label for="financeMonthInput" class="form-label small fw-medium mb-1">Tracking Month</label>
+                      <input type="month" id="financeMonthInput" class="form-control form-control-sm shadow-none ac-tabular" />
+                    </div>
+                    <button type="button" id="exportMonthExcelBtn" class="btn btn-sm ac-btn-outline text-nowrap">
+                      <i class="bi bi-file-earmark-spreadsheet me-1"></i>Export Month (.xlsx)
+                    </button>
+                    <button type="button" id="exportAllExcelBtn" class="btn btn-sm ac-btn-primary text-nowrap">
+                      <i class="bi bi-download me-1"></i>Export Full Excel (.xlsx)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Selected Month Financial Snapshot -->
+                <div class="row g-3 mb-4">
+                  <div class="col-6 col-md-3">
+                    <div class="ac-calc-summary p-3 h-100">
+                      <div class="ac-meta-line">Month Income</div>
+                      <div id="financeMonthIncome" class="h5 fw-bold ac-tabular ac-txn-income mb-0 mt-1">₹0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="ac-calc-summary p-3 h-100">
+                      <div class="ac-meta-line">Month Expenses</div>
+                      <div id="financeMonthExpense" class="h5 fw-bold ac-tabular ac-txn-expense mb-0 mt-1">₹0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="ac-calc-summary p-3 h-100">
+                      <div class="ac-meta-line">Month Net Balance</div>
+                      <div id="financeMonthNet" class="h5 fw-bold ac-tabular mb-0 mt-1">₹0</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="ac-calc-summary p-3 h-100">
+                      <div class="ac-meta-line">Month-End Status</div>
+                      <div id="financeMonthStatus" class="fw-bold small mt-1">Open</div>
+                      <div id="financeMonthRatio" class="ac-meta-line ac-tabular mt-1">0% expense ratio</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Record Transaction Form -->
+                <div class="ac-calc-summary p-3 p-md-4 mb-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                      <div class="ac-kicker mb-0">Live Excel Entry</div>
+                      <h5 class="h6 fw-bold mb-0">Record Income or Expense Transaction</h5>
+                    </div>
+                    <span class="ac-meta-line">Synced directly to Excel (.xlsx)</span>
+                  </div>
+                  <form id="staffTransactionForm" class="row g-3 needs-validation" novalidate>
+                    <div class="col-6 col-md-3">
+                      <label for="txnTypeSelect" class="form-label small fw-medium">Transaction Type</label>
+                      <select id="txnTypeSelect" class="form-select form-select-sm shadow-none" required>
+                        <option value="expense">Expense (Debit)</option>
+                        <option value="income">Income (Fee / Credit)</option>
+                      </select>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <label for="txnDateInput" class="form-label small fw-medium">Date</label>
+                      <input type="date" id="txnDateInput" class="form-control form-control-sm shadow-none ac-tabular" required />
+                    </div>
+                    <div class="col-md-3">
+                      <label for="txnCategorySelect" class="form-label small fw-medium">Category</label>
+                      <select id="txnCategorySelect" class="form-select form-select-sm shadow-none" required></select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="txnAmountInput" class="form-label small fw-medium">Amount (₹)</label>
+                      <input type="number" id="txnAmountInput" min="1" max="10000000" step="0.01" class="form-control form-control-sm shadow-none ac-tabular" placeholder="e.g., 4500" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="txnPartyInput" class="form-label small fw-medium">Student / Faculty / Vendor</label>
+                      <input type="text" id="txnPartyInput" class="form-control form-control-sm shadow-none" placeholder="e.g., Faculty Payout / Electricity Board" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="txnCourseSelect" class="form-label small fw-medium">Course / Wing</label>
+                      <select id="txnCourseSelect" class="form-select form-select-sm shadow-none">
+                        <option value="General / Campus">General / Campus</option>
+                        <option value="Class XI Commerce">Class XI Commerce</option>
+                        <option value="Class XII Commerce">Class XII Commerce</option>
+                        <option value="+3 1st Year (B.Com Hons)">+3 1st Year (B.Com Hons)</option>
+                        <option value="+3 2nd Year (B.Com Hons)">+3 2nd Year (B.Com Hons)</option>
+                        <option value="+3 3rd Year (B.Com Hons)">+3 3rd Year (B.Com Hons)</option>
+                        <option value="B.Com (Hons/Prog)">B.Com (Hons/Prog)</option>
+                        <option value="CA Foundation">CA Foundation</option>
+                        <option value="CA Intermediate">CA Intermediate</option>
+                        <option value="CA Final">CA Final</option>
+                        <option value="CMA Foundation">CMA Foundation</option>
+                        <option value="CMA Intermediate">CMA Intermediate</option>
+                        <option value="CMA Final">CMA Final</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="txnPaymentModeSelect" class="form-label small fw-medium">Payment Mode</label>
+                      <select id="txnPaymentModeSelect" class="form-select form-select-sm shadow-none">
+                        <option value="UPI">UPI</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Card">Card</option>
+                        <option value="Cheque">Cheque</option>
+                      </select>
+                    </div>
+                    <div class="col-md-9">
+                      <label for="txnNotesInput" class="form-label small fw-medium">Notes / Bill Reference (Optional)</label>
+                      <input type="text" id="txnNotesInput" class="form-control form-control-sm shadow-none" placeholder="e.g., Receipt #402 / Monthly bill audit" />
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                      <button type="submit" id="txnSubmitBtn" class="btn btn-sm ac-btn-primary w-100 text-nowrap">
+                        Record to Excel
+                      </button>
+                    </div>
+                    <div class="col-12">
+                      <div id="txnFormError" class="text-danger small d-none"></div>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Month-End Expense Breakdown & Closing Control -->
+                <div class="row g-4 mb-4">
+                  <div class="col-lg-6">
+                    <div class="ac-surface-card p-3 p-md-4 h-100">
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                          <div class="ac-kicker mb-0">Category Breakdown</div>
+                          <h5 class="h6 fw-bold mb-0">Month-End Expense Tracking</h5>
+                        </div>
+                        <span id="financeBreakdownMonthLabel" class="ac-meta-line"></span>
+                      </div>
+                      <div id="financeCategoryBreakdown" class="d-flex flex-column gap-2"></div>
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="ac-surface-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                      <div>
+                        <div class="ac-kicker mb-0">End-of-Month Reconciliation</div>
+                        <h5 class="h6 fw-bold mb-2">Close &amp; Audit Month-End Expenses</h5>
+                        <p class="small text-secondary mb-3">
+                          Review monthly expenses at month-end and save a reconciliation note to lock the month's summary in the Excel workbook.
+                        </p>
+                        <form id="staffMonthClosingForm" class="row g-2">
+                          <div class="col-12">
+                            <label for="monthClosingRemarks" class="form-label small fw-medium">Month-End Audit / Expense Notes</label>
+                            <textarea
+                              id="monthClosingRemarks"
+                              rows="2"
+                              class="form-control form-control-sm shadow-none"
+                              placeholder="e.g., All faculty honorariums, campus rent, electricity, and printing bills reconciled."
+                            ></textarea>
+                          </div>
+                          <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                            <button type="submit" id="closeMonthBtn" class="btn btn-sm ac-btn-primary text-nowrap">
+                              Close Month-End Expenses
+                            </button>
+                            <button type="button" id="reopenMonthBtn" class="btn btn-sm ac-btn-outline text-nowrap d-none">
+                              Reopen Month
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                      <div id="monthClosingMeta" class="ac-meta-line mt-3"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Month-by-Month Expense History -->
+                <div class="ac-surface-card p-3 p-md-4 mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                      <div class="ac-kicker mb-0">Monthly Ledger Rollup</div>
+                      <h5 class="h6 fw-bold mb-0">End-of-Month Expense History</h5>
+                    </div>
+                    <span class="ac-meta-line">Click any month to inspect or export</span>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0 ac-batch-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Month</th>
+                          <th scope="col" class="text-end">Income</th>
+                          <th scope="col" class="text-end">Expenses</th>
+                          <th scope="col" class="text-end">Net Balance</th>
+                          <th scope="col">Top Expense</th>
+                          <th scope="col">Status</th>
+                          <th scope="col" class="text-end">Excel</th>
+                        </tr>
+                      </thead>
+                      <tbody id="monthlyExpenseHistoryBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Transactions Ledger List -->
+                <div class="ac-surface-card p-3 p-md-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                      <div class="ac-kicker mb-0">Recorded Entries</div>
+                      <h5 class="h6 fw-bold mb-0">Transactions in Excel Sheet</h5>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <select id="txnFilterScope" class="form-select form-select-sm shadow-none w-auto">
+                        <option value="month">Selected Month Only</option>
+                        <option value="all">All Months</option>
+                      </select>
+                      <select id="txnFilterType" class="form-select form-select-sm shadow-none w-auto">
+                        <option value="all">All Types</option>
+                        <option value="expense">Expenses Only</option>
+                        <option value="income">Income Only</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div id="staffTransactionsList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campus Announcements, Events & Holidays Modal -->
+    <div
+      class="modal fade"
+      id="noticesBoardModal"
+      tabindex="-1"
+      aria-labelledby="noticesBoardLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-bottom p-4">
+            <div>
+              <p class="ac-kicker mb-1">Academic Bulletin</p>
+              <h3 class="modal-title h4 fw-bold" id="noticesBoardLabel">Announcements, Events &amp; Holidays</h3>
             </div>
             <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body p-4">
-            <form id="demoModalForm" class="row g-3 needs-validation" novalidate>
-              <div class="col-12">
-                <label for="modalStudentName" class="form-label small fw-medium">Student Name</label>
-                <input type="text" class="form-control shadow-none" id="modalStudentName" required />
-                <div class="invalid-feedback">Please enter your name.</div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+              <div class="ac-tab-bar" role="tablist" aria-label="Filter notices by type">
+                <button type="button" class="ac-tab-btn active" data-notice-filter="all">All</button>
+                <button type="button" class="ac-tab-btn" data-notice-filter="announcement">Announcements</button>
+                <button type="button" class="ac-tab-btn" data-notice-filter="event">Events</button>
+                <button type="button" class="ac-tab-btn" data-notice-filter="holiday">Holidays</button>
               </div>
-              <div class="col-12">
-                <label for="modalStudentPhone" class="form-label small fw-medium">WhatsApp / Mobile Number</label>
-                <input
-                  type="tel"
-                  class="form-control shadow-none ac-tabular"
-                  id="modalStudentPhone"
-                  pattern="^[0-9+\-\s]{10,15}$"
-                  required
-                />
-                <div class="invalid-feedback">Enter a valid 10-digit mobile number.</div>
-              </div>
-              <div class="col-12">
-                <label for="modalCourseSelect" class="form-label small fw-medium">Course Track</label>
-                <select id="modalCourseSelect" class="form-select shadow-none" required>
-                  <option value="CA Foundation">CA Foundation</option>
-                  <option value="CA Intermediate">CA Intermediate</option>
-                  <option value="CA Final">CA Final</option>
-                  <option value="CMA Foundation">CMA Foundation</option>
-                  <option value="CMA Intermediate">CMA Intermediate</option>
-                  <option value="CMA Final">CMA Final</option>
-                  <option value="Class XI Commerce">Class XI Commerce</option>
-                  <option value="Class XII Commerce">Class XII Commerce</option>
-                  <option value="B.Com (Hons/Prog)">B.Com (Hons / Prog)</option>
-                </select>
-              </div>
-              <div class="col-12">
-                <label for="modalModeSelect" class="form-label small fw-medium">Preferred Mode</label>
-                <select id="modalModeSelect" class="form-select shadow-none">
-                  <option value="Offline Classroom">Offline Classroom</option>
-                  <option value="Live Interactive Online">Live Interactive Online</option>
-                </select>
-              </div>
-              <div class="col-12 pt-2">
-                <button type="submit" class="btn ac-btn-primary w-100 text-nowrap">
-                  Confirm Free Demo Seat
-                </button>
-              </div>
-            </form>
+              <span id="noticesModalCountLabel" class="ac-meta-line ac-tabular">0 items</span>
+            </div>
+            <div id="noticesModalList" class="vstack gap-3"></div>
+          </div>
+          <div class="modal-footer border-top px-4 py-3 d-flex justify-content-between align-items-center">
+            <span class="ac-meta-line">Gandhi Nagar Campus · Academic Calendar Updates</span>
+            <button type="button" id="openNoticesManageBtn" class="btn btn-sm ac-btn-outline text-nowrap">
+              <i class="bi bi-pencil-square me-1"></i>Staff Notice Desk
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checked Answer Sheet Preview Modal -->
+    <div
+      class="modal fade"
+      id="answerSheetPreviewModal"
+      tabindex="-1"
+      aria-labelledby="answerSheetPreviewLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-bottom p-4">
+            <div>
+              <div id="previewSheetMeta" class="ac-meta-line mb-1"></div>
+              <h3 class="modal-title h5 fw-bold" id="previewSheetLabel">Checked Answer Sheet</h3>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <a id="previewSheetDownloadLink" href="#" download class="btn btn-sm ac-btn-primary text-nowrap">
+                <i class="bi bi-download me-1"></i>Download
+              </a>
+              <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+          <div class="modal-body p-4">
+            <div class="ac-calc-summary p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div id="previewSheetScoreBadge" class="fw-bold ac-tabular"></div>
+              <div id="previewSheetRemarks" class="small text-secondary"></div>
+            </div>
+            <div id="previewSheetViewport" class="ac-sheet-preview-box"></div>
           </div>
         </div>
       </div>

@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anils Commerce — Architectural Website Wireframe</title>
+    <style>
+      :root {
+        --wf-bg: #f4f5f7;
+        --wf-paper: #ffffff;
+        --wf-ink: #1e293b;
+        --wf-muted: #64748b;
+        --wf-line: #cbd5e1;
+        --wf-line-strong: #94a3b8;
+        --wf-fill: #e2e8f0;
+        --wf-fill-soft: #f1f5f9;
+        --wf-dark: #1e293b;
+        --wf-dark-card: #334155;
+        --wf-accent: #1d4ed8;
+        --wf-accent-soft: #eff6ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background: var(--wf-bg);
+        color: var(--wf-ink);
+        line-height: 1.45;
+      }
+
+      .wf-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #0f172a;
+        color: #f8fafc;
+        border-bottom: 1px solid #334155;
+        padding: 12px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .wf-toolbar-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .wf-badge {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 3px;
+        background: #1e293b;
+        border: 1px solid #475569;
+        color: #93c5fd;
+      }
+
+      .wf-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .wf-btn {
+        appearance: none;
+        border: 1px solid #475569;
+        background: #1e293b;
+        color: #e2e8f0;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .wf-btn:hover {
+        background: #334155;
+      }
+
+      .wf-btn.active {
+        background: var(--wf-accent);
+        border-color: var(--wf-accent);
+        color: #ffffff;
+      }
+
+      .wf-stage {
+        padding: 28px 16px 64px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .wf-canvas {
+        width: 100%;
+        max-width: 1140px;
+        background: var(--wf-paper);
+        border: 2px solid var(--wf-line-strong);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+        transition: max-width 220ms ease;
+      }
+
+      .wf-canvas.is-tablet {
+        max-width: 768px;
+      }
+
+      .wf-canvas.is-mobile {
+        max-width: 400px;
+      }
+
+      .wf-browser-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        background: var(--wf-fill-soft);
+        border-bottom: 2px solid var(--wf-line-strong);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: var(--wf-muted);
+      }
+
+      .wf-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .wf-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 1.5px solid var(--wf-line-strong);
+        background: var(--wf-paper);
+      }
+
+      .wf-section {
+        position: relative;
+        padding: 36px 28px;
+        border-bottom: 1.5px dashed var(--wf-line-strong);
+      }
+
+      .wf-section.is-tinted {
+        background: var(--wf-fill-soft);
+      }
+
+      .wf-section.is-dark {
+        background: var(--wf-dark);
+        color: #f8fafc;
+      }
+
+      .wf-anno {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--wf-accent);
+        background: var(--wf-accent-soft);
+        border: 1px solid #bfdbfe;
+        padding: 2px 8px;
+        border-radius: 3px;
+        margin-bottom: 14px;
+      }
+
+      .wf-section.is-dark .wf-anno {
+        background: #1e3a8a;
+        border-color: #3b82f6;
+        color: #dbeafe;
+      }
+
+      body.hide-annotations .wf-anno {
+        display: none;
+      }
+
+      .wf-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .wf-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .wf-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .wf-cols-7-5 {
+        grid-template-columns: 7fr 5fr;
+      }
+
+      .wf-cols-5-7 {
+        grid-template-columns: 5fr 7fr;
+      }
+
+      .wf-cols-8-4 {
+        grid-template-columns: 8fr 4fr;
+      }
+
+      .wf-canvas.is-mobile .wf-cols-2,
+      .wf-canvas.is-mobile .wf-cols-3,
+      .wf-canvas.is-mobile .wf-cols-7-5,
+      .wf-canvas.is-mobile .wf-cols-5-7,
+      .wf-canvas.is-mobile .wf-cols-8-4 {
+        grid-template-columns: 1fr;
+      }
+
+      @media (max-width: 780px) {
+        .wf-cols-2,
+        .wf-cols-3,
+        .wf-cols-7-5,
+        .wf-cols-5-7,
+        .wf-cols-8-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .wf-box {
+        border: 1.5px solid var(--wf-line-strong);
+        background: var(--wf-paper);
+        padding: 14px;
+        border-radius: 3px;
+      }
+
+      .wf-section.is-dark .wf-box {
+        background: var(--wf-dark-card);
+        border-color: #64748b;
+        color: #f8fafc;
+      }
+
+      .wf-nav {
+        padding: 14px 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 2px solid var(--wf-line-strong);
+        background: var(--wf-paper);
+      }
+
+      .wf-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .wf-crest {
+        width: 28px;
+        height: 28px;
+        border: 1.5px solid var(--wf-ink);
+        background: var(--wf-fill);
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .wf-nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 12px;
+        color: var(--wf-muted);
+      }
+
+      .wf-canvas.is-mobile .wf-nav-links {
+        display: none;
+      }
+
+      .wf-btn-wire {
+        display: inline-block;
+        padding: 7px 14px;
+        border: 1.5px solid var(--wf-ink);
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 3px;
+        background: var(--wf-ink);
+        color: #ffffff;
+      }
+
+      .wf-btn-wire.is-outline {
+        background: transparent;
+        color: var(--wf-ink);
+      }
+
+      .wf-heading {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+
+      .wf-subhead {
+        font-size: 13px;
+        color: var(--wf-muted);
+        margin: 0 0 14px;
+      }
+
+      .wf-section.is-dark .wf-subhead {
+        color: #cbd5e1;
+      }
+
+      .wf-img-placeholder {
+        position: relative;
+        min-height: 200px;
+        border: 1.5px solid var(--wf-line-strong);
+        background:
+          linear-gradient(to top right, transparent calc(50% - 1px), var(--wf-line-strong) 50%, transparent calc(50% + 1px)),
+          linear-gradient(to bottom right, transparent calc(50% - 1px), var(--wf-line-strong) 50%, transparent calc(50% + 1px)),
+          var(--wf-fill-soft);
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .wf-img-label {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--wf-line-strong);
+        padding: 6px 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: var(--wf-ink);
+      }
+
+      .wf-line-bar {
+        height: 9px;
+        background: var(--wf-fill);
+        border-radius: 2px;
+        margin-bottom: 7px;
+      }
+
+      .wf-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        border-bottom: 1.5px solid var(--wf-line);
+        padding-bottom: 6px;
+        margin-bottom: 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--wf-muted);
+      }
+
+      .wf-tabs span.is-active {
+        color: var(--wf-ink);
+        border-bottom: 2px solid var(--wf-ink);
+        padding-bottom: 6px;
+        margin-bottom: -8px;
+      }
+
+      .wf-input {
+        border: 1.5px solid var(--wf-line-strong);
+        background: var(--wf-paper);
+        padding: 7px 10px;
+        font-size: 12px;
+        color: var(--wf-muted);
+        border-radius: 3px;
+      }
+
+      .wf-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      .wf-table th,
+      .wf-table td {
+        text-align: left;
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--wf-line);
+      }
+
+      .wf-table th {
+        font-size: 11px;
+        color: var(--wf-muted);
+        text-transform: uppercase;
+      }
+
+      .wf-mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+      }
+
+      .wf-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      @media print {
+        .wf-toolbar {
+          display: none;
+        }
+        .wf-stage {
+          padding: 0;
+        }
+        .wf-canvas {
+          border: none;
+          box-shadow: none;
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wf-toolbar">
+      <div class="wf-toolbar-title">
+        <span>Anils Commerce — Website Wireframe Blueprint</span>
+        <span class="wf-badge">9 Sections + 3 Overlays</span>
+      </div>
+      <div class="wf-controls">
+        <button type="button" class="wf-btn active" data-viewport="desktop">Desktop (1140px)</button>
+        <button type="button" class="wf-btn" data-viewport="tablet">Tablet (768px)</button>
+        <button type="button" class="wf-btn" data-viewport="mobile">Mobile (400px)</button>
+        <button type="button" class="wf-btn" id="toggleAnnotationsBtn">Hide Annotations</button>
+        <button type="button" class="wf-btn" onclick="window.print()">Print / Save PDF</button>
+        <a href="./" class="wf-btn">Back to Live Site</a>
+      </div>
+    </div>
+
+    <div class="wf-stage">
+      <div id="wfCanvas" class="wf-canvas">
+        <div class="wf-browser-bar">
+          <div class="wf-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>anilscommerce.in · Low-Fidelity Functional Wireframe</span>
+          <span>Bootstrap 5 + Express API</span>
+        </div>
+
+        <!-- 0. Sticky Top Navbar -->
+        <header class="wf-nav">
+          <div class="wf-logo">
+            <div class="wf-crest">AC</div>
+            <span>Anils Commerce</span>
+          </div>
+          <div class="wf-nav-links">
+            <span>Subjects</span>
+            <span>CA &amp; CMA</span>
+            <span>Faculty</span>
+            <span>Results</span>
+            <span>Batches &amp; Fees</span>
+          </div>
+          <span class="wf-btn-wire">Apply for Admission</span>
+        </header>
+
+        <!-- 1. Hero + Institutional Proof Strip -->
+        <section class="wf-section">
+          <div class="wf-anno">BAND 01 · HERO &amp; INSTITUTIONAL METRICS · 2-Column Asymmetric Grid</div>
+          <div class="wf-grid wf-cols-2">
+            <div class="wf-stack" style="justify-content: center;">
+              <div class="wf-mono" style="color: var(--wf-muted);">KICKER: Class XI &amp; XII · B.Com · CA · CMA</div>
+              <h1 class="wf-heading" style="font-size: 24px;">Disciplined Commerce Coaching Built on Concept Mastery.</h1>
+              <p class="wf-subhead">2–3 line positioning paragraph covering Double-Entry, Ind AS, Taxation, Corporate Law &amp; Finance.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <span class="wf-btn-wire">Apply for Admission</span>
+                <span class="wf-btn-wire is-outline">Explore All Subjects</span>
+              </div>
+            </div>
+            <div>
+              <div class="wf-img-placeholder" style="min-height: 230px;">
+                <div class="wf-img-label">[IMAGE: Campus Lecture Hall 16:9]</div>
+              </div>
+              <div class="wf-mono" style="display: flex; justify-content: space-between; padding-top: 6px; color: var(--wf-muted);">
+                <span>Gandhi Nagar Academic Campus, Brahmapur</span>
+                <span>Est. 2008</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-grid wf-cols-2" style="margin-top: 22px; padding-top: 16px; border-top: 1.5px solid var(--wf-line);">
+            <div class="wf-box">
+              <strong style="font-size: 18px;">18+ Years</strong>
+              <div class="wf-subhead" style="margin: 2px 0 0;">Dedicated CA, CMA &amp; Board Mentoring</div>
+            </div>
+            <div class="wf-box">
+              <strong style="font-size: 18px;">94.2%</strong>
+              <div class="wf-subhead" style="margin: 2px 0 0;">Class XII Students Scoring 90%+ Aggregate</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Section 01: Curriculum Directory -->
+        <section class="wf-section is-tinted">
+          <div class="wf-anno">BAND 02 · CURRICULUM DIRECTORY · Live Search + Track Filter Tabs + 12-Card Grid</div>
+          <div class="wf-grid wf-cols-7-5" style="align-items: end; margin-bottom: 16px;">
+            <div>
+              <div class="wf-mono">01 · CURRICULUM DIRECTORY</div>
+              <h2 class="wf-heading">Every Commerce Subject Under One Roof</h2>
+            </div>
+            <div class="wf-input">[Search Input: Search Accountancy, GST, Costing, Law...]</div>
+          </div>
+          <div class="wf-tabs">
+            <span class="is-active">All Subjects</span>
+            <span>CA Track</span>
+            <span>CMA Track</span>
+            <span>Class XI &amp; XII</span>
+            <span>B.Com (Hons/Prog)</span>
+            <span class="wf-mono" style="margin-left: auto;">Showing 12 of 12</span>
+          </div>
+          <div class="wf-grid wf-cols-3">
+            <div class="wf-box">
+              <div class="wf-mono">Track Label · 01</div>
+              <strong>Financial &amp; Corp Accounting</strong>
+              <div class="wf-line-bar" style="margin-top: 8px;"></div>
+              <div class="wf-line-bar" style="width: 75%;"></div>
+              <div class="wf-mono" style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <span>Dr. Rao · 8 hrs/wk</span>
+                <span>Syllabus &rarr;</span>
+              </div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-mono">Track Label · 02</div>
+              <strong>Cost &amp; Mgmt Accounting</strong>
+              <div class="wf-line-bar" style="margin-top: 8px;"></div>
+              <div class="wf-line-bar" style="width: 75%;"></div>
+              <div class="wf-mono" style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <span>Mr. Shetty · 6 hrs/wk</span>
+                <span>Syllabus &rarr;</span>
+              </div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-mono">Track Label · 03..12</div>
+              <strong>Tax, Law, Audit, FM, Econ...</strong>
+              <div class="wf-line-bar" style="margin-top: 8px;"></div>
+              <div class="wf-line-bar" style="width: 75%;"></div>
+              <div class="wf-mono" style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <span>Click any card &rarr; Drawer</span>
+                <span>Syllabus &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Section 02: CA & CMA Pathways -->
+        <section class="wf-section">
+          <div class="wf-anno">BAND 03 · PROFESSIONAL WINGS · CA / CMA Switcher (8 Cols) + Exam Pack (4 Cols)</div>
+          <div class="wf-grid wf-cols-7-5" style="align-items: end; margin-bottom: 16px;">
+            <div>
+              <div class="wf-mono">02 · PROFESSIONAL QUALIFICATION WINGS</div>
+              <h2 class="wf-heading">Structured CA &amp; CMA Exam Architecture</h2>
+            </div>
+            <div class="wf-tabs" style="margin-bottom: 0; justify-content: flex-end;">
+              <span class="is-active">Chartered Accountancy (CA)</span>
+              <span>Cost &amp; Management (CMA)</span>
+            </div>
+          </div>
+          <div class="wf-grid wf-cols-8-4">
+            <div class="wf-stack">
+              <div class="wf-box">
+                <div class="wf-mono">STAGE 01 · 4.5 Months · 400+ Hours</div>
+                <strong>CA / CMA Foundation (4 Papers Checklist)</strong>
+              </div>
+              <div class="wf-box">
+                <div class="wf-mono">STAGE 02 · 8 Months · 750+ Hours</div>
+                <strong>CA / CMA Intermediate — Group I &amp; II (6–8 Papers)</strong>
+              </div>
+              <div class="wf-box">
+                <div class="wf-mono">STAGE 03 · 9 Months · Case-Study Focus</div>
+                <strong>CA / CMA Final — Group I &amp; II (6–8 Papers)</strong>
+              </div>
+            </div>
+            <div class="wf-stack">
+              <div class="wf-img-placeholder" style="min-height: 120px;">
+                <div class="wf-img-label">[IMAGE: Study Modules 4:3]</div>
+              </div>
+              <div class="wf-box">
+                <strong>Exam-Day Readiness Pack</strong>
+                <ul style="margin: 8px 0 12px; padding-left: 16px; font-size: 12px;">
+                  <li>Printed books &amp; amendments</li>
+                  <li>16 full-length mock tests</li>
+                  <li>72-hour script evaluation</li>
+                  <li>HD backup recordings</li>
+                </ul>
+                <span class="wf-btn-wire" style="width: 100%; text-align: center;">Apply for Admission &amp; Fees</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Section 03: Faculty & Methodology -->
+        <section class="wf-section is-tinted">
+          <div class="wf-anno">BAND 04 · ACADEMIC LEADERSHIP · Portrait Photo (5 Cols) + Pedagogy &amp; 3-Teacher Roster (7 Cols)</div>
+          <div class="wf-grid wf-cols-5-7">
+            <div>
+              <div class="wf-img-placeholder" style="min-height: 290px;">
+                <div class="wf-img-label">[PORTRAIT PHOTO: Dr. B. Hari Prasad Rao]</div>
+              </div>
+              <div class="wf-mono" style="padding-top: 6px;">Dr. B. Hari Prasad Rao · Managing Director · 11th, 12th &amp; +3 1st Year</div>
+            </div>
+            <div class="wf-stack">
+              <div class="wf-mono">03 · ACADEMIC LEADERSHIP &amp; PEDAGOGY</div>
+              <h2 class="wf-heading" style="margin-bottom: 4px;">Led by Experienced Commerce &amp; Professional Faculty</h2>
+              <div class="wf-box"><strong>01. Conceptual Ledger Mastery</strong> — First-principle logic without rote memorisation.</div>
+              <div class="wf-box"><strong>02. ICAI &amp; ICMAI Pattern Testing</strong> — Weekly 50-mark &amp; 100-mark simulations.</div>
+              <div class="wf-box"><strong>03. Personalised Doubt Clinics</strong> — Post-lecture mentor hours.</div>
+              <div class="wf-grid wf-cols-3">
+                <div class="wf-box">
+                  <strong style="font-size: 12px;">Dr. B. Hari Prasad Rao</strong>
+                  <div class="wf-mono" style="margin-top: 4px;">Managing Director · 11th, 12th &amp; +3 1st Year</div>
+                </div>
+                <div class="wf-box">
+                  <strong style="font-size: 12px;">Mr. Suman Shetty</strong>
+                  <div class="wf-mono" style="margin-top: 4px;">Faculty · +3 1st Year</div>
+                </div>
+                <div class="wf-box">
+                  <strong style="font-size: 12px;">Mrs. Roja</strong>
+                  <div class="wf-mono" style="margin-top: 4px;">Faculty · 11th, 12th &amp; +3 1st Year</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Section 04: Results (Dark Band) -->
+        <section class="wf-section is-dark">
+          <div class="wf-anno">BAND 05 · VERIFIED OUTCOMES (DARK NAVY BAND) · Classroom Photo + 3 Ranker Spotlight Cards</div>
+          <div class="wf-grid wf-cols-7-5" style="margin-bottom: 18px;">
+            <div>
+              <div class="wf-mono">04 · VERIFIED ACADEMIC OUTCOMES</div>
+              <h2 class="wf-heading">Consistent Rank Holders &amp; Pass Rates</h2>
+              <p class="wf-subhead">Performance across recent CA, CMA &amp; CBSE/ISC Class XII cohorts.</p>
+            </div>
+            <div class="wf-img-placeholder" style="min-height: 120px; background-color: #334155;">
+              <div class="wf-img-label">[IMAGE: Classroom Practice 4:3]</div>
+            </div>
+          </div>
+          <div class="wf-grid wf-cols-3">
+            <div class="wf-box">
+              <div class="wf-mono">CA Final · Nov Attempt</div>
+              <div style="font-size: 20px; font-weight: 700; margin: 4px 0;">AIR 14</div>
+              <strong>Siddharth Menon</strong>
+            </div>
+            <div class="wf-box">
+              <div class="wf-mono">CMA Inter · Dec Attempt</div>
+              <div style="font-size: 20px; font-weight: 700; margin: 4px 0;">AIR 09</div>
+              <strong>Ananya Deshmukh</strong>
+            </div>
+            <div class="wf-box">
+              <div class="wf-mono">CBSE Class XII Commerce</div>
+              <div style="font-size: 20px; font-weight: 700; margin: 4px 0;">99.2%</div>
+              <strong>Kabir Malhotra</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Section 05: Batches & Course Fee Estimator -->
+        <section class="wf-section">
+          <div class="wf-anno">BAND 06 · ACADEMIC CALENDAR &amp; FEE ESTIMATOR · Live Seat Sync via GET /api/catalog</div>
+          <div class="wf-grid wf-cols-7-5">
+            <div>
+              <div class="wf-mono">05 · ACADEMIC CALENDAR</div>
+              <h2 class="wf-heading">Upcoming Batch Schedule</h2>
+              <div class="wf-tabs">
+                <span class="is-active">Classroom</span>
+              </div>
+              <div class="wf-box">
+                <table class="wf-table">
+                  <thead>
+                    <tr>
+                      <th>Course &amp; Seats</th>
+                      <th>Start Date</th>
+                      <th>Timing</th>
+                      <th>Mode</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>CA Foundation</strong><br /><span class="wf-mono">14 seats left</span></td>
+                      <td>08 Dec 2026</td>
+                      <td>07:30 AM</td>
+                      <td>Classroom</td>
+                      <td><span class="wf-btn-wire is-outline" style="padding: 3px 8px;">Apply</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>CA Inter (G1+G2)</strong><br /><span class="wf-mono">9 seats left</span></td>
+                      <td>14 Dec 2026</td>
+                      <td>07:00 AM</td>
+                      <td>Classroom</td>
+                      <td><span class="wf-btn-wire is-outline" style="padding: 3px 8px;">Apply</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Class XII / B.Com / CMA</strong><br /><span class="wf-mono">Live seat counters</span></td>
+                      <td>Dec–Jan</td>
+                      <td>Morning / Eve</td>
+                      <td>Both</td>
+                      <td><span class="wf-btn-wire is-outline" style="padding: 3px 8px;">Apply</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="wf-box">
+              <div class="wf-mono">TRANSPARENT TUITION PLANNER</div>
+              <h3 style="margin: 4px 0 12px;">Course Fee Estimator</h3>
+              <div class="wf-stack">
+                <div class="wf-input">[Select Program: XI/XII ₹9,600 · B.Com ₹12,000 · CA/CMA ₹6,650–₹20,000]</div>
+                <div class="wf-input">[Learning Mode: Offline Classroom]</div>
+                <div class="wf-input">[Conditional: +₹2,000 Class XII Crash Course (Revision &amp; PYQs)]</div>
+                <div class="wf-box" style="background: var(--wf-fill-soft);">
+                  <div class="wf-mono" style="display: flex; justify-content: space-between;">
+                    <span>Course Tuition Fee</span>
+                    <strong>₹6,650 – ₹20,000</strong>
+                  </div>
+                </div>
+                <span class="wf-btn-wire" style="text-align: center;">Apply With This Estimate &darr;</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Section 06: Campus Info & Admission Inquiry Form -->
+        <section class="wf-section is-tinted">
+          <div class="wf-anno">BAND 07 · ADMISSIONS &amp; COUNSELING · Persistent Inquiry Form (POST /api/inquiries)</div>
+          <div class="wf-grid wf-cols-5-7">
+            <div class="wf-stack">
+              <div class="wf-mono">06 · ADMISSIONS &amp; COUNSELING</div>
+              <h2 class="wf-heading">Visit Anils Commerce Campus</h2>
+              <div class="wf-box">
+                <div style="margin-bottom: 10px;">
+                  <div class="wf-mono">Campus Address</div>
+                  <strong style="font-size: 13px;">First Ln Ext, behind Sai Complex, Gandhi Nagar, Brahmapur, Odisha 760001</strong>
+                </div>
+                <div style="margin-bottom: 10px;">
+                  <div class="wf-mono">Counseling Hours (Mon–Sat)</div>
+                  <div class="wf-mono">08:30 AM – 10:30 AM · 04:00 PM – 06:30 PM</div>
+                </div>
+                <div>
+                  <div class="wf-mono">Desk Phone &amp; Email</div>
+                  <div class="wf-mono">+91 89082 83654 · admissions@anilscommerce.in</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wf-box">
+              <h3 style="margin: 0 0 12px;">Admission Application &amp; Counseling Call</h3>
+              <div class="wf-grid wf-cols-2" style="gap: 10px;">
+                <div class="wf-input">Student Full Name</div>
+                <div class="wf-input">Student Mobile</div>
+                <div class="wf-input">Parent's / Guardian's Phone</div>
+                <div class="wf-input">Email Address</div>
+                <div class="wf-input">School / College Name</div>
+                <div class="wf-input">Target Program (Select)</div>
+                <div class="wf-input">Class 10th Marks (%)</div>
+                <div class="wf-input">Class 12th Marks (CA/CMA)</div>
+              </div>
+              <div class="wf-box" style="margin-top: 10px; background: var(--wf-fill-soft);">
+                <div class="wf-mono">[Live Course Fees Structure Overview &amp; Selected Total]</div>
+              </div>
+              <div class="wf-input" style="margin-top: 10px;">Notes / Preferred Batch Timing</div>
+              <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+                <span class="wf-btn-wire">Submit Admission Inquiry</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Footer -->
+        <footer class="wf-section is-dark" style="padding-top: 28px; padding-bottom: 24px;">
+          <div class="wf-anno">BAND 08 · INSTITUTIONAL FOOTER · Links + Campus Info + Counselor Portal Trigger</div>
+          <div class="wf-grid wf-cols-3">
+            <div>
+              <strong>Anils Commerce</strong>
+              <p class="wf-subhead">Class XI–XII, B.Com, CA &amp; CMA Coaching Center.</p>
+            </div>
+            <div class="wf-mono">
+              Programs: Subjects · CA · CMA · XI–XII &amp; B.Com
+            </div>
+            <div class="wf-mono">
+              Gandhi Nagar, Brahmapur · +91 89082 83654<br />
+              [Button: Counselor Portal &rarr; Opens Admin Modal]
+            </div>
+          </div>
+        </footer>
+
+        <!-- 9. Interactive Overlays & Backend Architecture -->
+        <section class="wf-section">
+          <div class="wf-anno">BAND 09 · OVERLAY DRAWERS &amp; MODALS (Triggered on User Interaction)</div>
+          <div class="wf-grid wf-cols-3">
+            <div class="wf-box">
+              <div class="wf-mono">OFFCANVAS DRAWER</div>
+              <strong>Subject Syllabus Drawer</strong>
+              <p class="wf-subhead" style="margin-top: 4px;">Shows lead faculty, weekly hours, numbered module topics &amp; "Apply for This Course" button.</p>
+            </div>
+            <div class="wf-box">
+              <div class="wf-mono">MODAL · /api/notices</div>
+              <strong>Notices &amp; Holidays Board</strong>
+              <p class="wf-subhead" style="margin-top: 4px;">Displays campus announcements, events, and scheduled holidays.</p>
+            </div>
+            <div class="wf-box">
+              <div class="wf-mono">MODAL · /api/admin/*</div>
+              <strong>Counselor &amp; Staff Portal</strong>
+              <p class="wf-subhead" style="margin-top: 4px;">Passcode login &rarr; Manage Inquiries, Answer Sheets, Excel Ledger &amp; Live Batch Seats.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('wfCanvas');
+      document.querySelectorAll('[data-viewport]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-viewport]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.getAttribute('data-viewport');
+          canvas.classList.toggle('is-tablet', mode === 'tablet');
+          canvas.classList.toggle('is-mobile', mode === 'mobile');
+        });
+      });
+
+      const toggleBtn = document.getElementById('toggleAnnotationsBtn');
+      toggleBtn.addEventListener('click', () => {
+        const hidden = document.body.classList.toggle('hide-annotations');
+        toggleBtn.textContent = hidden ? 'Show Annotations' : 'Hide Annotations';
+      });
+    </script>
+  </body>
+</html>
