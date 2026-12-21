@@ -1443,8 +1443,12 @@ function initAnilsCommerceApp(): void {
 
     const marksSummary = marks12 ? `10th: ${marks10}%, 12th: ${marks12}` : `10th: ${marks10}%`;
 
+    const inquiryAlertTitle = document.getElementById('inquiryConfirmationTitle');
+    const inquiryAlertIcon = document.getElementById('inquiryConfirmationIcon');
+    const inquiryWhatsappLink = document.getElementById('inquiryWhatsappFallbackLink') as HTMLAnchorElement | null;
+
     try {
-      const res = await fetch('api/inquiries', {
+      const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1474,8 +1478,12 @@ function initAnilsCommerceApp(): void {
         const quotedFeeText = data.inquiry?.quotedFee ? ` Course Fee: ${formatINR(data.inquiry.quotedFee)}.` : '';
 
         if (inquiryAlert && inquiryAlertText) {
+          inquiryAlert.classList.remove('alert-warning', 'd-none');
+          inquiryAlert.classList.add('alert-success');
+          if (inquiryAlertIcon) inquiryAlertIcon.className = 'bi bi-check-circle-fill mt-1';
+          if (inquiryAlertTitle) inquiryAlertTitle.textContent = 'Admission Application Submitted';
           inquiryAlertText.textContent = `Thank you, ${name} (C/o ${guardianName}, ${school} · ${marksSummary}). Your admission application for ${program} (${preferredTiming}) is registered under reference ${refId}.${quotedFeeText} Our senior faculty will contact you and your parent (${parentPhone}) during counseling hours.`;
-          inquiryAlert.classList.remove('d-none');
+          inquiryWhatsappLink?.classList.add('d-none');
         }
 
         contactInquiryForm.reset();
@@ -1484,14 +1492,34 @@ function initAnilsCommerceApp(): void {
         showToast(`Admission application ${refId} submitted.`);
       } else if (res.status === 404 || res.status === 405) {
         const fallbackRef = `AC-${Math.floor(10000 + Math.random() * 90000)}`;
+        const waMessage = [
+          `Anils Commerce Admission Application (${fallbackRef})`,
+          `Student: ${name}`,
+          `Guardian: ${guardianName}`,
+          `Student Mobile: ${phone}`,
+          `Parent Mobile: ${parentPhone}`,
+          `Email: ${email}`,
+          `School/College: ${school}`,
+          `Marks: ${marksSummary}`,
+          `Program: ${program}`,
+          `Batch: ${preferredTiming}`,
+          notes ? `Notes: ${notes}` : '',
+        ]
+          .filter(Boolean)
+          .join('\n');
+
         if (inquiryAlert && inquiryAlertText) {
-          inquiryAlertText.textContent = `Thank you, ${name} (C/o ${guardianName}, ${school} · ${marksSummary}). Application ${fallbackRef} prepared for ${program}. On static hosting, please confirm on +91 89082 83654.`;
-          inquiryAlert.classList.remove('d-none');
+          inquiryAlert.classList.remove('alert-success', 'd-none');
+          inquiryAlert.classList.add('alert-warning');
+          if (inquiryAlertIcon) inquiryAlertIcon.className = 'bi bi-exclamation-triangle-fill mt-1';
+          if (inquiryAlertTitle) inquiryAlertTitle.textContent = 'Static Hosting — Not Saved to Counselor Portal';
+          inquiryAlertText.textContent = `This page is currently running on static hosting (such as GitHub Pages) without a backend server, so this form was not saved to the Counselor Portal. Please open the full-stack app link to submit online, or send this application directly via WhatsApp below.`;
+          if (inquiryWhatsappLink) {
+            inquiryWhatsappLink.href = `https://wa.me/917894397412?text=${encodeURIComponent(waMessage)}`;
+            inquiryWhatsappLink.classList.remove('d-none');
+          }
         }
-        contactInquiryForm.reset();
-        contactInquiryForm.classList.remove('was-validated');
-        updateInquiryFeeAndMarks();
-        showToast(`Application ${fallbackRef} prepared.`);
+        showToast('Static hosting detected: send via WhatsApp or use the full-stack app URL.');
       } else {
         const errData = (await res.json().catch(() => ({}))) as { error?: string };
         showToast(errData.error || 'Could not submit application. Please verify all fields.');
@@ -3375,7 +3403,7 @@ function initAnilsCommerceApp(): void {
     }
 
     try {
-      const res = await fetch('api/feedback', {
+      const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -3390,36 +3418,11 @@ function initAnilsCommerceApp(): void {
       });
 
       if (res.status === 404 || res.status === 405) {
-        const localEntry: StudentFeedbackItem = {
-          id: `local-fb-${Date.now()}`,
-          refId: `FB-${Math.floor(10000 + Math.random() * 89999)}`,
-          studentName,
-          course,
-          faculty,
-          category,
-          rating,
-          wouldRecommend,
-          message,
-          published: true,
-          counselorReply: '',
-          createdAt: new Date().toISOString(),
-        };
-        allPublicFeedback = [localEntry, ...allPublicFeedback];
-        feedbackSummary = computeLocalFeedbackSummary(allPublicFeedback);
-        activeFeedbackTrack = 'all';
-        document.querySelectorAll('[data-feedback-track]').forEach((b) => {
-          b.classList.toggle('active', b.getAttribute('data-feedback-track') === 'all');
-        });
-        renderPublicFeedbackWall();
-
         if (feedbackConfirmationAlert && feedbackConfirmationText) {
-          feedbackConfirmationText.textContent = `Reference ${localEntry.refId}: Thank you, ${studentName}. Your ${rating}-star review for ${course} has been added.`;
+          feedbackConfirmationText.textContent = `This page is running on static hosting without a backend server, so feedback cannot be saved to the Counselor Portal from this link. Please use the full-stack app link.`;
           feedbackConfirmationAlert.classList.remove('d-none');
         }
-        studentFeedbackForm.reset();
-        setFeedbackStarRating(5);
-        studentFeedbackForm.classList.remove('was-validated');
-        showToast('Thank you! Your student feedback is live.');
+        showToast('Static hosting detected: feedback requires the full-stack app server.');
         return;
       }
 
