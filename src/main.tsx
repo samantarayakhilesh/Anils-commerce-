@@ -232,7 +232,7 @@ const SUBJECTS: CommerceSubject[] = [
     id: 'cost-mgmt',
     title: 'Cost & Management Accounting',
     tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
+    trackLabel: 'CA Inter · CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
@@ -249,7 +249,7 @@ const SUBJECTS: CommerceSubject[] = [
     id: 'direct-tax',
     title: 'Direct Taxation & International Tax',
     tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
+    trackLabel: 'CA Inter · CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
@@ -266,7 +266,7 @@ const SUBJECTS: CommerceSubject[] = [
     id: 'indirect-tax',
     title: 'Indirect Taxation (GST & Customs)',
     tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
+    trackLabel: 'CA Inter · CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '5 hrs / week',
     summary:
@@ -283,7 +283,7 @@ const SUBJECTS: CommerceSubject[] = [
     id: 'corp-law',
     title: 'Business, Corporate & Economic Laws',
     tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Foundation–Final · CMA · B.Com',
+    trackLabel: 'CA Foundation & Inter · CMA · B.Com',
     faculty: 'Mrs. Roja',
     weeklyHours: '5 hrs / week',
     summary:
@@ -300,7 +300,7 @@ const SUBJECTS: CommerceSubject[] = [
     id: 'auditing',
     title: 'Auditing, Assurance & Ethics',
     tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter & Final · CMA Final · B.Com',
+    trackLabel: 'CA Inter · CMA Inter · B.Com',
     faculty: 'Dr. B. Hari Prasad Rao',
     weeklyHours: '4 hrs / week',
     summary:
@@ -317,7 +317,7 @@ const SUBJECTS: CommerceSubject[] = [
     id: 'fm-sfm',
     title: 'Financial Management & SFM',
     tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter & Final · CMA Inter & Final · B.Com',
+    trackLabel: 'CA Inter · CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
@@ -398,23 +398,6 @@ const SUBJECTS: CommerceSubject[] = [
       'Strategic Analysis & Digital Enterprise Strategy',
     ],
   },
-  {
-    id: 'corp-fin-reporting',
-    title: 'Corporate Financial Reporting & Valuation',
-    tracks: ['ca', 'cma'],
-    trackLabel: 'CA Final Paper 1 · CMA Final Paper 18',
-    faculty: 'Dr. B. Hari Prasad Rao',
-    weeklyHours: '6 hrs / week',
-    summary:
-      'Advanced Ind AS accounting standards, business combinations, financial instruments (Ind AS 109), and integrated corporate reporting.',
-    topics: [
-      'Ind AS 115 Revenue, Ind AS 116 Leases & Ind AS 102',
-      'Financial Instruments Recognition & Hedge Accounting',
-      'Business Combinations & Consolidated Balance Sheets',
-      'Share-Based Payments & Employee Benefits',
-      'Integrated Reporting & Sustainability Disclosures',
-    ],
-  },
 ];
 
 const PATHWAYS: Record<'ca' | 'cma', PathwayLevel[]> = {
@@ -443,19 +426,6 @@ const PATHWAYS: Record<'ca' | 'cma', PathwayLevel[]> = {
         'Paper 6: Financial Management & Strategic Management',
       ],
     },
-    {
-      level: 'CA Final (Group I & II)',
-      duration: '9 Months · Case-Study Driven',
-      eligibility: 'CA Inter Cleared & Articleship',
-      papers: [
-        'Paper 1: Financial Reporting (Ind AS)',
-        'Paper 2: Advanced Financial Management (AFM)',
-        'Paper 3: Advanced Auditing, Assurance & Ethics',
-        'Paper 4: Direct Tax Laws & International Tax',
-        'Paper 5: Indirect Tax Laws (GST & Customs)',
-        'Paper 6: Integrated Business Solutions (Multi-Disciplinary)',
-      ],
-    },
   ],
   cma: [
     {
@@ -478,17 +448,6 @@ const PATHWAYS: Record<'ca' | 'cma', PathwayLevel[]> = {
         'Paper 7 & 8: Direct & Indirect Tax · Cost Accounting',
         'Paper 9 & 10: Operations & Strategic Mgmt · Corp Accounting & Audit',
         'Paper 11 & 12: Financial Mgmt & Data Analytics · Management Accounting',
-      ],
-    },
-    {
-      level: 'CMA Final (Syllabus 2022)',
-      duration: '9 Months · Strategic & Valuation Focus',
-      eligibility: 'CMA Inter Cleared & Practical Training',
-      papers: [
-        'Paper 13 & 14: Corporate & Economic Laws · Strategic Financial Mgmt',
-        'Paper 15 & 16: Direct Tax & Intl Tax · Strategic Cost Management',
-        'Paper 17 & 18: Cost & Management Audit · Corporate Financial Reporting',
-        'Paper 19 & 20: Indirect Tax Laws & Practice · Strategic Performance & Valuation',
       ],
     },
   ],
@@ -528,14 +487,6 @@ const BATCHES: BatchSchedule[] = [
     seatsLeft: 11,
   },
   {
-    course: 'CA Final (FR + AFM + DT)',
-    level: 'May 2027 Attempt',
-    startDate: '10 Jan 2027',
-    timing: '06:45 AM – 09:45 AM',
-    mode: 'Classroom',
-    seatsLeft: 22,
-  },
-  {
     course: '+3 Commerce (1st–3rd Yr) / B.Com',
     level: 'University & Hons Exam Prep',
     startDate: '12 Jan 2027',
@@ -558,12 +509,6 @@ const FEE_TABLE: Record<string, { label: string; classroom: number; online: numb
     online: 12250,
     installments: '3 interest-free installments available · 16 mock tests included',
   },
-  'ca-final': {
-    label: 'CA Final',
-    classroom: 20000,
-    online: 20000,
-    installments: '3 interest-free installments available · Amendment modules included',
-  },
   'cma-foundation': {
     label: 'CMA Foundation',
     classroom: 6650,
@@ -575,12 +520,6 @@ const FEE_TABLE: Record<string, { label: string; classroom: number; online: numb
     classroom: 12250,
     online: 12250,
     installments: '3 interest-free installments available · Practical workbooks included',
-  },
-  'cma-final': {
-    label: 'CMA Final',
-    classroom: 20000,
-    online: 20000,
-    installments: '3 interest-free installments available · Amendment & case modules included',
   },
   'class-11': {
     label: 'Class XI Commerce',
@@ -677,14 +616,6 @@ const COURSE_SUBJECTS_MAP: Record<string, CourseSubjectDetail[]> = {
     { name: 'Paper 5: Auditing & Ethics', faculty: 'Dr. B. Hari Prasad Rao', hours: '4 hrs/wk' },
     { name: 'Paper 6: Financial Mgmt & Strategic Mgmt', faculty: 'Mr. Suman Shetty & Mrs. Roja', hours: '5 hrs/wk' },
   ],
-  'CA Final': [
-    { name: 'Paper 1: Financial Reporting (Ind AS)', faculty: 'Dr. B. Hari Prasad Rao', hours: '6 hrs/wk' },
-    { name: 'Paper 2: Advanced Financial Management (AFM)', faculty: 'Mr. Suman Shetty', hours: '6 hrs/wk' },
-    { name: 'Paper 3: Advanced Auditing, Assurance & Ethics', faculty: 'Dr. B. Hari Prasad Rao', hours: '4 hrs/wk' },
-    { name: 'Paper 4: Direct Tax Laws & International Taxation', faculty: 'Mr. Suman Shetty', hours: '5 hrs/wk' },
-    { name: 'Paper 5: Indirect Tax Laws (GST & Customs)', faculty: 'Mr. Suman Shetty', hours: '5 hrs/wk' },
-    { name: 'Paper 6: Integrated Business Solutions (Case Studies)', faculty: 'Combined Faculty', hours: '4 hrs/wk' },
-  ],
   'CMA Foundation': [
     { name: 'Paper 1: Fundamentals of Business Laws & Communication', faculty: 'Mrs. Roja', hours: '4 hrs/wk' },
     { name: 'Paper 2: Fundamentals of Financial & Cost Accounting', faculty: 'Dr. B. Hari Prasad Rao', hours: '6 hrs/wk' },
@@ -696,12 +627,6 @@ const COURSE_SUBJECTS_MAP: Record<string, CourseSubjectDetail[]> = {
     { name: 'Paper 7 & 8: Direct & Indirect Tax · Cost Accounting', faculty: 'Mr. Suman Shetty', hours: '6 hrs/wk' },
     { name: 'Paper 9 & 10: Operations & Strategic Mgmt · Corp Acc & Audit', faculty: 'Mr. Suman Shetty & Dr. B. Hari', hours: '5 hrs/wk' },
     { name: 'Paper 11 & 12: Financial Mgmt & Data Analytics · Mgmt Acc', faculty: 'Mr. Suman Shetty', hours: '5 hrs/wk' },
-  ],
-  'CMA Final': [
-    { name: 'Paper 13 & 14: Corporate Laws · Strategic Financial Mgmt', faculty: 'Mrs. Roja & Mr. Suman Shetty', hours: '5 hrs/wk' },
-    { name: 'Paper 15 & 16: Direct & Intl Tax · Strategic Cost Mgmt', faculty: 'Mr. Suman Shetty', hours: '6 hrs/wk' },
-    { name: 'Paper 17 & 18: Cost & Mgmt Audit · Corp Financial Reporting', faculty: 'Dr. B. Hari Prasad Rao', hours: '5 hrs/wk' },
-    { name: 'Paper 19 & 20: Indirect Tax Practice · Strategic Valuation', faculty: 'Mr. Suman Shetty', hours: '5 hrs/wk' },
   ],
 };
 
@@ -1371,12 +1296,12 @@ function initAnilsCommerceApp(): void {
             <span class="ac-tabular fw-semibold">₹12,000</span>
           </div>
           <div class="col-sm-6 d-flex justify-content-between py-1">
-            <span class="text-secondary">CA (Found. / Inter / Final)</span>
-            <span class="ac-tabular fw-semibold">₹6,650 / ₹12,250 / ₹20,000</span>
+            <span class="text-secondary">CA (Foundation / Inter)</span>
+            <span class="ac-tabular fw-semibold">₹6,650 / ₹12,250</span>
           </div>
           <div class="col-sm-6 d-flex justify-content-between py-1">
-            <span class="text-secondary">CMA (Found. / Inter / Final)</span>
-            <span class="ac-tabular fw-semibold">₹6,650 / ₹12,250 / ₹20,000</span>
+            <span class="text-secondary">CMA (Foundation / Inter)</span>
+            <span class="ac-tabular fw-semibold">₹6,650 / ₹12,250</span>
           </div>
         </div>
       `;

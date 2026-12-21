@@ -41,12 +41,6 @@ const FEE_TABLE: Record<string, FeeEntry> = {
     online: 12250,
     installments: '3 interest-free installments available · 16 mock tests included',
   },
-  'CA Final': {
-    label: 'CA Final',
-    classroom: 20000,
-    online: 20000,
-    installments: '3 interest-free installments available · Amendment modules included',
-  },
   'CMA Foundation': {
     label: 'CMA Foundation',
     classroom: 6650,
@@ -58,12 +52,6 @@ const FEE_TABLE: Record<string, FeeEntry> = {
     classroom: 12250,
     online: 12250,
     installments: '3 interest-free installments available · Practical workbooks included',
-  },
-  'CMA Final': {
-    label: 'CMA Final',
-    classroom: 20000,
-    online: 20000,
-    installments: '3 interest-free installments available · Amendment & case modules included',
   },
   'Class XI Commerce': {
     label: 'Class XI Commerce',
@@ -154,14 +142,6 @@ const COURSE_SUBJECTS: Record<string, string[]> = {
     'Paper 5: Auditing & Ethics',
     'Paper 6: Financial Management & Strategic Management',
   ],
-  'CA Final': [
-    'Paper 1: Financial Reporting (Ind AS)',
-    'Paper 2: Advanced Financial Management (AFM)',
-    'Paper 3: Advanced Auditing, Assurance & Ethics',
-    'Paper 4: Direct Tax Laws & International Taxation',
-    'Paper 5: Indirect Tax Laws (GST & Customs)',
-    'Paper 6: Integrated Business Solutions (Multi-Disciplinary)',
-  ],
   'CMA Foundation': [
     'Paper 1: Fundamentals of Business Laws & Communication',
     'Paper 2: Fundamentals of Financial & Cost Accounting',
@@ -173,12 +153,6 @@ const COURSE_SUBJECTS: Record<string, string[]> = {
     'Paper 7 & 8: Direct & Indirect Tax · Cost Accounting',
     'Paper 9 & 10: Operations & Strategic Mgmt · Corp Accounting & Audit',
     'Paper 11 & 12: Financial Mgmt & Data Analytics · Management Accounting',
-  ],
-  'CMA Final': [
-    'Paper 13 & 14: Corporate & Economic Laws · Strategic Financial Mgmt',
-    'Paper 15 & 16: Direct Tax & Intl Tax · Strategic Cost Management',
-    'Paper 17 & 18: Cost & Management Audit · Corporate Financial Reporting',
-    'Paper 19 & 20: Indirect Tax Laws & Practice · Strategic Performance & Valuation',
   ],
 };
 
@@ -472,15 +446,6 @@ const DEFAULT_BATCHES: BatchRecord[] = [
     timing: '04:00 PM – 06:30 PM',
     mode: 'Classroom',
     seatsLeft: 11,
-  },
-  {
-    id: 'batch-ca-final',
-    course: 'CA Final (FR + AFM + DT)',
-    level: 'May 2027 Attempt',
-    startDate: '10 Jan 2027',
-    timing: '06:45 AM – 09:45 AM',
-    mode: 'Classroom',
-    seatsLeft: 22,
   },
   {
     id: 'batch-bcom-hons',
