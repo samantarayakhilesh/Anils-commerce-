@@ -1589,6 +1589,7 @@ function initAnilsCommerceApp(): void {
   let isExpressBackendOnline = true;
   let activeStaffTab:
     | 'inquiries'
+    | 'access'
     | 'answer-sheets'
     | 'toppers'
     | 'batches'
@@ -1614,6 +1615,7 @@ function initAnilsCommerceApp(): void {
   const staffGoogleLoginError = document.getElementById('staffGoogleLoginError');
   const staffPasscodeLoginWrap = document.getElementById('staffPasscodeLoginWrap');
   const staffInquiriesPane = document.getElementById('staffInquiriesPane');
+  const staffAccessPane = document.getElementById('staffAccessPane');
   const staffAnswerSheetsPane = document.getElementById('staffAnswerSheetsPane');
   const staffToppersPane = document.getElementById('staffToppersPane');
   const staffBatchesPane = document.getElementById('staffBatchesPane');
@@ -1639,7 +1641,7 @@ function initAnilsCommerceApp(): void {
     const hasExpressSession = Boolean(staffToken);
     document.querySelectorAll<HTMLButtonElement>('[data-staff-tab]').forEach((btn) => {
       const t = btn.dataset.staffTab || '';
-      const serverOnly = t !== 'inquiries';
+      const serverOnly = t !== 'inquiries' && t !== 'access';
       btn.classList.toggle('d-none', serverOnly && !hasExpressSession);
     });
   };
@@ -1647,6 +1649,7 @@ function initAnilsCommerceApp(): void {
   const setActiveStaffTab = (
     tab:
       | 'inquiries'
+      | 'access'
       | 'answer-sheets'
       | 'toppers'
       | 'batches'
@@ -1660,6 +1663,7 @@ function initAnilsCommerceApp(): void {
       btn.classList.toggle('active', btn.dataset.staffTab === tab);
     });
     staffInquiriesPane?.classList.toggle('d-none', tab !== 'inquiries');
+    staffAccessPane?.classList.toggle('d-none', tab !== 'access');
     staffAnswerSheetsPane?.classList.toggle('d-none', tab !== 'answer-sheets');
     staffToppersPane?.classList.toggle('d-none', tab !== 'toppers');
     staffBatchesPane?.classList.toggle('d-none', tab !== 'batches');
@@ -1673,6 +1677,9 @@ function initAnilsCommerceApp(): void {
     btn.addEventListener('click', () => {
       const tab = (btn.dataset.staffTab as typeof activeStaffTab) || 'inquiries';
       setActiveStaffTab(tab);
+      if (tab === 'access') {
+        renderStaffAccessPane();
+      }
     });
   });
 
@@ -1977,6 +1984,188 @@ function initAnilsCommerceApp(): void {
     URL.revokeObjectURL(url);
   };
 
+  const renderStaffAccessPane = () => {
+    if (!staffAccessPane) return;
+    staffAccessPane.textContent = '';
+
+    const accessCard = document.createElement('div');
+    accessCard.className = 'ac-calc-summary p-3 p-md-4';
+
+    const accessTop = document.createElement('div');
+    accessTop.className = 'd-flex flex-wrap justify-content-between align-items-center gap-2 mb-3';
+    const titleWrap = document.createElement('div');
+    const kicker = document.createElement('div');
+    kicker.className = 'ac-kicker mb-0';
+    kicker.textContent = 'Google Cloud Admissions Access';
+    const accessTitle = document.createElement('h5');
+    accessTitle.className = 'h6 fw-bold mb-0';
+    accessTitle.textContent = 'Authorized Counselor Google Emails';
+    titleWrap.append(kicker, accessTitle);
+
+    const ownerBadge = document.createElement('span');
+    ownerBadge.className = 'ac-meta-line';
+    ownerBadge.textContent = 'Primary Owner: samantaray.akhilesh@gmail.com';
+    accessTop.append(titleWrap, ownerBadge);
+    accessCard.appendChild(accessTop);
+
+    if (!cloudUser) {
+      const desc = document.createElement('p');
+      desc.className = 'small text-secondary mb-3';
+      desc.textContent =
+        'You signed in with the local staff passcode. Sign in with your authorized Google account to add or remove counselor Gmail IDs who can view admission applications on GitHub Pages.';
+
+      const errorNote = document.createElement('div');
+      errorNote.className = 'alert alert-danger py-2 px-3 small d-none mb-3';
+
+      const googleConnectBtn = document.createElement('button');
+      googleConnectBtn.type = 'button';
+      googleConnectBtn.className = 'btn btn-sm ac-btn-primary text-nowrap';
+      googleConnectBtn.textContent = 'Sign In with Google to Manage Staff Emails';
+      googleConnectBtn.addEventListener('click', async () => {
+        errorNote.classList.add('d-none');
+        googleConnectBtn.disabled = true;
+        googleConnectBtn.textContent = 'Connecting Google...';
+        try {
+          cloudUser = await signInCounselorWithGoogle();
+          await loadStaffDashboard();
+          setActiveStaffTab('access');
+          renderStaffAccessPane();
+          showToast('Signed in with Google. You can now add counselor emails.');
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          errorNote.textContent = msg.includes('unauthorized-domain')
+            ? `Add ${window.location.hostname} under Firebase Console -> Authentication -> Settings -> Authorized domains to enable Google sign-in on this URL.`
+            : 'Google sign-in was cancelled or blocked. Please try again.';
+          errorNote.classList.remove('d-none');
+          googleConnectBtn.disabled = false;
+          googleConnectBtn.textContent = 'Sign In with Google to Manage Staff Emails';
+        }
+      });
+
+      accessCard.append(desc, errorNote, googleConnectBtn);
+      staffAccessPane.appendChild(accessCard);
+      return;
+    }
+
+    const signedInNote = document.createElement('p');
+    signedInNote.className = 'small text-secondary mb-3';
+    signedInNote.textContent = `Signed in as ${cloudUser.email || 'Google user'}. Add Gmail / Google Workspace addresses below so those counselors can sign in to the Counselor Portal and manage admission applications.`;
+    accessCard.appendChild(signedInNote);
+
+    const addForm = document.createElement('form');
+    addForm.className = 'row g-2 align-items-center mb-3';
+
+    const emailCol = document.createElement('div');
+    emailCol.className = 'col-sm-5';
+    const emailInput = document.createElement('input');
+    emailInput.type = 'email';
+    emailInput.required = true;
+    emailInput.maxLength = 120;
+    emailInput.className = 'form-control form-control-sm shadow-none';
+    emailInput.placeholder = 'Enter counselor Gmail (e.g. staff@gmail.com)';
+    emailCol.appendChild(emailInput);
+
+    const labelCol = document.createElement('div');
+    labelCol.className = 'col-sm-4';
+    const labelInput = document.createElement('input');
+    labelInput.type = 'text';
+    labelInput.maxLength = 80;
+    labelInput.className = 'form-control form-control-sm shadow-none';
+    labelInput.placeholder = 'Staff name / role (optional)';
+    labelCol.appendChild(labelInput);
+
+    const btnCol = document.createElement('div');
+    btnCol.className = 'col-sm-3';
+    const addBtn = document.createElement('button');
+    addBtn.type = 'submit';
+    addBtn.className = 'btn btn-sm ac-btn-primary w-100 text-nowrap';
+    addBtn.textContent = 'Allow Email';
+    btnCol.appendChild(addBtn);
+
+    addForm.append(emailCol, labelCol, btnCol);
+
+    const accessListWrap = document.createElement('div');
+    accessListWrap.className = 'd-flex flex-wrap gap-2 mt-2';
+    const loadingHint = document.createElement('span');
+    loadingHint.className = 'ac-meta-line';
+    loadingHint.textContent = 'Loading authorized counselor emails...';
+    accessListWrap.appendChild(loadingHint);
+
+    const renderAccessChips = (items: AuthorizedCounselorRecord[]) => {
+      accessListWrap.textContent = '';
+      if (items.length === 0) {
+        const hint = document.createElement('span');
+        hint.className = 'ac-meta-line';
+        hint.textContent = 'No additional counselor emails added yet.';
+        accessListWrap.appendChild(hint);
+        return;
+      }
+      items.forEach((item) => {
+        const chip = document.createElement('div');
+        chip.className = 'ac-surface-card px-2 py-1 d-inline-flex align-items-center gap-2 small';
+        const txt = document.createElement('span');
+        txt.textContent = item.label ? `${item.email} (${item.label})` : item.email;
+        chip.appendChild(txt);
+        if (item.email !== 'samantaray.akhilesh@gmail.com') {
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'btn btn-sm btn-link text-danger p-0 text-decoration-none';
+          rmBtn.title = `Remove ${item.email}`;
+          rmBtn.textContent = 'Remove';
+          rmBtn.addEventListener('click', async () => {
+            rmBtn.disabled = true;
+            try {
+              await removeAuthorizedCounselorInFirestore(item.email);
+              const refreshed = await listAuthorizedCounselorsFromFirestore();
+              renderAccessChips(refreshed);
+              showToast(`Removed ${item.email} from counselor access.`);
+            } catch {
+              showToast('Could not remove email right now.');
+              rmBtn.disabled = false;
+            }
+          });
+          chip.appendChild(rmBtn);
+        }
+        accessListWrap.appendChild(chip);
+      });
+    };
+
+    addForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailVal = emailInput.value.trim().toLowerCase();
+      if (!emailVal) return;
+      addBtn.disabled = true;
+      addBtn.textContent = 'Adding...';
+      try {
+        await addAuthorizedCounselorInFirestore(emailVal, labelInput.value.trim());
+        emailInput.value = '';
+        labelInput.value = '';
+        const refreshed = await listAuthorizedCounselorsFromFirestore();
+        renderAccessChips(refreshed);
+        showToast(`Allowed ${emailVal} to sign into Counselor Portal.`);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Could not add counselor email.';
+        showToast(msg);
+      } finally {
+        addBtn.disabled = false;
+        addBtn.textContent = 'Allow Email';
+      }
+    });
+
+    accessCard.append(addForm, accessListWrap);
+    staffAccessPane.appendChild(accessCard);
+
+    void listAuthorizedCounselorsFromFirestore()
+      .then(renderAccessChips)
+      .catch(() => {
+        accessListWrap.textContent = '';
+        const errHint = document.createElement('span');
+        errHint.className = 'small text-danger';
+        errHint.textContent = 'Could not load authorized emails. Ensure your Google account has counselor access.';
+        accessListWrap.appendChild(errHint);
+      });
+  };
+
   const renderStaffInquiries = (inquiries: AdmissionInquiryRecord[]) => {
     if (!staffInquiriesPane) return;
     staffInquiriesPane.textContent = '';
@@ -2025,125 +2214,6 @@ function initAnilsCommerceApp(): void {
 
     toolbar.append(countInfo, toolbarActions);
     staffInquiriesPane.appendChild(toolbar);
-
-    if (cloudUser) {
-      const accessCard = document.createElement('div');
-      accessCard.className = 'ac-calc-summary p-3 mb-3';
-
-      const accessTop = document.createElement('div');
-      accessTop.className = 'd-flex flex-wrap justify-content-between align-items-center gap-2 mb-2';
-      const accessTitle = document.createElement('div');
-      accessTitle.className = 'small fw-bold';
-      accessTitle.textContent = 'Authorized Counselor Google Emails (Cloud Portal Access)';
-      const ownerBadge = document.createElement('span');
-      ownerBadge.className = 'ac-meta-line';
-      ownerBadge.textContent = 'Primary Owner: samantaray.akhilesh@gmail.com';
-      accessTop.append(accessTitle, ownerBadge);
-      accessCard.appendChild(accessTop);
-
-      const addForm = document.createElement('form');
-      addForm.className = 'row g-2 align-items-center mb-2';
-
-      const emailCol = document.createElement('div');
-      emailCol.className = 'col-sm-5';
-      const emailInput = document.createElement('input');
-      emailInput.type = 'email';
-      emailInput.required = true;
-      emailInput.maxLength = 120;
-      emailInput.className = 'form-control form-control-sm shadow-none';
-      emailInput.placeholder = 'Enter counselor Gmail (e.g. staff@gmail.com)';
-      emailCol.appendChild(emailInput);
-
-      const labelCol = document.createElement('div');
-      labelCol.className = 'col-sm-4';
-      const labelInput = document.createElement('input');
-      labelInput.type = 'text';
-      labelInput.maxLength = 80;
-      labelInput.className = 'form-control form-control-sm shadow-none';
-      labelInput.placeholder = 'Staff name / role (optional)';
-      labelCol.appendChild(labelInput);
-
-      const btnCol = document.createElement('div');
-      btnCol.className = 'col-sm-3';
-      const addBtn = document.createElement('button');
-      addBtn.type = 'submit';
-      addBtn.className = 'btn btn-sm ac-btn-primary w-100 text-nowrap';
-      addBtn.textContent = 'Allow Email';
-      btnCol.appendChild(addBtn);
-
-      addForm.append(emailCol, labelCol, btnCol);
-
-      const accessListWrap = document.createElement('div');
-      accessListWrap.className = 'd-flex flex-wrap gap-2 mt-2';
-
-      const renderAccessChips = (items: AuthorizedCounselorRecord[]) => {
-        accessListWrap.textContent = '';
-        if (items.length === 0) {
-          const hint = document.createElement('span');
-          hint.className = 'ac-meta-line';
-          hint.textContent = 'No additional counselor emails added yet.';
-          accessListWrap.appendChild(hint);
-          return;
-        }
-        items.forEach((item) => {
-          const chip = document.createElement('div');
-          chip.className = 'ac-surface-card px-2 py-1 d-inline-flex align-items-center gap-2 small';
-          const txt = document.createElement('span');
-          txt.textContent = item.label ? `${item.email} (${item.label})` : item.email;
-          chip.appendChild(txt);
-          if (item.email !== 'samantaray.akhilesh@gmail.com') {
-            const rmBtn = document.createElement('button');
-            rmBtn.type = 'button';
-            rmBtn.className = 'btn btn-sm btn-link text-danger p-0 text-decoration-none';
-            rmBtn.title = `Remove ${item.email}`;
-            rmBtn.textContent = 'Remove';
-            rmBtn.addEventListener('click', async () => {
-              rmBtn.disabled = true;
-              try {
-                await removeAuthorizedCounselorInFirestore(item.email);
-                const refreshed = await listAuthorizedCounselorsFromFirestore();
-                renderAccessChips(refreshed);
-                showToast(`Removed ${item.email} from counselor access.`);
-              } catch {
-                showToast('Could not remove email right now.');
-                rmBtn.disabled = false;
-              }
-            });
-            chip.appendChild(rmBtn);
-          }
-          accessListWrap.appendChild(chip);
-        });
-      };
-
-      addForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const emailVal = emailInput.value.trim().toLowerCase();
-        if (!emailVal) return;
-        addBtn.disabled = true;
-        addBtn.textContent = 'Adding...';
-        try {
-          await addAuthorizedCounselorInFirestore(emailVal, labelInput.value.trim());
-          emailInput.value = '';
-          labelInput.value = '';
-          const refreshed = await listAuthorizedCounselorsFromFirestore();
-          renderAccessChips(refreshed);
-          showToast(`Allowed ${emailVal} to sign into Counselor Portal.`);
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : 'Could not add counselor email.';
-          showToast(msg);
-        } finally {
-          addBtn.disabled = false;
-          addBtn.textContent = 'Allow Email';
-        }
-      });
-
-      accessCard.append(addForm, accessListWrap);
-      staffInquiriesPane.appendChild(accessCard);
-
-      void listAuthorizedCounselorsFromFirestore()
-        .then(renderAccessChips)
-        .catch(() => undefined);
-    }
 
     if (inquiries.length === 0) {
       const box = document.createElement('div');
@@ -5198,13 +5268,16 @@ function initAnilsCommerceApp(): void {
     if (totalEl) totalEl.textContent = String(mergedInquiries.length);
     if (newEl) newEl.textContent = String(mergedInquiries.filter((i) => i.status === 'new').length);
 
-    if (!staffToken) {
+    if (!staffToken && activeStaffTab !== 'inquiries' && activeStaffTab !== 'access') {
       setActiveStaffTab('inquiries');
+    }
+    if (!staffToken) {
       if (sheetsEl) sheetsEl.textContent = String(allAnswerSheets.length);
       if (feedbackStatEl) feedbackStatEl.textContent = String(allPublicFeedback.length);
     }
 
     renderStaffInquiries(mergedInquiries);
+    renderStaffAccessPane();
     showStaffView('dashboard');
   };
 
