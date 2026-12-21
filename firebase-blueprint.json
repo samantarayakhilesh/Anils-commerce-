@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "AdmissionInquiry": {
+      "title": "AdmissionInquiry",
+      "description": "Student admission application form submitted from the Anils Commerce website (including GitHub Pages and full-stack app).",
+      "type": "object",
+      "properties": {
+        "refId": {
+          "type": "string",
+          "description": "Unique human-readable reference ID such as AC-48210.",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^AC-[0-9]{4,8}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Student full name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "guardianName": {
+          "type": "string",
+          "description": "Father or guardian name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "dob": {
+          "type": "string",
+          "description": "Date of birth (YYYY-MM-DD or empty string).",
+          "maxLength": 20
+        },
+        "phone": {
+          "type": "string",
+          "description": "Student mobile number.",
+          "minLength": 7,
+          "maxLength": 20
+        },
+        "parentPhone": {
+          "type": "string",
+          "description": "Parent or guardian mobile number.",
+          "minLength": 7,
+          "maxLength": 20
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Student or parent email address.",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "description": "Residential address.",
+          "maxLength": 220
+        },
+        "school": {
+          "type": "string",
+          "description": "Current school or college name.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "program": {
+          "type": "string",
+          "description": "Selected target course or program.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "marks10": {
+          "type": "number",
+          "description": "Class 10th percentage (30-100)."
+        },
+        "marks12": {
+          "type": "string",
+          "description": "Class 12th / +2 percentage or Appearing.",
+          "maxLength": 30
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["classroom"],
+          "description": "Classroom learning mode."
+        },
+        "preferredTiming": {
+          "type": "string",
+          "description": "Preferred batch timing slot.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "includeCrashCourse": {
+          "type": "boolean",
+          "description": "Whether Class XII crash course is included."
+        },
+        "quotedFee": {
+          "type": "number",
+          "description": "Calculated tuition fee in INR."
+        },
+        "subjectsIncluded": {
+          "type": "array",
+          "description": "List of covered subjects (bounded <= 12 strings)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional student notes or questions.",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "enrolled", "closed"],
+          "description": "Counselor workflow status."
+        },
+        "counselorNotes": {
+          "type": "string",
+          "description": "Internal counselor remarks.",
+          "maxLength": 600
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin host or client source label.",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "refId",
+        "name",
+        "guardianName",
+        "dob",
+        "phone",
+        "parentPhone",
+        "email",
+        "address",
+        "school",
+        "program",
+        "marks10",
+        "marks12",
+        "mode",
+        "preferredTiming",
+        "includeCrashCourse",
+        "quotedFee",
+        "subjectsIncluded",
+        "notes",
+        "status",
+        "counselorNotes",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentFeedback": {
+      "title": "StudentFeedback",
+      "description": "Verified student review published from the website feedback form.",
+      "type": "object",
+      "properties": {
+        "refId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^FB-[0-9]{4,8}$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "course": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "faculty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "rating": {
+          "type": "number"
+        },
+        "wouldRecommend": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "counselorReply": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "refId",
+        "studentName",
+        "course",
+        "faculty",
+        "category",
+        "rating",
+        "wouldRecommend",
+        "message",
+        "published",
+        "counselorReply",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized counselor/administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/AdmissionInquiry" },
+      "description": "Publicly creatable student admission forms; readable, updatable, and deletable strictly by verified Anils Commerce administrators."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/StudentFeedback" },
+      "description": "Public student feedback reviews; published items are publicly readable, and moderation/replies are restricted to verified administrators."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized counselor UID directory checked by isAdmin()."
+    }
+  }
+}

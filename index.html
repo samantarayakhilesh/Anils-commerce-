@@ -1517,11 +1517,11 @@
           </div>
 
           <div class="modal-body p-4">
-            <!-- Backend Offline / Static Notice -->
-            <div id="staffPortalStaticNotice" class="alert alert-secondary mb-0 d-none" role="alert">
-              <div class="fw-semibold mb-1">Full-Stack Backend Required</div>
+            <!-- Backend Offline / Cloud Fallback Notice -->
+            <div id="staffPortalStaticNotice" class="alert alert-warning mb-3 d-none" role="alert">
+              <div class="fw-semibold mb-1">Cloud Mode Active (Static Hosting)</div>
               <div class="small">
-                This Counselor Portal connects to the Node.js Express backend (<code>/api/admin/*</code>). It works automatically in the full-stack server environment (<code>npm start</code>), while static-only hosts like GitHub Pages serve the public brochure site.
+                This site is running on static hosting (such as GitHub Pages) without the local Express server. Student admission applications are saved directly in Cloud Firestore—sign in with your authorized Google account below to view and manage them.
               </div>
             </div>
 
@@ -1553,21 +1553,31 @@
               <div class="ac-surface-card ac-portal-card p-4 mx-auto">
                 <p class="ac-kicker mb-1">Staff Verification</p>
                 <h4 class="h5 fw-bold mb-2">Sign In to Counselor Portal</h4>
-                <p class="small text-secondary mb-3">
-                  Enter your staff passcode to review student admission inquiries, publish answer sheets, record transactions to the Excel sheet, and track month-end expenses.
+                <p id="staffLoginLead" class="small text-secondary mb-3">
+                  Sign in with your authorized Google account to view cloud admission applications (including GitHub Pages submissions), or enter your staff passcode on the full-stack server.
                 </p>
-                <form id="staffLoginForm" class="row g-3" novalidate>
-                  <div class="col-12">
-                    <label for="staffLoginPasscode" class="form-label small fw-medium">Staff Passcode</label>
-                    <input type="password" id="staffLoginPasscode" class="form-control shadow-none" required />
-                  </div>
-                  <div class="col-12">
-                    <div id="staffLoginError" class="text-danger small d-none"></div>
-                  </div>
-                  <div class="col-12">
-                    <button type="submit" class="btn ac-btn-primary w-100">Sign In</button>
-                  </div>
-                </form>
+
+                <div id="staffGoogleLoginBox" class="mb-3">
+                  <button type="button" id="staffGoogleLoginBtn" class="btn ac-btn-primary w-100">
+                    <i class="bi bi-google me-2"></i>Sign In with Google (Cloud Admissions)
+                  </button>
+                  <div id="staffGoogleLoginError" class="text-danger small d-none mt-2"></div>
+                </div>
+
+                <div id="staffPasscodeLoginWrap" class="border-top pt-3 mt-3">
+                  <form id="staffLoginForm" class="row g-3" novalidate>
+                    <div class="col-12">
+                      <label for="staffLoginPasscode" class="form-label small fw-medium">Server Staff Passcode</label>
+                      <input type="password" id="staffLoginPasscode" class="form-control shadow-none" required />
+                    </div>
+                    <div class="col-12">
+                      <div id="staffLoginError" class="text-danger small d-none"></div>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn ac-btn-outline w-100">Sign In with Passcode</button>
+                    </div>
+                  </form>
+                </div>
               </div>
             </div>
 

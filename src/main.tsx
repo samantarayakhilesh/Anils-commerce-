@@ -2,6 +2,20 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './index.css';
 import * as bootstrap from 'bootstrap';
+import type { User } from 'firebase/auth';
+import {
+  auth,
+  createFeedbackInFirestore,
+  deleteCloudInquiryInFirestore,
+  generateInquiryRefId,
+  listCloudInquiriesFromFirestore,
+  listPublishedFeedbackFromFirestore,
+  saveAdmissionInquiryToFirestore,
+  signInCounselorWithGoogle,
+  signOutCounselorGoogle,
+  subscribeCounselorAuth,
+  updateCloudInquiryInFirestore,
+} from './firebase';
 
 interface CommerceSubject {
   id: string;
@@ -54,6 +68,8 @@ interface AdmissionInquiryRecord {
   status: 'new' | 'contacted' | 'enrolled' | 'closed';
   counselorNotes: string;
   createdAt: string;
+  source?: string;
+  storageSource?: 'server' | 'cloud';
 }
 
 interface AnswerSheetItem {
@@ -1447,85 +1463,114 @@ function initAnilsCommerceApp(): void {
     const inquiryAlertIcon = document.getElementById('inquiryConfirmationIcon');
     const inquiryWhatsappLink = document.getElementById('inquiryWhatsappFallbackLink') as HTMLAnchorElement | null;
 
-    try {
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          guardianName,
-          dob,
-          phone,
-          parentPhone,
-          email,
-          address,
-          school,
-          program,
-          marks10: Number(marks10),
-          marks12,
-          mode,
-          preferredTiming,
-          includeCrashCourse,
-          notes,
-        }),
-      });
+    const feeEntry = Object.values(FEE_TABLE).find((f) => f.label === program);
+    const computedQuotedFee = (feeEntry?.classroom ?? 0) + (includeCrashCourse ? CLASS_12_CRASH_COURSE_FEE : 0);
+    const subjectsIncluded = (COURSE_SUBJECTS_MAP[program] ?? []).map((s) => s.name);
 
-      if (res.ok) {
-        const data = (await res.json()) as {
+    const showSuccessConfirmation = (refId: string, quotedFee: number) => {
+      const quotedFeeText = quotedFee ? ` Course Fee: ${formatINR(quotedFee)}.` : '';
+      if (inquiryAlert && inquiryAlertText) {
+        inquiryAlert.classList.remove('alert-warning', 'd-none');
+        inquiryAlert.classList.add('alert-success');
+        if (inquiryAlertIcon) inquiryAlertIcon.className = 'bi bi-check-circle-fill mt-1';
+        if (inquiryAlertTitle) inquiryAlertTitle.textContent = 'Admission Application Submitted';
+        inquiryAlertText.textContent = `Thank you, ${name} (C/o ${guardianName}, ${school} · ${marksSummary}). Your admission application for ${program} (${preferredTiming}) is saved under reference ${refId}.${quotedFeeText} Our senior faculty will contact you and your parent (${parentPhone}) during counseling hours.`;
+        inquiryWhatsappLink?.classList.add('d-none');
+      }
+      contactInquiryForm.reset();
+      contactInquiryForm.classList.remove('was-validated');
+      updateInquiryFeeAndMarks();
+      showToast(`Admission application ${refId} saved.`);
+    };
+
+    const showWhatsappFallback = (refId: string, reason: string) => {
+      const waMessage = [
+        `Anils Commerce Admission Application (${refId})`,
+        `Student: ${name}`,
+        `Guardian: ${guardianName}`,
+        `Student Mobile: ${phone}`,
+        `Parent Mobile: ${parentPhone}`,
+        `Email: ${email}`,
+        `School/College: ${school}`,
+        `Marks: ${marksSummary}`,
+        `Program: ${program}`,
+        `Batch: ${preferredTiming}`,
+        notes ? `Notes: ${notes}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      if (inquiryAlert && inquiryAlertText) {
+        inquiryAlert.classList.remove('alert-success', 'd-none');
+        inquiryAlert.classList.add('alert-warning');
+        if (inquiryAlertIcon) inquiryAlertIcon.className = 'bi bi-exclamation-triangle-fill mt-1';
+        if (inquiryAlertTitle) inquiryAlertTitle.textContent = 'Could Not Reach Cloud Database';
+        inquiryAlertText.textContent = `${reason} Please send this application directly via WhatsApp below so our admissions desk receives it immediately.`;
+        if (inquiryWhatsappLink) {
+          inquiryWhatsappLink.href = `https://wa.me/917894397412?text=${encodeURIComponent(waMessage)}`;
+          inquiryWhatsappLink.classList.remove('d-none');
+        }
+      }
+    };
+
+    const cloudPayload = {
+      name,
+      guardianName,
+      dob,
+      phone,
+      parentPhone,
+      email,
+      address,
+      school,
+      program,
+      marks10: Number(marks10),
+      marks12,
+      mode: 'classroom' as const,
+      preferredTiming,
+      includeCrashCourse,
+      quotedFee: computedQuotedFee,
+      subjectsIncluded,
+      notes,
+    };
+
+    try {
+      let serverRes: Response | null = null;
+      try {
+        serverRes = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cloudPayload),
+        });
+      } catch {
+        serverRes = null;
+      }
+
+      if (serverRes && serverRes.ok) {
+        const data = (await serverRes.json()) as {
           inquiry?: { refId: string; quotedFee: number };
         };
-        const refId = data.inquiry?.refId || `AC-${Math.floor(10000 + Math.random() * 90000)}`;
-        const quotedFeeText = data.inquiry?.quotedFee ? ` Course Fee: ${formatINR(data.inquiry.quotedFee)}.` : '';
-
-        if (inquiryAlert && inquiryAlertText) {
-          inquiryAlert.classList.remove('alert-warning', 'd-none');
-          inquiryAlert.classList.add('alert-success');
-          if (inquiryAlertIcon) inquiryAlertIcon.className = 'bi bi-check-circle-fill mt-1';
-          if (inquiryAlertTitle) inquiryAlertTitle.textContent = 'Admission Application Submitted';
-          inquiryAlertText.textContent = `Thank you, ${name} (C/o ${guardianName}, ${school} · ${marksSummary}). Your admission application for ${program} (${preferredTiming}) is registered under reference ${refId}.${quotedFeeText} Our senior faculty will contact you and your parent (${parentPhone}) during counseling hours.`;
-          inquiryWhatsappLink?.classList.add('d-none');
+        const refId = data.inquiry?.refId || generateInquiryRefId();
+        const quotedFee = data.inquiry?.quotedFee ?? computedQuotedFee;
+        void saveAdmissionInquiryToFirestore({ ...cloudPayload, refId, quotedFee }).catch(() => undefined);
+        showSuccessConfirmation(refId, quotedFee);
+      } else if (!serverRes || serverRes.status === 404 || serverRes.status === 405) {
+        try {
+          const saved = await saveAdmissionInquiryToFirestore({
+            ...cloudPayload,
+            refId: generateInquiryRefId(),
+          });
+          showSuccessConfirmation(saved.refId, computedQuotedFee);
+        } catch {
+          showWhatsappFallback(
+            generateInquiryRefId(),
+            'Unable to save to the cloud database right now (you may be offline).'
+          );
+          showToast('Unable to save online—please send via WhatsApp.');
         }
-
-        contactInquiryForm.reset();
-        contactInquiryForm.classList.remove('was-validated');
-        updateInquiryFeeAndMarks();
-        showToast(`Admission application ${refId} submitted.`);
-      } else if (res.status === 404 || res.status === 405) {
-        const fallbackRef = `AC-${Math.floor(10000 + Math.random() * 90000)}`;
-        const waMessage = [
-          `Anils Commerce Admission Application (${fallbackRef})`,
-          `Student: ${name}`,
-          `Guardian: ${guardianName}`,
-          `Student Mobile: ${phone}`,
-          `Parent Mobile: ${parentPhone}`,
-          `Email: ${email}`,
-          `School/College: ${school}`,
-          `Marks: ${marksSummary}`,
-          `Program: ${program}`,
-          `Batch: ${preferredTiming}`,
-          notes ? `Notes: ${notes}` : '',
-        ]
-          .filter(Boolean)
-          .join('\n');
-
-        if (inquiryAlert && inquiryAlertText) {
-          inquiryAlert.classList.remove('alert-success', 'd-none');
-          inquiryAlert.classList.add('alert-warning');
-          if (inquiryAlertIcon) inquiryAlertIcon.className = 'bi bi-exclamation-triangle-fill mt-1';
-          if (inquiryAlertTitle) inquiryAlertTitle.textContent = 'Static Hosting — Not Saved to Counselor Portal';
-          inquiryAlertText.textContent = `This page is currently running on static hosting (such as GitHub Pages) without a backend server, so this form was not saved to the Counselor Portal. Please open the full-stack app link to submit online, or send this application directly via WhatsApp below.`;
-          if (inquiryWhatsappLink) {
-            inquiryWhatsappLink.href = `https://wa.me/917894397412?text=${encodeURIComponent(waMessage)}`;
-            inquiryWhatsappLink.classList.remove('d-none');
-          }
-        }
-        showToast('Static hosting detected: send via WhatsApp or use the full-stack app URL.');
       } else {
-        const errData = (await res.json().catch(() => ({}))) as { error?: string };
+        const errData = (await serverRes.json().catch(() => ({}))) as { error?: string };
         showToast(errData.error || 'Could not submit application. Please verify all fields.');
       }
-    } catch {
-      showToast('Network error while submitting admission application.');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -1534,8 +1579,10 @@ function initAnilsCommerceApp(): void {
     }
   });
 
-  // 8. Counselor & Admissions Portal (In-Memory Bearer Session + XSS-Safe DOM Rendering)
+  // 8. Counselor & Admissions Portal (Express Passcode + Firebase Cloud Google Auth)
   let staffToken: string | null = null;
+  let cloudUser: User | null = auth.currentUser;
+  let isExpressBackendOnline = true;
   let activeStaffTab:
     | 'inquiries'
     | 'answer-sheets'
@@ -1559,6 +1606,9 @@ function initAnilsCommerceApp(): void {
   const staffLoginForm = document.getElementById('staffLoginForm') as HTMLFormElement | null;
   const staffLoginPasscode = document.getElementById('staffLoginPasscode') as HTMLInputElement | null;
   const staffLoginError = document.getElementById('staffLoginError');
+  const staffGoogleLoginBtn = document.getElementById('staffGoogleLoginBtn') as HTMLButtonElement | null;
+  const staffGoogleLoginError = document.getElementById('staffGoogleLoginError');
+  const staffPasscodeLoginWrap = document.getElementById('staffPasscodeLoginWrap');
   const staffInquiriesPane = document.getElementById('staffInquiriesPane');
   const staffAnswerSheetsPane = document.getElementById('staffAnswerSheetsPane');
   const staffToppersPane = document.getElementById('staffToppersPane');
@@ -1568,13 +1618,26 @@ function initAnilsCommerceApp(): void {
   const staffMaintenancePane = document.getElementById('staffMaintenancePane');
   const staffFinancePane = document.getElementById('staffFinancePane');
 
+  subscribeCounselorAuth((user) => {
+    cloudUser = user;
+  });
+
   const showStaffView = (view: 'static' | 'setup' | 'login' | 'dashboard') => {
-    staffStaticNotice?.classList.toggle('d-none', view !== 'static');
+    const isStaticMode = view === 'static';
+    staffStaticNotice?.classList.toggle('d-none', !isStaticMode);
     staffSetupSection?.classList.toggle('d-none', view !== 'setup');
-    staffLoginSection?.classList.toggle('d-none', view !== 'login');
+    staffLoginSection?.classList.toggle('d-none', view !== 'login' && !isStaticMode);
+    staffPasscodeLoginWrap?.classList.toggle('d-none', isStaticMode || !isExpressBackendOnline);
     staffDashboardSection?.classList.toggle('d-none', view !== 'dashboard');
     staffRefreshBtn?.classList.toggle('d-none', view !== 'dashboard');
     staffSignOutBtn?.classList.toggle('d-none', view !== 'dashboard');
+
+    const hasExpressSession = Boolean(staffToken);
+    document.querySelectorAll<HTMLButtonElement>('[data-staff-tab]').forEach((btn) => {
+      const t = btn.dataset.staffTab || '';
+      const serverOnly = t !== 'inquiries';
+      btn.classList.toggle('d-none', serverOnly && !hasExpressSession);
+    });
   };
 
   const setActiveStaffTab = (
@@ -1848,14 +1911,125 @@ function initAnilsCommerceApp(): void {
     container.appendChild(box);
   };
 
+  const downloadInquiriesCsv = (rows: AdmissionInquiryRecord[]) => {
+    const escapeCsv = (val: unknown) => `"${String(val ?? '').replaceAll('"', '""')}"`;
+    const headers = [
+      'Ref ID',
+      'Date',
+      'Student Name',
+      'Father/Guardian',
+      'DOB',
+      'Student Mobile',
+      'Parent Mobile',
+      'Email',
+      'Address',
+      'School/College',
+      'Program',
+      '10th %',
+      '12th Marks',
+      'Batch Slot',
+      'Quoted Fee (INR)',
+      'Status',
+      'Counselor Notes',
+      'Student Notes',
+      'Source',
+    ];
+    const lines = [
+      headers.map(escapeCsv).join(','),
+      ...rows.map((r) =>
+        [
+          r.refId,
+          new Date(r.createdAt).toLocaleString('en-IN'),
+          r.name,
+          r.guardianName || '',
+          r.dob || '',
+          r.phone,
+          r.parentPhone,
+          r.email,
+          r.address || '',
+          r.school,
+          r.program,
+          r.marks10,
+          r.marks12 || '',
+          r.preferredTiming || '',
+          r.quotedFee,
+          r.status,
+          r.counselorNotes || '',
+          r.notes || '',
+          r.source || (r.storageSource === 'cloud' ? 'cloud' : 'server'),
+        ]
+          .map(escapeCsv)
+          .join(',')
+      ),
+    ];
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `anils-commerce-applications-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const renderStaffInquiries = (inquiries: AdmissionInquiryRecord[]) => {
     if (!staffInquiriesPane) return;
+    staffInquiriesPane.textContent = '';
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'd-flex flex-wrap justify-content-between align-items-center gap-2 mb-3';
+
+    const countInfo = document.createElement('div');
+    countInfo.className = 'small text-secondary';
+    countInfo.textContent = cloudUser
+      ? `${inquiries.length} application${inquiries.length === 1 ? '' : 's'} · Cloud sync active (${cloudUser.email || 'Google'})`
+      : `${inquiries.length} application${inquiries.length === 1 ? '' : 's'} on local server`;
+
+    const toolbarActions = document.createElement('div');
+    toolbarActions.className = 'd-flex flex-wrap align-items-center gap-2';
+
+    if (!cloudUser) {
+      const syncGoogleBtn = document.createElement('button');
+      syncGoogleBtn.type = 'button';
+      syncGoogleBtn.className = 'btn btn-sm ac-btn-outline text-nowrap';
+      syncGoogleBtn.textContent = 'Connect Google to Sync GitHub Pages Forms';
+      syncGoogleBtn.addEventListener('click', async () => {
+        syncGoogleBtn.disabled = true;
+        try {
+          await signInCounselorWithGoogle();
+          await loadStaffDashboard();
+          showToast('Connected Google Cloud Admissions.');
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : 'Google sign-in failed.';
+          showToast(msg);
+        } finally {
+          syncGoogleBtn.disabled = false;
+        }
+      });
+      toolbarActions.appendChild(syncGoogleBtn);
+    }
+
+    if (inquiries.length > 0) {
+      const exportCsvBtn = document.createElement('button');
+      exportCsvBtn.type = 'button';
+      exportCsvBtn.className = 'btn btn-sm ac-btn-outline text-nowrap';
+      exportCsvBtn.textContent = 'Download Applications (.csv)';
+      exportCsvBtn.addEventListener('click', () => downloadInquiriesCsv(inquiries));
+      toolbarActions.appendChild(exportCsvBtn);
+    }
+
+    toolbar.append(countInfo, toolbarActions);
+    staffInquiriesPane.appendChild(toolbar);
+
     if (inquiries.length === 0) {
-      renderEmptyPortalMessage(staffInquiriesPane, 'No admission inquiries recorded yet.');
+      const box = document.createElement('div');
+      box.className = 'ac-empty-box p-4 text-center text-secondary small';
+      box.textContent = 'No admission inquiries recorded yet.';
+      staffInquiriesPane.appendChild(box);
       return;
     }
 
-    staffInquiriesPane.textContent = '';
     const list = document.createElement('div');
     list.className = 'd-flex flex-column gap-3';
 
@@ -1876,7 +2050,8 @@ function initAnilsCommerceApp(): void {
       progLine.className = 'ac-meta-line mt-1';
       const modeLabel = inq.mode === 'online' ? 'Live Online' : 'Offline Classroom';
       const crashLabel = inq.includeCrashCourse ? ' + Crash Course' : '';
-      progLine.textContent = `${inq.program}${crashLabel} · ${modeLabel} · Fee: ${formatINR(inq.quotedFee)}`;
+      const originLabel = inq.storageSource === 'cloud' ? ` · Cloud (${inq.source || 'web'})` : '';
+      progLine.textContent = `${inq.program}${crashLabel} · ${modeLabel} · Fee: ${formatINR(inq.quotedFee)}${originLabel}`;
       titleBlock.append(refSpan, nameStrong, progLine);
 
       const dateSpan = document.createElement('span');
@@ -1952,18 +2127,29 @@ function initAnilsCommerceApp(): void {
       saveBtn.addEventListener('click', async () => {
         saveBtn.disabled = true;
         try {
-          const res = await authFetch(`api/admin/inquiries/${encodeURIComponent(inq.id)}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status: statusSelect.value, counselorNotes: remarksInput.value }),
-          });
-          if (res.ok) {
-            showToast(`Updated ${inq.refId}.`);
+          if (inq.storageSource === 'cloud') {
+            await updateCloudInquiryInFirestore(inq.id, {
+              status: statusSelect.value as AdmissionInquiryRecord['status'],
+              counselorNotes: remarksInput.value,
+            });
+            showToast(`Updated ${inq.refId} in Cloud.`);
             await loadStaffDashboard();
-          } else if (res.status === 401) {
-            staffToken = null;
-            showStaffView('login');
+          } else {
+            const res = await authFetch(`api/admin/inquiries/${encodeURIComponent(inq.id)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: statusSelect.value, counselorNotes: remarksInput.value }),
+            });
+            if (res.ok) {
+              showToast(`Updated ${inq.refId}.`);
+              await loadStaffDashboard();
+            } else if (res.status === 401) {
+              staffToken = null;
+              showStaffView('login');
+            }
           }
+        } catch {
+          showToast('Could not update inquiry right now.');
         } finally {
           saveBtn.disabled = false;
         }
@@ -1976,20 +2162,26 @@ function initAnilsCommerceApp(): void {
       delBtn.addEventListener('click', async () => {
         delBtn.disabled = true;
         try {
-          const res = await authFetch(`api/admin/inquiries/${encodeURIComponent(inq.id)}`, {
-            method: 'DELETE',
-          });
-          if (res.ok) {
-            showToast(`Removed ${inq.refId}.`);
+          if (inq.storageSource === 'cloud') {
+            await deleteCloudInquiryInFirestore(inq.id);
+            showToast(`Removed ${inq.refId} from Cloud.`);
             await loadStaffDashboard();
-          } else if (res.status === 401) {
-            staffToken = null;
-            showStaffView('login');
           } else {
-            showToast('Could not delete inquiry right now.');
+            const res = await authFetch(`api/admin/inquiries/${encodeURIComponent(inq.id)}`, {
+              method: 'DELETE',
+            });
+            if (res.ok) {
+              showToast(`Removed ${inq.refId}.`);
+              await loadStaffDashboard();
+            } else if (res.status === 401) {
+              staffToken = null;
+              showStaffView('login');
+            } else {
+              showToast('Could not delete inquiry right now.');
+            }
           }
         } catch {
-          showToast('Network error while deleting inquiry.');
+          showToast('Could not delete inquiry right now.');
         } finally {
           delBtn.disabled = false;
         }
@@ -3355,20 +3547,35 @@ function initAnilsCommerceApp(): void {
 
   const syncFeedbackFromServer = async () => {
     try {
-      const res = await fetch('api/feedback');
-      if (!res.ok) return;
-      const data = (await res.json()) as {
-        feedback?: StudentFeedbackItem[];
-        summary?: FeedbackSummaryItem;
-      };
-      if (Array.isArray(data.feedback)) {
-        allPublicFeedback = data.feedback;
-        feedbackSummary = data.summary ?? computeLocalFeedbackSummary(data.feedback);
-        renderPublicFeedbackWall();
+      const res = await fetch('/api/feedback');
+      if (res.ok) {
+        const data = (await res.json()) as {
+          feedback?: StudentFeedbackItem[];
+          summary?: FeedbackSummaryItem;
+        };
+        if (Array.isArray(data.feedback)) {
+          allPublicFeedback = data.feedback;
+          feedbackSummary = data.summary ?? computeLocalFeedbackSummary(data.feedback);
+          renderPublicFeedbackWall();
+          return;
+        }
       }
     } catch {
-      renderPublicFeedbackWall();
+      // Fallback to Firestore below
     }
+
+    try {
+      const cloudItems = await listPublishedFeedbackFromFirestore();
+      if (cloudItems.length > 0) {
+        const existingRefs = new Set(cloudItems.map((c) => c.refId));
+        const merged = [...cloudItems, ...DEFAULT_STUDENT_FEEDBACK.filter((d) => !existingRefs.has(d.refId))];
+        allPublicFeedback = merged;
+        feedbackSummary = computeLocalFeedbackSummary(merged);
+      }
+    } catch {
+      // Keep default wall if offline
+    }
+    renderPublicFeedbackWall();
   };
 
   document.querySelectorAll<HTMLButtonElement>('[data-feedback-track]').forEach((btn) => {
@@ -3403,10 +3610,27 @@ function initAnilsCommerceApp(): void {
     }
 
     try {
-      const res = await fetch('/api/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      let res: Response | null = null;
+      try {
+        res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            studentName,
+            course,
+            faculty,
+            category,
+            rating,
+            wouldRecommend,
+            message,
+          }),
+        });
+      } catch {
+        res = null;
+      }
+
+      if (!res || res.status === 404 || res.status === 405) {
+        const cloudEntry = await createFeedbackInFirestore({
           studentName,
           course,
           faculty,
@@ -3414,15 +3638,24 @@ function initAnilsCommerceApp(): void {
           rating,
           wouldRecommend,
           message,
-        }),
-      });
+        });
+        allPublicFeedback = [cloudEntry, ...allPublicFeedback];
+        feedbackSummary = computeLocalFeedbackSummary(allPublicFeedback);
+        activeFeedbackTrack = 'all';
+        document.querySelectorAll('[data-feedback-track]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-feedback-track') === 'all');
+        });
+        renderPublicFeedbackWall();
 
-      if (res.status === 404 || res.status === 405) {
         if (feedbackConfirmationAlert && feedbackConfirmationText) {
-          feedbackConfirmationText.textContent = `This page is running on static hosting without a backend server, so feedback cannot be saved to the Counselor Portal from this link. Please use the full-stack app link.`;
+          feedbackConfirmationText.textContent = `Reference ${cloudEntry.refId}: Thank you, ${cloudEntry.studentName}. Your ${cloudEntry.rating}-star feedback for ${cloudEntry.course} has been saved.`;
           feedbackConfirmationAlert.classList.remove('d-none');
         }
-        showToast('Static hosting detected: feedback requires the full-stack app server.');
+
+        studentFeedbackForm.reset();
+        setFeedbackStarRating(5);
+        studentFeedbackForm.classList.remove('was-validated');
+        showToast('Thank you! Your student feedback has been saved.');
         return;
       }
 
@@ -4746,79 +4979,160 @@ function initAnilsCommerceApp(): void {
   });
 
   const loadStaffDashboard = async () => {
-    if (!staffToken) return;
-    const res = await authFetch('api/admin/submissions');
-    if (res.status === 401) {
-      staffToken = null;
-      showStaffView('login');
-      return;
-    }
-    if (!res.ok) return;
-
-    const data = (await res.json()) as {
-      inquiries: AdmissionInquiryRecord[];
-      batches: BatchSchedule[];
-      answerSheets?: AnswerSheetItem[];
-      transactions?: TransactionItem[];
-      monthlySummaries?: MonthlyExpenseSummaryItem[];
-      monthlyTopperSummaries?: MonthlyTopperSummaryItem[];
-      feedback?: StudentFeedbackItem[];
-      notices?: CampusNoticeItem[];
-      stats: {
-        totalInquiries: number;
-        newInquiries: number;
-        enrolledInquiries: number;
-        totalAnswerSheets?: number;
-        totalTransactions?: number;
-        totalFeedback?: number;
-        totalNotices?: number;
-      };
-    };
-
     const totalEl = document.getElementById('staffStatTotalInquiries');
     const newEl = document.getElementById('staffStatNewInquiries');
     const sheetsEl = document.getElementById('staffStatAnswerSheets');
     const feedbackStatEl = document.getElementById('staffStatTotalFeedback');
 
-    if (totalEl) totalEl.textContent = String(data.stats.totalInquiries);
-    if (newEl) newEl.textContent = String(data.stats.newInquiries);
-    if (sheetsEl) sheetsEl.textContent = String(data.stats.totalAnswerSheets ?? data.answerSheets?.length ?? 0);
-    if (feedbackStatEl) feedbackStatEl.textContent = String(data.stats.totalFeedback ?? data.feedback?.length ?? 0);
+    let serverInquiries: AdmissionInquiryRecord[] = [];
+    let cloudInquiries: AdmissionInquiryRecord[] = [];
 
-    allTransactions = data.transactions ?? [];
-    allMonthlySummaries = data.monthlySummaries ?? [];
-    if (Array.isArray(data.monthlyTopperSummaries) && data.monthlyTopperSummaries.length > 0) {
-      allMonthlyTopperSummaries = data.monthlyTopperSummaries;
+    if (staffToken) {
+      const res = await authFetch('api/admin/submissions');
+      if (res.status === 401) {
+        staffToken = null;
+        if (!cloudUser) {
+          showStaffView('login');
+          return;
+        }
+      } else if (res.ok) {
+        const data = (await res.json()) as {
+          inquiries: AdmissionInquiryRecord[];
+          batches: BatchSchedule[];
+          answerSheets?: AnswerSheetItem[];
+          transactions?: TransactionItem[];
+          monthlySummaries?: MonthlyExpenseSummaryItem[];
+          monthlyTopperSummaries?: MonthlyTopperSummaryItem[];
+          feedback?: StudentFeedbackItem[];
+          notices?: CampusNoticeItem[];
+          stats: {
+            totalInquiries: number;
+            newInquiries: number;
+            enrolledInquiries: number;
+            totalAnswerSheets?: number;
+            totalTransactions?: number;
+            totalFeedback?: number;
+            totalNotices?: number;
+          };
+        };
+
+        serverInquiries = (data.inquiries ?? []).map((inq) => ({
+          ...inq,
+          storageSource: 'server' as const,
+        }));
+
+        if (sheetsEl) sheetsEl.textContent = String(data.stats.totalAnswerSheets ?? data.answerSheets?.length ?? 0);
+        if (feedbackStatEl) feedbackStatEl.textContent = String(data.stats.totalFeedback ?? data.feedback?.length ?? 0);
+
+        allTransactions = data.transactions ?? [];
+        allMonthlySummaries = data.monthlySummaries ?? [];
+        if (Array.isArray(data.monthlyTopperSummaries) && data.monthlyTopperSummaries.length > 0) {
+          allMonthlyTopperSummaries = data.monthlyTopperSummaries;
+        }
+
+        renderStaffAnswerSheets(data.answerSheets ?? []);
+        renderStaffToppersPane();
+        renderStaffBatches(data.batches);
+        renderStaffFeedback(data.feedback ?? []);
+        renderStaffNotices(data.notices ?? []);
+        renderFinanceDashboard();
+        renderMonthlyToppersSection();
+      }
     }
 
-    renderStaffInquiries(data.inquiries);
-    renderStaffAnswerSheets(data.answerSheets ?? []);
-    renderStaffToppersPane();
-    renderStaffBatches(data.batches);
-    renderStaffFeedback(data.feedback ?? []);
-    renderStaffNotices(data.notices ?? []);
-    renderFinanceDashboard();
-    renderMonthlyToppersSection();
+    if (cloudUser) {
+      try {
+        cloudInquiries = await listCloudInquiriesFromFirestore();
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg.includes('permission') || msg.includes('PERMISSION_DENIED')) {
+          const deniedEmail = cloudUser.email || 'this account';
+          await signOutCounselorGoogle().catch(() => undefined);
+          cloudUser = null;
+          if (staffGoogleLoginError) {
+            staffGoogleLoginError.textContent = `Access denied for ${deniedEmail}. Please sign in with samantaray.akhilesh@gmail.com.`;
+            staffGoogleLoginError.classList.remove('d-none');
+          }
+          if (!staffToken) {
+            showStaffView(isExpressBackendOnline ? 'login' : 'static');
+            return;
+          }
+        }
+      }
+    }
+
+    if (!staffToken && !cloudUser) {
+      showStaffView(isExpressBackendOnline ? 'login' : 'static');
+      return;
+    }
+
+    const serverRefSet = new Set(serverInquiries.map((s) => s.refId));
+    const mergedInquiries = [
+      ...serverInquiries,
+      ...cloudInquiries.filter((c) => !serverRefSet.has(c.refId)),
+    ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+    if (totalEl) totalEl.textContent = String(mergedInquiries.length);
+    if (newEl) newEl.textContent = String(mergedInquiries.filter((i) => i.status === 'new').length);
+
+    if (!staffToken) {
+      setActiveStaffTab('inquiries');
+      if (sheetsEl) sheetsEl.textContent = String(allAnswerSheets.length);
+      if (feedbackStatEl) feedbackStatEl.textContent = String(allPublicFeedback.length);
+    }
+
+    renderStaffInquiries(mergedInquiries);
     showStaffView('dashboard');
   };
 
   staffModalEl?.addEventListener('show.bs.modal', async () => {
     staffSetupError?.classList.add('d-none');
     staffLoginError?.classList.add('d-none');
-    if (staffToken) {
+    staffGoogleLoginError?.classList.add('d-none');
+
+    try {
+      const res = await fetch('/api/admin/auth-status');
+      if (res.ok) {
+        isExpressBackendOnline = true;
+        const data = (await res.json()) as { configured?: boolean };
+        if (staffToken || cloudUser) {
+          await loadStaffDashboard();
+          return;
+        }
+        showStaffView(data.configured ? 'login' : 'setup');
+        return;
+      }
+      isExpressBackendOnline = false;
+    } catch {
+      isExpressBackendOnline = false;
+    }
+
+    if (cloudUser) {
       await loadStaffDashboard();
       return;
     }
+    showStaffView('static');
+  });
+
+  staffGoogleLoginBtn?.addEventListener('click', async () => {
+    if (staffGoogleLoginError) staffGoogleLoginError.classList.add('d-none');
+    staffGoogleLoginBtn.disabled = true;
+    const prevHtml = staffGoogleLoginBtn.innerHTML;
+    staffGoogleLoginBtn.textContent = 'Signing in with Google...';
     try {
-      const res = await fetch('api/admin/auth-status');
-      if (!res.ok) {
-        showStaffView('static');
-        return;
+      cloudUser = await signInCounselorWithGoogle();
+      await loadStaffDashboard();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (staffGoogleLoginError) {
+        staffGoogleLoginError.textContent = msg.includes('unauthorized-domain')
+          ? `Add ${window.location.hostname} under Firebase Console -> Authentication -> Settings -> Authorized domains to enable Google sign-in on this URL.`
+          : 'Google sign-in was cancelled or blocked. Please try again.';
+        staffGoogleLoginError.classList.remove('d-none');
       }
-      const data = (await res.json()) as { configured?: boolean };
-      showStaffView(data.configured ? 'login' : 'setup');
-    } catch {
-      showStaffView('static');
+    } finally {
+      staffGoogleLoginBtn.disabled = false;
+      staffGoogleLoginBtn.innerHTML = prevHtml;
     }
   });
 
@@ -4834,7 +5148,7 @@ function initAnilsCommerceApp(): void {
     }
 
     try {
-      const res = await fetch('api/admin/setup', {
+      const res = await fetch('/api/admin/setup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode }),
@@ -4876,7 +5190,7 @@ function initAnilsCommerceApp(): void {
     }
 
     try {
-      const res = await fetch('api/admin/login', {
+      const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode }),
@@ -4900,7 +5214,7 @@ function initAnilsCommerceApp(): void {
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Sign In';
+        submitBtn.textContent = 'Sign In with Passcode';
       }
     }
   });
@@ -4909,9 +5223,13 @@ function initAnilsCommerceApp(): void {
     void loadStaffDashboard();
   });
 
-  staffSignOutBtn?.addEventListener('click', () => {
+  staffSignOutBtn?.addEventListener('click', async () => {
     staffToken = null;
-    showStaffView('login');
+    if (cloudUser) {
+      await signOutCounselorGoogle().catch(() => undefined);
+      cloudUser = null;
+    }
+    showStaffView(isExpressBackendOnline ? 'login' : 'static');
     showToast('Signed out of Counselor Portal.');
   });
 
