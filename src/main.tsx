@@ -4,17 +4,21 @@ import './index.css';
 import * as bootstrap from 'bootstrap';
 import type { User } from 'firebase/auth';
 import {
+  addAuthorizedCounselorInFirestore,
   auth,
   createFeedbackInFirestore,
   deleteCloudInquiryInFirestore,
   generateInquiryRefId,
+  listAuthorizedCounselorsFromFirestore,
   listCloudInquiriesFromFirestore,
   listPublishedFeedbackFromFirestore,
+  removeAuthorizedCounselorInFirestore,
   saveAdmissionInquiryToFirestore,
   signInCounselorWithGoogle,
   signOutCounselorGoogle,
   subscribeCounselorAuth,
   updateCloudInquiryInFirestore,
+  type AuthorizedCounselorRecord,
 } from './firebase';
 
 interface CommerceSubject {
@@ -2021,6 +2025,125 @@ function initAnilsCommerceApp(): void {
 
     toolbar.append(countInfo, toolbarActions);
     staffInquiriesPane.appendChild(toolbar);
+
+    if (cloudUser) {
+      const accessCard = document.createElement('div');
+      accessCard.className = 'ac-calc-summary p-3 mb-3';
+
+      const accessTop = document.createElement('div');
+      accessTop.className = 'd-flex flex-wrap justify-content-between align-items-center gap-2 mb-2';
+      const accessTitle = document.createElement('div');
+      accessTitle.className = 'small fw-bold';
+      accessTitle.textContent = 'Authorized Counselor Google Emails (Cloud Portal Access)';
+      const ownerBadge = document.createElement('span');
+      ownerBadge.className = 'ac-meta-line';
+      ownerBadge.textContent = 'Primary Owner: samantaray.akhilesh@gmail.com';
+      accessTop.append(accessTitle, ownerBadge);
+      accessCard.appendChild(accessTop);
+
+      const addForm = document.createElement('form');
+      addForm.className = 'row g-2 align-items-center mb-2';
+
+      const emailCol = document.createElement('div');
+      emailCol.className = 'col-sm-5';
+      const emailInput = document.createElement('input');
+      emailInput.type = 'email';
+      emailInput.required = true;
+      emailInput.maxLength = 120;
+      emailInput.className = 'form-control form-control-sm shadow-none';
+      emailInput.placeholder = 'Enter counselor Gmail (e.g. staff@gmail.com)';
+      emailCol.appendChild(emailInput);
+
+      const labelCol = document.createElement('div');
+      labelCol.className = 'col-sm-4';
+      const labelInput = document.createElement('input');
+      labelInput.type = 'text';
+      labelInput.maxLength = 80;
+      labelInput.className = 'form-control form-control-sm shadow-none';
+      labelInput.placeholder = 'Staff name / role (optional)';
+      labelCol.appendChild(labelInput);
+
+      const btnCol = document.createElement('div');
+      btnCol.className = 'col-sm-3';
+      const addBtn = document.createElement('button');
+      addBtn.type = 'submit';
+      addBtn.className = 'btn btn-sm ac-btn-primary w-100 text-nowrap';
+      addBtn.textContent = 'Allow Email';
+      btnCol.appendChild(addBtn);
+
+      addForm.append(emailCol, labelCol, btnCol);
+
+      const accessListWrap = document.createElement('div');
+      accessListWrap.className = 'd-flex flex-wrap gap-2 mt-2';
+
+      const renderAccessChips = (items: AuthorizedCounselorRecord[]) => {
+        accessListWrap.textContent = '';
+        if (items.length === 0) {
+          const hint = document.createElement('span');
+          hint.className = 'ac-meta-line';
+          hint.textContent = 'No additional counselor emails added yet.';
+          accessListWrap.appendChild(hint);
+          return;
+        }
+        items.forEach((item) => {
+          const chip = document.createElement('div');
+          chip.className = 'ac-surface-card px-2 py-1 d-inline-flex align-items-center gap-2 small';
+          const txt = document.createElement('span');
+          txt.textContent = item.label ? `${item.email} (${item.label})` : item.email;
+          chip.appendChild(txt);
+          if (item.email !== 'samantaray.akhilesh@gmail.com') {
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.className = 'btn btn-sm btn-link text-danger p-0 text-decoration-none';
+            rmBtn.title = `Remove ${item.email}`;
+            rmBtn.textContent = 'Remove';
+            rmBtn.addEventListener('click', async () => {
+              rmBtn.disabled = true;
+              try {
+                await removeAuthorizedCounselorInFirestore(item.email);
+                const refreshed = await listAuthorizedCounselorsFromFirestore();
+                renderAccessChips(refreshed);
+                showToast(`Removed ${item.email} from counselor access.`);
+              } catch {
+                showToast('Could not remove email right now.');
+                rmBtn.disabled = false;
+              }
+            });
+            chip.appendChild(rmBtn);
+          }
+          accessListWrap.appendChild(chip);
+        });
+      };
+
+      addForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailVal = emailInput.value.trim().toLowerCase();
+        if (!emailVal) return;
+        addBtn.disabled = true;
+        addBtn.textContent = 'Adding...';
+        try {
+          await addAuthorizedCounselorInFirestore(emailVal, labelInput.value.trim());
+          emailInput.value = '';
+          labelInput.value = '';
+          const refreshed = await listAuthorizedCounselorsFromFirestore();
+          renderAccessChips(refreshed);
+          showToast(`Allowed ${emailVal} to sign into Counselor Portal.`);
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : 'Could not add counselor email.';
+          showToast(msg);
+        } finally {
+          addBtn.disabled = false;
+          addBtn.textContent = 'Allow Email';
+        }
+      });
+
+      accessCard.append(addForm, accessListWrap);
+      staffInquiriesPane.appendChild(accessCard);
+
+      void listAuthorizedCounselorsFromFirestore()
+        .then(renderAccessChips)
+        .catch(() => undefined);
+    }
 
     if (inquiries.length === 0) {
       const box = document.createElement('div');

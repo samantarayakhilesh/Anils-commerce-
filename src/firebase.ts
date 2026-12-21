@@ -13,6 +13,7 @@ import {
   getDocFromServer,
   collection,
   addDoc,
+  setDoc,
   getDocs,
   updateDoc,
   deleteDoc,
@@ -410,4 +411,76 @@ export async function signOutCounselorGoogle(): Promise<void> {
 
 export function subscribeCounselorAuth(callback: (user: User | null) => void) {
   return onAuthStateChanged(auth, callback);
+}
+
+export interface AuthorizedCounselorRecord {
+  email: string;
+  label: string;
+  addedBy: string;
+  createdAt: string;
+}
+
+const COUNSELOR_EMAIL_REGEX = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
+
+export async function listAuthorizedCounselorsFromFirestore(): Promise<AuthorizedCounselorRecord[]> {
+  if (!auth.currentUser) return [];
+  const path = 'authorized_counselors';
+  try {
+    const q = query(collection(db, path), limit(100));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => {
+      const data = d.data() as Record<string, unknown>;
+      return {
+        email: clampStr(data.email || d.id, 120).toLowerCase(),
+        label: clampStr(data.label, 80),
+        addedBy: clampStr(data.addedBy, 120),
+        createdAt: timestampToIso(data.createdAt),
+      };
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+export async function addAuthorizedCounselorInFirestore(
+  rawEmail: string,
+  label: string
+): Promise<AuthorizedCounselorRecord> {
+  if (!auth.currentUser?.email) {
+    throw new Error('Please sign in with Google first.');
+  }
+  const email = rawEmail.trim().toLowerCase().slice(0, 120);
+  if (!COUNSELOR_EMAIL_REGEX.test(email)) {
+    throw new Error('Please enter a valid Google email address.');
+  }
+  const safeLabel = clampStr(label, 80);
+  const addedBy = auth.currentUser.email.trim().toLowerCase().slice(0, 120);
+  const path = `authorized_counselors/${email}`;
+  try {
+    await setDoc(doc(db, 'authorized_counselors', email), {
+      email,
+      label: safeLabel,
+      addedBy,
+      createdAt: serverTimestamp(),
+    });
+    return {
+      email,
+      label: safeLabel,
+      addedBy,
+      createdAt: new Date().toISOString(),
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function removeAuthorizedCounselorInFirestore(rawEmail: string): Promise<void> {
+  if (!auth.currentUser) throw new Error('Authentication required.');
+  const email = rawEmail.trim().toLowerCase().slice(0, 120);
+  const path = `authorized_counselors/${email}`;
+  try {
+    await deleteDoc(doc(db, 'authorized_counselors', email));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
 }

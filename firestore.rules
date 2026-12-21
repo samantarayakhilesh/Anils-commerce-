@@ -28,10 +28,15 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    function isValidEmailId(id) {
+      return id is string && id.size() >= 5 && id.size() <= 120 && id.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
     function isAdmin() {
       return isVerifiedUser() && (
-        request.auth.token.email == 'samantaray.akhilesh@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        request.auth.token.email.lower() == 'samantaray.akhilesh@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        exists(/databases/$(database)/documents/authorized_counselors/$(request.auth.token.email.lower()))
       );
     }
 
@@ -112,6 +117,16 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    // Validation blueprint: AuthorizedCounselor
+    function isValidAuthorizedCounselor(data) {
+      return data.keys().hasAll(['email', 'label', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'label', 'addedBy', 'createdAt'])
+        && isValidEmailId(data.email)
+        && data.label is string && data.label.size() <= 80
+        && data.addedBy is string && data.addedBy.size() >= 5 && data.addedBy.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
     // Student admission applications: public submit only; PII reads/updates/deletes strictly admin-only
     match /inquiries/{inquiryId} {
       allow get: if isValidId(inquiryId) && isAdmin();
@@ -172,6 +187,20 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
       allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Email-keyed counselor allowlist: managed strictly by verified admins
+    match /authorized_counselors/{emailId} {
+      allow get: if isValidEmailId(emailId) && (isAdmin() || (isVerifiedUser() && request.auth.token.email.lower() == emailId));
+      allow list: if isAdmin();
+      allow create: if isValidEmailId(emailId)
+        && isAdmin()
+        && isValidAuthorizedCounselor(incoming())
+        && incoming().email == emailId
+        && incoming().addedBy == request.auth.token.email.lower()
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidEmailId(emailId) && isAdmin() && emailId != 'samantaray.akhilesh@gmail.com';
     }
   }
 }

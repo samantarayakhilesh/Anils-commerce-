@@ -247,6 +247,33 @@
         }
       },
       "required": ["email", "role", "createdAt"]
+    },
+    "AuthorizedCounselor": {
+      "title": "AuthorizedCounselor",
+      "description": "Authorized counselor Google email allowed to sign into the Cloud Counselor Portal.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "addedBy": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "label", "addedBy", "createdAt"]
     }
   },
   "firestore": {
@@ -261,6 +288,10 @@
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Authorized counselor UID directory checked by isAdmin()."
+    },
+    "/authorized_counselors/{emailId}": {
+      "schema": { "$ref": "#/entities/AuthorizedCounselor" },
+      "description": "Email-keyed counselor allowlist managed inside the Counselor Portal."
     }
   }
 }
