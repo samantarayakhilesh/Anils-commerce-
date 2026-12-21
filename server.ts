@@ -29,18 +29,6 @@ interface FeeEntry {
 }
 
 const FEE_TABLE: Record<string, FeeEntry> = {
-  'CA Foundation': {
-    label: 'CA Foundation',
-    classroom: 6650,
-    online: 6650,
-    installments: '2 interest-free installments available · Printed books included',
-  },
-  'CA Intermediate': {
-    label: 'CA Intermediate',
-    classroom: 12250,
-    online: 12250,
-    installments: '3 interest-free installments available · 16 mock tests included',
-  },
   'CMA Foundation': {
     label: 'CMA Foundation',
     classroom: 6650,
@@ -127,20 +115,6 @@ const COURSE_SUBJECTS: Record<string, string[]> = {
     'Cost & Management Accounting',
     'Direct & Indirect Taxation (Income Tax & GST)',
     'Business, Company Law & Auditing',
-  ],
-  'CA Foundation': [
-    'Paper 1: Accounting (Descriptive)',
-    'Paper 2: Business Laws (Descriptive)',
-    'Paper 3: Quantitative Aptitude (Maths, Stats & LR)',
-    'Paper 4: Business Economics',
-  ],
-  'CA Intermediate': [
-    'Paper 1: Advanced Accounting',
-    'Paper 2: Corporate & Other Laws',
-    'Paper 3: Taxation (Direct Tax + GST)',
-    'Paper 4: Cost & Management Accounting',
-    'Paper 5: Auditing & Ethics',
-    'Paper 6: Financial Management & Strategic Management',
   ],
   'CMA Foundation': [
     'Paper 1: Fundamentals of Business Laws & Communication',
@@ -412,24 +386,6 @@ interface StoreData {
 
 const DEFAULT_BATCHES: BatchRecord[] = [
   {
-    id: 'batch-ca-foundation',
-    course: 'CA Foundation',
-    level: 'May / Sep Attempt',
-    startDate: '08 Dec 2026',
-    timing: '07:30 AM – 11:30 AM',
-    mode: 'Classroom',
-    seatsLeft: 14,
-  },
-  {
-    id: 'batch-ca-inter',
-    course: 'CA Intermediate (G1 + G2)',
-    level: 'Sep / Jan Attempt',
-    startDate: '14 Dec 2026',
-    timing: '07:00 AM – 01:00 PM',
-    mode: 'Classroom',
-    seatsLeft: 9,
-  },
-  {
     id: 'batch-cma-inter',
     course: 'CMA Intermediate (All 8)',
     level: 'June 2027 Attempt',
@@ -497,7 +453,7 @@ const DEFAULT_MONTHLY_TOPPERS: MonthlyTopperEntry[] = [
     refId: 'MT-26121',
     monthKey: '2026-12',
     studentName: 'Riya Panda',
-    course: 'CA Intermediate',
+    course: 'CMA Intermediate',
     testTitle: 'December Grand Accounts & Audit Mock',
     score: 97,
     maxScore: 100,
@@ -553,7 +509,7 @@ const DEFAULT_MONTHLY_TOPPERS: MonthlyTopperEntry[] = [
     refId: 'MT-26111',
     monthKey: '2026-11',
     studentName: 'Priyanka Dash',
-    course: 'CA Foundation',
+    course: 'CMA Foundation',
     testTitle: 'November Full Syllabus Evaluation Test',
     score: 96,
     maxScore: 100,
@@ -623,7 +579,7 @@ const DEFAULT_MONTHLY_TOPPERS: MonthlyTopperEntry[] = [
     refId: 'MT-26102',
     monthKey: '2026-10',
     studentName: 'Rohan Nayak',
-    course: 'CA Intermediate',
+    course: 'CMA Intermediate',
     testTitle: 'October Direct & Indirect Tax Series',
     score: 92,
     maxScore: 100,
@@ -668,7 +624,7 @@ const DEFAULT_STUDENT_FEEDBACK: StudentFeedbackRecord[] = [
     id: 'fb-2026-1',
     refId: 'FB-26101',
     studentName: 'Ananya Senapati',
-    course: 'CA Intermediate',
+    course: 'CMA Intermediate',
     faculty: 'Dr. B. Hari Prasad Rao',
     category: 'Mock Tests & Evaluation',
     rating: 5,
@@ -676,7 +632,7 @@ const DEFAULT_STUDENT_FEEDBACK: StudentFeedbackRecord[] = [
     message:
       'Every checked answer sheet came back with exact step-by-step marking notes on Ind AS and Tax working notes. That helped me jump 18 marks between mocks.',
     published: true,
-    counselorReply: 'Thank you, Ananya! Wishing you the very best for your CA Intermediate rank.',
+    counselorReply: 'Thank you, Ananya! Wishing you the very best for your CMA Intermediate rank.',
     createdAt: '2026-12-06T11:20:00.000Z',
     updatedAt: '2026-12-06T11:20:00.000Z',
   },
@@ -721,7 +677,7 @@ const DEFAULT_CAMPUS_NOTICES: CampusNoticeRecord[] = [
     id: 'ntc-2026-1',
     refId: 'NT-26101',
     category: 'announcement',
-    title: 'CA Foundation & Class XII Pre-Board Mock Series Registration Open',
+    title: 'CMA Foundation & Class XII Pre-Board Mock Series Registration Open',
     dateStr: '2026-12-18',
     details: 'Collect test schedules and answer booklets at the Gandhi Nagar office desk before 6:00 PM.',
     active: true,
@@ -732,9 +688,9 @@ const DEFAULT_CAMPUS_NOTICES: CampusNoticeRecord[] = [
     id: 'ntc-2026-2',
     refId: 'NT-26102',
     category: 'event',
-    title: 'Workshop: ICAI Answer Presentation & Ind AS Working Notes (10:00 AM)',
+    title: 'Workshop: ICMAI Answer Presentation & Ind AS Working Notes (10:00 AM)',
     dateStr: '2026-12-22',
-    details: 'Interactive session by Dr. B. Hari Prasad Rao in Main Lecture Hall 1 for CA & +3 students.',
+    details: 'Interactive session by Dr. B. Hari Prasad Rao in Main Lecture Hall 1 for CMA & +3 students.',
     active: true,
     createdAt: '2026-12-15T10:00:00.000Z',
     updatedAt: '2026-12-15T10:00:00.000Z',
@@ -1911,9 +1867,9 @@ async function createServer() {
       res.status(400).json({ error: 'Class 10th marks must be between 30 and 100.' });
       return;
     }
-    const requiresMarks12 = program.startsWith('CA ') || program.startsWith('CMA ');
+    const requiresMarks12 = program.startsWith('CMA ');
     if (requiresMarks12 && marks12.length < 1) {
-      res.status(400).json({ error: 'Please enter Class 12th marks or "Appearing" for CA/CMA.' });
+      res.status(400).json({ error: 'Please enter Class 12th marks or "Appearing" for CMA.' });
       return;
     }
 

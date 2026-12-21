@@ -24,7 +24,7 @@ import {
 interface CommerceSubject {
   id: string;
   title: string;
-  tracks: ('ca' | 'cma' | 'boards' | 'bcom')[];
+  tracks: ('cma' | 'boards' | 'bcom')[];
   trackLabel: string;
   faculty: string;
   weeklyHours: string;
@@ -214,8 +214,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'fin-acc',
     title: 'Financial & Corporate Accounting',
-    tracks: ['ca', 'cma', 'boards', 'bcom'],
-    trackLabel: 'Class XI–XII · B.Com · CA · CMA',
+    tracks: ['cma', 'boards', 'bcom'],
+    trackLabel: 'Class XI–XII · B.Com · CMA',
     faculty: 'Dr. B. Hari Prasad Rao',
     weeklyHours: '8 hrs / week',
     summary:
@@ -231,8 +231,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'cost-mgmt',
     title: 'Cost & Management Accounting',
-    tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter · CMA Inter · B.Com',
+    tracks: ['cma', 'bcom'],
+    trackLabel: 'CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
@@ -248,8 +248,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'direct-tax',
     title: 'Direct Taxation & International Tax',
-    tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter · CMA Inter · B.Com',
+    tracks: ['cma', 'bcom'],
+    trackLabel: 'CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
@@ -265,8 +265,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'indirect-tax',
     title: 'Indirect Taxation (GST & Customs)',
-    tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter · CMA Inter · B.Com',
+    tracks: ['cma', 'bcom'],
+    trackLabel: 'CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '5 hrs / week',
     summary:
@@ -282,8 +282,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'corp-law',
     title: 'Business, Corporate & Economic Laws',
-    tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Foundation & Inter · CMA · B.Com',
+    tracks: ['cma', 'bcom'],
+    trackLabel: 'CMA Foundation & Inter · B.Com',
     faculty: 'Mrs. Roja',
     weeklyHours: '5 hrs / week',
     summary:
@@ -299,8 +299,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'auditing',
     title: 'Auditing, Assurance & Ethics',
-    tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter · CMA Inter · B.Com',
+    tracks: ['cma', 'bcom'],
+    trackLabel: 'CMA Inter · B.Com',
     faculty: 'Dr. B. Hari Prasad Rao',
     weeklyHours: '4 hrs / week',
     summary:
@@ -316,8 +316,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'fm-sfm',
     title: 'Financial Management & SFM',
-    tracks: ['ca', 'cma', 'bcom'],
-    trackLabel: 'CA Inter · CMA Inter · B.Com',
+    tracks: ['cma', 'bcom'],
+    trackLabel: 'CMA Inter · B.Com',
     faculty: 'Mr. Suman Shetty',
     weeklyHours: '6 hrs / week',
     summary:
@@ -333,8 +333,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'economics',
     title: 'Micro, Macro & Indian Economy',
-    tracks: ['ca', 'cma', 'boards', 'bcom'],
-    trackLabel: 'Class XI–XII · B.Com · CA Foundation · CMA',
+    tracks: ['cma', 'boards', 'bcom'],
+    trackLabel: 'Class XI–XII · B.Com · CMA Foundation',
     faculty: 'Mrs. Roja',
     weeklyHours: '5 hrs / week',
     summary:
@@ -350,8 +350,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'quant-stats',
     title: 'Business Mathematics, Stats & Reasoning',
-    tracks: ['ca', 'cma', 'boards', 'bcom'],
-    trackLabel: 'CA Foundation · CMA Foundation · B.Com · XI–XII',
+    tracks: ['cma', 'boards', 'bcom'],
+    trackLabel: 'CMA Foundation · B.Com · XI–XII',
     faculty: 'Dr. B. Hari Prasad Rao',
     weeklyHours: '5 hrs / week',
     summary:
@@ -367,8 +367,8 @@ const SUBJECTS: CommerceSubject[] = [
   {
     id: 'business-studies',
     title: 'Business Studies & Strategic Management',
-    tracks: ['ca', 'cma', 'boards', 'bcom'],
-    trackLabel: 'Class XI–XII · B.Com · CA Inter · CMA Inter',
+    tracks: ['cma', 'boards', 'bcom'],
+    trackLabel: 'Class XI–XII · B.Com · CMA Inter',
     faculty: 'Mrs. Roja',
     weeklyHours: '4 hrs / week',
     summary:
@@ -400,33 +400,7 @@ const SUBJECTS: CommerceSubject[] = [
   },
 ];
 
-const PATHWAYS: Record<'ca' | 'cma', PathwayLevel[]> = {
-  ca: [
-    {
-      level: 'CA Foundation',
-      duration: '4.5 Months · 400+ Lecture Hours',
-      eligibility: 'Class XII Appearing / Passed',
-      papers: [
-        'Paper 1: Accounting (Descriptive)',
-        'Paper 2: Business Laws (Descriptive)',
-        'Paper 3: Quantitative Aptitude (MCQ)',
-        'Paper 4: Business Economics (MCQ)',
-      ],
-    },
-    {
-      level: 'CA Intermediate (Group I & II)',
-      duration: '8 Months · 750+ Lecture Hours',
-      eligibility: 'CA Foundation / Direct Graduate Entry',
-      papers: [
-        'Paper 1: Advanced Accounting',
-        'Paper 2: Corporate & Other Laws',
-        'Paper 3: Taxation (Direct Tax + GST)',
-        'Paper 4: Cost & Management Accounting',
-        'Paper 5: Auditing & Ethics',
-        'Paper 6: Financial Management & Strategic Management',
-      ],
-    },
-  ],
+const PATHWAYS: Record<'cma', PathwayLevel[]> = {
   cma: [
     {
       level: 'CMA Foundation',
@@ -455,22 +429,6 @@ const PATHWAYS: Record<'ca' | 'cma', PathwayLevel[]> = {
 
 const BATCHES: BatchSchedule[] = [
   {
-    course: 'CA Foundation',
-    level: 'May / Sep Attempt',
-    startDate: '08 Dec 2026',
-    timing: '07:30 AM – 11:30 AM',
-    mode: 'Classroom',
-    seatsLeft: 14,
-  },
-  {
-    course: 'CA Intermediate (G1 + G2)',
-    level: 'Sep / Jan Attempt',
-    startDate: '14 Dec 2026',
-    timing: '07:00 AM – 01:00 PM',
-    mode: 'Classroom',
-    seatsLeft: 9,
-  },
-  {
     course: 'CMA Intermediate (All 8)',
     level: 'June 2027 Attempt',
     startDate: '16 Dec 2026',
@@ -497,18 +455,6 @@ const BATCHES: BatchSchedule[] = [
 ];
 
 const FEE_TABLE: Record<string, { label: string; classroom: number; online: number; installments: string }> = {
-  'ca-foundation': {
-    label: 'CA Foundation',
-    classroom: 6650,
-    online: 6650,
-    installments: '2 interest-free installments available · Printed books included',
-  },
-  'ca-inter': {
-    label: 'CA Intermediate',
-    classroom: 12250,
-    online: 12250,
-    installments: '3 interest-free installments available · 16 mock tests included',
-  },
   'cma-foundation': {
     label: 'CMA Foundation',
     classroom: 6650,
@@ -601,20 +547,6 @@ const COURSE_SUBJECTS_MAP: Record<string, CourseSubjectDetail[]> = {
     { name: 'Cost & Management Accounting', faculty: 'Mr. Suman Shetty', hours: '5 hrs/wk' },
     { name: 'Direct & Indirect Taxation (Income Tax & GST)', faculty: 'Mr. Suman Shetty', hours: '5 hrs/wk' },
     { name: 'Business, Company Law & Auditing', faculty: 'Mrs. Roja', hours: '4 hrs/wk' },
-  ],
-  'CA Foundation': [
-    { name: 'Paper 1: Accounting (Descriptive)', faculty: 'Dr. B. Hari Prasad Rao', hours: '6 hrs/wk' },
-    { name: 'Paper 2: Business Laws (Descriptive)', faculty: 'Mrs. Roja', hours: '5 hrs/wk' },
-    { name: 'Paper 3: Quantitative Aptitude (Maths, Stats & LR - MCQ)', faculty: 'Dr. B. Hari Prasad Rao', hours: '5 hrs/wk' },
-    { name: 'Paper 4: Business Economics (MCQ)', faculty: 'Mrs. Roja', hours: '4 hrs/wk' },
-  ],
-  'CA Intermediate': [
-    { name: 'Paper 1: Advanced Accounting', faculty: 'Dr. B. Hari Prasad Rao', hours: '6 hrs/wk' },
-    { name: 'Paper 2: Corporate & Other Laws', faculty: 'Mrs. Roja', hours: '5 hrs/wk' },
-    { name: 'Paper 3: Taxation (Direct Tax + GST)', faculty: 'Mr. Suman Shetty', hours: '6 hrs/wk' },
-    { name: 'Paper 4: Cost & Management Accounting', faculty: 'Mr. Suman Shetty', hours: '5 hrs/wk' },
-    { name: 'Paper 5: Auditing & Ethics', faculty: 'Dr. B. Hari Prasad Rao', hours: '4 hrs/wk' },
-    { name: 'Paper 6: Financial Mgmt & Strategic Mgmt', faculty: 'Mr. Suman Shetty & Mrs. Roja', hours: '5 hrs/wk' },
   ],
   'CMA Foundation': [
     { name: 'Paper 1: Fundamentals of Business Laws & Communication', faculty: 'Mrs. Roja', hours: '4 hrs/wk' },
@@ -712,7 +644,7 @@ const DEFAULT_STUDENT_FEEDBACK: StudentFeedbackItem[] = [
     id: 'fb-2026-1',
     refId: 'FB-26101',
     studentName: 'Ananya Senapati',
-    course: 'CA Intermediate',
+    course: 'CMA Intermediate',
     faculty: 'Dr. B. Hari Prasad Rao',
     category: 'Mock Tests & Evaluation',
     rating: 5,
@@ -720,7 +652,7 @@ const DEFAULT_STUDENT_FEEDBACK: StudentFeedbackItem[] = [
     message:
       'Every checked answer sheet came back with exact step-by-step marking notes on Ind AS and Tax working notes. That helped me jump 18 marks between mocks.',
     published: true,
-    counselorReply: 'Thank you, Ananya! Wishing you the very best for your CA Intermediate rank.',
+    counselorReply: 'Thank you, Ananya! Wishing you the very best for your CMA Intermediate rank.',
     createdAt: '2026-12-06T11:20:00.000Z',
   },
   {
@@ -775,7 +707,7 @@ const DEFAULT_CAMPUS_NOTICES: CampusNoticeItem[] = [
     id: 'ntc-2026-1',
     refId: 'NT-26101',
     category: 'announcement',
-    title: 'CA Foundation & Class XII Pre-Board Mock Series Registration Open',
+    title: 'CMA Foundation & Class XII Pre-Board Mock Series Registration Open',
     dateStr: '2026-12-18',
     details: 'Collect test schedules and answer booklets at the Gandhi Nagar office desk before 6:00 PM.',
     active: true,
@@ -785,9 +717,9 @@ const DEFAULT_CAMPUS_NOTICES: CampusNoticeItem[] = [
     id: 'ntc-2026-2',
     refId: 'NT-26102',
     category: 'event',
-    title: 'Workshop: ICAI Answer Presentation & Ind AS Working Notes (10:00 AM)',
+    title: 'Workshop: ICMAI Answer Presentation & Ind AS Working Notes (10:00 AM)',
     dateStr: '2026-12-22',
-    details: 'Interactive session by Dr. B. Hari Prasad Rao in Main Lecture Hall 1 for CA & +3 students.',
+    details: 'Interactive session by Dr. B. Hari Prasad Rao in Main Lecture Hall 1 for CMA & +3 students.',
     active: true,
     createdAt: '2026-12-15T10:00:00.000Z',
   },
@@ -868,7 +800,7 @@ function initAnilsCommerceApp(): void {
   };
 
   // 1. Subject Directory Filtering & Search
-  let activeTrack: 'all' | 'ca' | 'cma' | 'boards' | 'bcom' = 'all';
+  let activeTrack: 'all' | 'cma' | 'boards' | 'bcom' = 'all';
   let searchQuery = '';
 
   const subjectsGrid = document.getElementById('subjectsGrid');
@@ -907,9 +839,7 @@ function initAnilsCommerceApp(): void {
         syllabusOffcanvas?.hide();
         const inquiryProgram = document.getElementById('inquiryProgram') as HTMLSelectElement | null;
         if (inquiryProgram) {
-          if (subject.tracks.includes('ca')) {
-            inquiryProgram.value = 'CA Intermediate';
-          } else if (subject.tracks.includes('cma')) {
+          if (subject.tracks.includes('cma')) {
             inquiryProgram.value = 'CMA Intermediate';
           } else if (subject.tracks.includes('bcom')) {
             inquiryProgram.value = 'B.Com (Hons/Prog)';
@@ -1017,9 +947,9 @@ function initAnilsCommerceApp(): void {
     renderSubjects();
   });
 
-  // 2. CA & CMA Pathway Switcher
+  // 2. CMA Pathway Switcher
   const pathwayContent = document.getElementById('pathwayContent');
-  const renderPathway = (track: 'ca' | 'cma') => {
+  const renderPathway = (track: 'cma' = 'cma') => {
     if (!pathwayContent) return;
     pathwayContent.innerHTML = '';
 
@@ -1056,8 +986,7 @@ function initAnilsCommerceApp(): void {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-pathway]').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      const pathway = (btn.dataset.pathway as 'ca' | 'cma') || 'ca';
-      renderPathway(pathway);
+      renderPathway('cma');
     });
   });
 
@@ -1176,7 +1105,7 @@ function initAnilsCommerceApp(): void {
   const updateFeeCalculator = () => {
     if (!calcCourseSelect || !calcModeSelect) return;
     const isClass12 = calcCourseSelect.value === 'class-12';
-    const entry = FEE_TABLE[calcCourseSelect.value] ?? FEE_TABLE['ca-foundation'];
+    const entry = FEE_TABLE[calcCourseSelect.value] ?? FEE_TABLE['cma-foundation'];
     const isOnline = calcModeSelect.value === 'online';
     const baseTuition = isOnline ? entry.online : entry.classroom;
     const includeCrashCourse = isClass12 && Boolean(calcCrashCourseCheck?.checked);
@@ -1256,7 +1185,7 @@ function initAnilsCommerceApp(): void {
     const program = inquiryProgramEl?.value || '';
     const isSchoolLevel = program === 'Class XI Commerce' || program === 'Class XII Commerce';
     const isClass12 = program === 'Class XII Commerce';
-    const isCaOrCma = program.startsWith('CA ') || program.startsWith('CMA ');
+    const isCma = program.startsWith('CMA ');
     const isPlus3Upper = program === '+3 2nd Year (B.Com Hons)' || program === '+3 3rd Year (B.Com Hons)';
 
     feeDirectoryRows.forEach((row) => {
@@ -1270,7 +1199,7 @@ function initAnilsCommerceApp(): void {
         inquiryMarks12El.value = '';
       } else {
         inquiryMarks12Group.classList.remove('d-none');
-        inquiryMarks12El.required = isCaOrCma || isPlus3Upper;
+        inquiryMarks12El.required = isCma || isPlus3Upper;
       }
     }
 
@@ -1294,10 +1223,6 @@ function initAnilsCommerceApp(): void {
           <div class="col-sm-6 d-flex justify-content-between border-bottom py-1">
             <span class="text-secondary">+3 (1st / 2nd / 3rd Yr) &amp; B.Com</span>
             <span class="ac-tabular fw-semibold">₹12,000</span>
-          </div>
-          <div class="col-sm-6 d-flex justify-content-between py-1">
-            <span class="text-secondary">CA (Foundation / Inter)</span>
-            <span class="ac-tabular fw-semibold">₹6,650 / ₹12,250</span>
           </div>
           <div class="col-sm-6 d-flex justify-content-between py-1">
             <span class="text-secondary">CMA (Foundation / Inter)</span>
@@ -1610,7 +1535,7 @@ function initAnilsCommerceApp(): void {
 
   // 8b. Evaluated Answer Sheets Scoreboard (Highest to Lowest) & Preview Modal
   let allAnswerSheets: AnswerSheetItem[] = [];
-  let activeSheetTrack: 'all' | 'ca' | 'cma' | 'boards' | 'bcom' = 'all';
+  let activeSheetTrack: 'all' | 'cma' | 'boards' | 'bcom' = 'all';
   let sheetSearchQuery = '';
 
   const evaluatedSheetsList = document.getElementById('evaluatedSheetsList');
@@ -1690,7 +1615,6 @@ function initAnilsCommerceApp(): void {
 
   const matchesSheetTrack = (course: string, track: typeof activeSheetTrack): boolean => {
     if (track === 'all') return true;
-    if (track === 'ca') return course.startsWith('CA ');
     if (track === 'cma') return course.startsWith('CMA ');
     if (track === 'boards') return course.startsWith('Class XI') || course.startsWith('Class XII');
     return course.startsWith('B.Com') || course.startsWith('+3 ');
@@ -2703,7 +2627,7 @@ function initAnilsCommerceApp(): void {
           refId: 'MT-26121',
           rank: 1,
           studentName: 'Riya Panda',
-          course: 'CA Intermediate',
+          course: 'CMA Intermediate',
           testTitle: 'December Grand Accounts & Audit Mock',
           score: 97,
           maxScore: 100,
@@ -2750,7 +2674,7 @@ function initAnilsCommerceApp(): void {
           refId: 'MT-26121',
           rank: 1,
           studentName: 'Riya Panda',
-          course: 'CA Intermediate',
+          course: 'CMA Intermediate',
           testTitle: 'December Grand Accounts & Audit Mock',
           score: 97,
           maxScore: 100,
@@ -2823,7 +2747,7 @@ function initAnilsCommerceApp(): void {
           refId: 'MT-26111',
           rank: 1,
           studentName: 'Priyanka Dash',
-          course: 'CA Foundation',
+          course: 'CMA Foundation',
           testTitle: 'November Full Syllabus Evaluation Test',
           score: 96,
           maxScore: 100,
@@ -2870,7 +2794,7 @@ function initAnilsCommerceApp(): void {
           refId: 'MT-26111',
           rank: 1,
           studentName: 'Priyanka Dash',
-          course: 'CA Foundation',
+          course: 'CMA Foundation',
           testTitle: 'November Full Syllabus Evaluation Test',
           score: 96,
           maxScore: 100,
@@ -3500,7 +3424,7 @@ function initAnilsCommerceApp(): void {
   // 8b-3. Student Feedback Wall, Star Rating Form & Counselor Moderation
   let allPublicFeedback: StudentFeedbackItem[] = [...DEFAULT_STUDENT_FEEDBACK];
   let feedbackSummary: FeedbackSummaryItem = computeLocalFeedbackSummary(DEFAULT_STUDENT_FEEDBACK);
-  let activeFeedbackTrack: 'all' | 'ca-cma' | 'boards' | 'bcom' = 'all';
+  let activeFeedbackTrack: 'all' | 'cma' | 'boards' | 'bcom' = 'all';
 
   const studentFeedbackList = document.getElementById('studentFeedbackList');
   const feedbackAvgRatingEl = document.getElementById('feedbackAvgRating');
@@ -3546,7 +3470,7 @@ function initAnilsCommerceApp(): void {
 
   const matchesFeedbackTrack = (course: string, track: typeof activeFeedbackTrack): boolean => {
     if (track === 'all') return true;
-    if (track === 'ca-cma') return course.startsWith('CA ') || course.startsWith('CMA ');
+    if (track === 'cma') return course.startsWith('CMA ');
     if (track === 'boards') return course.includes('Class XI') || course.includes('Class XII');
     return course.startsWith('+3 ') || course.includes('B.Com');
   };
@@ -5475,7 +5399,7 @@ function initAnilsCommerceApp(): void {
   // Initial Renders & Live Backend Sync
   renderNoticeTicker();
   renderSubjects();
-  renderPathway('ca');
+  renderPathway('cma');
   renderBatches();
   renderEvaluatedAnswerSheets();
   renderMonthlyToppersSection();
